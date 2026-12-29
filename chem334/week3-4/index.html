@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chem 334 · Interactive plots</title>
+<style>
+:root{color-scheme:light;--ink:#142f56;--text:#213345;--muted:#4d6076;--rule:#d6dfe8;--teal:#006e72;--soft:#f1f7f7}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#122d53;color:#fff}
+.wrap{width:min(1320px,94%);margin:auto}
+header .wrap,nav,.section,.top,.line,.legend,.action,.row{display:flex;align-items:center;gap:15px}
+header .wrap{height:68px;justify-content:space-between}
+.brand{font-weight:700;display:flex;align-items:center;gap:16px;font-size:21px;letter-spacing:-.5px}
+.brand span{font-size:16px;font-weight:400;letter-spacing:.1px;border-left:1px solid #7590a9;padding-left:16px}
+a,button{color:inherit}button,input{font:inherit}button,a,input{cursor:pointer}
+button{background:none;border:none;padding:0;font-weight:600}
+:focus-visible{outline:3px solid #dd8a21;outline-offset:3px}
+#download{display:flex;align-items:center;gap:9px;color:white;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+nav{gap:0;justify-content:space-between;border-bottom:1px solid var(--rule);font-size:15px;flex-wrap:wrap}
+nav a{padding:16px 4px 13px;border-bottom:3px solid transparent;color:var(--muted);text-decoration:none;font-weight:500}
+nav b{margin-right:6px;font-variant-numeric:tabular-nums}
+nav a[aria-current],nav a:hover{border-color:var(--teal);color:var(--teal)}
+.top{margin:clamp(18px,3.5vh,40px) 0 22px;align-items:flex-start;justify-content:space-between;gap:25px}
+h1{font:normal clamp(30px,3.2vw,46px)/1.12 Georgia,serif;color:var(--ink);margin:0 0 12px;letter-spacing:-1px}
+p{margin:0}#prompt{font-size:clamp(17px,1.55vw,21px);color:var(--muted);max-width:940px}
+#tag{color:var(--teal);font-weight:650;white-space:nowrap;padding-top:9px;font-size:17px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(284px,27%);column-gap:3%;align-items:start;border-top:1px solid var(--rule);padding:24px 0}
+figure{margin:0;min-width:0}
+.legend{flex-wrap:wrap;justify-content:center;gap:7px 25px;margin-bottom:8px;font-weight:600}
+.legend span{display:flex;align-items:center;gap:7px}
+.sample{width:28px;border-top:3px solid;display:inline-block}
+#plot{display:block;width:100%;height:clamp(325px,49vh,575px);font-variant-numeric:tabular-nums;overflow:visible}
+aside{border-left:1px solid var(--rule);padding-left:9%;min-height:300px}
+.section{justify-content:space-between;gap:8px;margin-bottom:20px}
+h2{font:600 20px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;color:var(--ink)}
+#reset{font-size:15px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.slider{margin-bottom:19px}
+.line,.row{justify-content:space-between;gap:8px}
+.line{font-weight:550}
+.line output,.row b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:650}
+.line output{color:var(--teal);font-size:18px}
+input[type=range]{width:100%;accent-color:var(--teal);margin:6px 0 0;height:21px;display:block}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.action{gap:0;overflow:hidden;border:1px solid #98b1be;border-radius:6px;margin:8px 0 19px}
+.action button{flex:1;padding:9px 4px;color:#3c536f;font-size:15px}
+.action button+button{border-left:1px solid #98b1be}
+.action button[aria-pressed=true]{background:var(--teal);color:#fff}
+.reading{padding:15px 17px;background:var(--soft);border-left:3px solid var(--teal);margin:18px 0}
+.row+.row{margin-top:6px}.row b{white-space:nowrap}.row span{color:#305561}
+.note{font-size:15px;color:var(--muted);line-height:1.45}
+figcaption{font-size:15px;text-align:center;color:var(--muted);padding:6px 0 0}
+#extras{margin-top:14px;color:var(--teal)}
+#extras a{font-size:15px;text-underline-offset:3px;font-weight:550}
+#choices>label{font-weight:550}
+@media(max-width:1030px){nav{display:grid;grid-template-columns:repeat(3,1fr)}nav a{text-align:center;padding:8px 0}#plot{height:390px}aside{padding-left:6%}}
+@media(max-width:780px){.wrap{width:92%}header .wrap{height:54px}.brand{font-size:18px}.brand span{display:none}#download{font-size:14px}nav a{font-size:13px}nav b{display:block;margin-right:0}main{grid-template-columns:minmax(0,1fr);padding:15px 0}.top{margin:19px 0 16px}#tag{display:none}h1{font-size:29px;margin-bottom:7px}#prompt{font-size:16px}#plot{height:clamp(244px,39vh,374px)}aside{border:0;border-top:1px solid var(--rule);padding:16px 0;margin-top:15px;min-height:0}.section{margin-bottom:12px}.legend{font-size:14px;gap:6px 14px}.sample{width:20px}.slider{margin-bottom:12px}figcaption{font-size:14px}}
+.line label{min-width:0}.line output{white-space:nowrap}
+#plot{overflow:visible}
+@media(max-width:1120px){nav{display:grid;grid-template-columns:repeat(3,1fr)}nav a{text-align:center;padding:8px 0}}
+@media(max-width:415px){.brand{font-size:16px} #download{font-size:13px} .row,.line{font-size:15px}.line output{font-size:16px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand">CHEM 334 <span>Quantum Mechanics · Weeks 3–4</span></div>
+<a id="download" download="Chem334_Weeks3-4_Plots.ipynb" href="data:application/octet-stream;base64,ewogImNlbGxzIjogWwogIHsKICAgImNlbGxfdHlwZSI6ICJtYXJrZG93biIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAic291cmNlIjogWwogICAgIiMgQ2hlbSAzMzQgwrcgSW50ZXJhY3RpdmUgcGxvdHMgZm9yIFdlZWtzIDMgYW5kIDRcbiIsCiAgICAiXG4iLAogICAgIlNrZXRjaCB5b3VyIHByZWRpY3Rpb24gb24gdGhlIHdvcmtzaGVldCBmaXJzdC4gUnVuIGFueSBjb2RlIGNlbGwgd2l0aCAqKlNoaWZ0K0VudGVyKiouIEVkaXQgdGhlIHBhcmFtZXRlcnMgYXQgdGhlIHRvcCBvZiB0aGF0IGNlbGwgYW5kIHJ1biBpdCBhZ2FpbiB0byBjb21wYXJlLiBFYWNoIGV4YW1wbGUgdXNlcyBvbmx5IE51bVB5IGFuZCBNYXRwbG90bGliLiIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogIm1hcmtkb3duIiwKICAgIm1ldGFkYXRhIjoge30sCiAgICJzb3VyY2UiOiBbCiAgICAiIyMgV29yayBzaGVldCAzLjAzIMK3IFRoZSBwaG90b2VsZWN0cmljIGVmZmVjdFxuIiwKICAgICJcbiIsCiAgICAiQXQgZml4ZWQgZnJlcXVlbmN5ICRcXG51JCwgZG91YmxlIHRoZSBpbnRlbnNpdHkgJEkkLiBIb3cgZG9lcyB0aGUgZWxlY3Ryb24gcmF0ZSBjaGFuZ2U/IEhvdyBkb2VzICRLX3tcXG1heH0kIGNoYW5nZT8gVHJ5IGEgc2Vjb25kIG1ldGFsIGJ5IGNoYW5naW5nIHRoZSB3b3JrIGZ1bmN0aW9uICRcXHBoaSQuXG4iLAogICAgIlxuIiwKICAgICJBc3N1bWUgdGhhdCBhIHBob3RvbiBhdCBvciBhYm92ZSB0aHJlc2hvbGQgcmVsZWFzZXMgb25lIGVsZWN0cm9uLiBUaGUgbW9kZWwgY291bnRzIGVsZWN0cm9ucyBwZXIgdW5pdCBhcmVhIGFuZCB0aW1lLiIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogImNvZGUiLAogICAibWV0YWRhdGEiOiB7fSwKICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsCiAgICJvdXRwdXRzIjogW10sCiAgICJzb3VyY2UiOiBbCiAgICAiaW1wb3J0IG51bXB5IGFzIG5wXG4iLAogICAgImltcG9ydCBtYXRwbG90bGliLnB5cGxvdCBhcyBwbHRcbiIsCiAgICAiXG4iLAogICAgIm51ID0gMC44MCAgICAgICAgICAgICAgIyBQSHogKDEwXjE1IEh6KVxuIiwKICAgICJpbnRlbnNpdHkgPSAwLjUwICAgICAgICMgVy9tXjJcbiIsCiAgICAicGhpID0gMi4zMCAgICAgICAgICAgICAjIGVWXG4iLAogICAgImFzc2VydCAwIDwgbnUgPD0gMiBhbmQgaW50ZW5zaXR5ID4gMCBhbmQgMCA8IHBoaSA8IDhcbiIsCiAgICAiXG4iLAogICAgImggPSA2LjYyNjA3MDE1ZS0zNCAgICAgIyBKIHNcbiIsCiAgICAiZSA9IDEuNjAyMTc2NjM0ZS0xOSAgICAjIEogcGVyIGVWXG4iLAogICAgImMgPSAyOTk3OTI0NTggICAgICAgICAgIyBtL3NcbiIsCiAgICAiaF9QSHogPSBoICogMWUxNSAvIGVcbiIsCiAgICAibnUwID0gcGhpIC8gaF9QSHpcbiIsCiAgICAibnVfYXhpcyA9IG5wLmxpbnNwYWNlKG51MCwgMiwgNDAwKVxuIiwKICAgICJcbiIsCiAgICAiZmlnLCBheCA9IHBsdC5zdWJwbG90cyhmaWdzaXplPSg4LCA0LjUpKVxuIiwKICAgICJheC5wbG90KG51X2F4aXMsIGhfUEh6ICogbnVfYXhpcyAtIHBoaSwgbHc9Mi41LCBjb2xvcj0nIzExM2U3NCcsIGxhYmVsPXInJEtfe1xcbWF4fSQnKVxuIiwKICAgICJheC5heHZsaW5lKG51MCwgbHM9Jy0tJywgY29sb3I9JyMwMDc4NzInLCBsYWJlbD0nVGhyZXNob2xkJylcbiIsCiAgICAiYXguYXh2bGluZShudSwgbHM9Jy0tJywgY29sb3I9JyNiZDRjMWInLCBsYWJlbD0nSW5jaWRlbnQgbGlnaHQnKVxuIiwKICAgICJwcmludChmJ1RocmVzaG9sZCB7bnUwOi4zZn0gUEh6LCBjdXRvZmYgd2F2ZWxlbmd0aCB7YyAqIDFlLTYgLyBudTA6LjFmfSBubScpXG4iLAogICAgInByaW50KGYnSW5jaWRlbnQgd2F2ZWxlbmd0aCB7YyAqIDFlLTYgLyBudTouMWZ9IG5tJylcbiIsCiAgICAiaWYgbnUgPj0gbnUwOlxuIiwKICAgICIgICAgSyA9IGhfUEh6ICogbnUgLSBwaGlcbiIsCiAgICAiICAgIHJhdGUgPSBpbnRlbnNpdHkgLyAoaCAqIG51ICogMWUxNSlcbiIsCiAgICAiICAgIHByaW50KGYnTWF4aW11bSBraW5ldGljIGVuZXJneSB7SzouM2Z9IGVWLCByYXRlIHtyYXRlOi4zZX0gZWxlY3Ryb25zLyhtwrIgcyknKVxuIiwKICAgICIgICAgYXguc2NhdHRlcihudSwgSywgY29sb3I9JyNiZDRjMWInLCBzPTU1LCB6b3JkZXI9MylcbiIsCiAgICAiZWxzZTpcbiIsCiAgICAiICAgIHByaW50KCdObyBlbGVjdHJvbnMgZW1pdHRlZCcpXG4iLAogICAgImF4LnNldCh4bGltPSgwLCAyKSwgeWxpbT0oMCwgOSAtIHBoaSksIHhsYWJlbD0nRnJlcXVlbmN5IChQSHopJyxcbiIsCiAgICAiICAgICAgIHlsYWJlbD0nTWF4aW11bSBraW5ldGljIGVuZXJneSAoZVYpJylcbiIsCiAgICAiYXgubGVnZW5kKGxvYz0ndXBwZXIgbGVmdCcpXG4iLAogICAgIlxuIiwKICAgICJmaWcudGlnaHRfbGF5b3V0KClcbiIsCiAgICAicGx0LnNob3coKSIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogIm1hcmtkb3duIiwKICAgIm1ldGFkYXRhIjoge30sCiAgICJzb3VyY2UiOiBbCiAgICAiIyMgV29yayBzaGVldCAzLjEwIMK3IEh5ZHJvZ2VuIGVtaXNzaW9uIGxpbmVzXG4iLAogICAgIlxuIiwKICAgICJVc2UgYSBmaXhlZCBwcm90b24gYW5kICRFX249LWhjUl9cXGluZnR5L25eMiQuIEhvdyBkb2VzIHRoZSBlbWl0dGVkIHdhdmVsZW5ndGggY2hhbmdlIHdoZW4gdGhlIGZpbmFsIGxldmVsIGNoYW5nZXMgZnJvbSAkbl9mPTIkIHRvICRuX2Y9MSQ/IgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAiY29kZSIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwKICAgIm91dHB1dHMiOiBbXSwKICAgInNvdXJjZSI6IFsKICAgICJpbXBvcnQgbnVtcHkgYXMgbnBcbiIsCiAgICAiaW1wb3J0IG1hdHBsb3RsaWIucHlwbG90IGFzIHBsdFxuIiwKICAgICJcbiIsCiAgICAibmksIG5mID0gNCwgMiAgICAgICAgICAgICAjIGluaXRpYWwgYW5kIGZpbmFsIHByaW5jaXBhbCBxdWFudHVtIG51bWJlcnNcbiIsCiAgICAiYXNzZXJ0IDEgPD0gbmYgPCBuaSA8PSA2IGFuZCBpbnQobmkpID09IG5pIGFuZCBpbnQobmYpID09IG5mXG4iLAogICAgIlIgPSAxMDk3MzczMS41NjgxNiAgICAgICAgIyBtXi0xXG4iLAogICAgImggPSA2LjYyNjA3MDE1ZS0zNCAgICAgICAgIyBKIHNcbiIsCiAgICAiYyA9IDI5OTc5MjQ1OCAgICAgICAgICAgICAjIG0vc1xuIiwKICAgICJlID0gMS42MDIxNzY2MzRlLTE5ICAgICAgICMgSiBwZXIgZVZcbiIsCiAgICAiXG4iLAogICAgImRlZiBlbmVyZ3kobik6XG4iLAogICAgIiAgICByZXR1cm4gLWggKiBjICogUiAvIChlICogbioqMikgICAjIGVWXG4iLAogICAgIlxuIiwKICAgICJ3YXZlbnVtYmVyID0gUiAqICgxL25mKioyIC0gMS9uaSoqMilcbiIsCiAgICAid2F2ZWxlbmd0aCA9IDFlOSAvIHdhdmVudW1iZXJcbiIsCiAgICAicHJpbnQoZidJbml0aWFsIGVuZXJneSB7ZW5lcmd5KG5pKTouNGZ9IGVWLCBmaW5hbCBlbmVyZ3kge2VuZXJneShuZik6LjRmfSBlVicpXG4iLAogICAgInByaW50KGYnUGhvdG9uIGVuZXJneSB7ZW5lcmd5KG5pKSAtIGVuZXJneShuZik6LjRmfSBlVicpXG4iLAogICAgInByaW50KGYnV2F2ZW51bWJlciB7d2F2ZW51bWJlci8xMDA6LjFmfSBjbeKBu8K5LCB3YXZlbGVuZ3RoIHt3YXZlbGVuZ3RoOi4yZn0gbm0nKVxuIiwKICAgICJcbiIsCiAgICAiZmlnLCBheCA9IHBsdC5zdWJwbG90cyhmaWdzaXplPSg4LCA0LjUpKVxuIiwKICAgICJmb3IgbiBpbiByYW5nZSgxLCA3KTpcbiIsCiAgICAiICAgIGNvbG9yID0gJyMwMDc4NzInIGlmIG4gPT0gbmkgZWxzZSAnI2JkNGMxYicgaWYgbiA9PSBuZiBlbHNlICcjMTEzZTc0J1xuIiwKICAgICIgICAgYXguaGxpbmVzKGVuZXJneShuKSwgbiAtIC4zNSwgbiArIC4zNSwgbHc9MywgY29sb3I9Y29sb3IpXG4iLAogICAgImF4LmFubm90YXRlKCcnLCB4eT0obmYsIGVuZXJneShuZikpLCB4eXRleHQ9KG5pLCBlbmVyZ3kobmkpKSxcbiIsCiAgICAiICAgICAgICAgICAgYXJyb3dwcm9wcz1kaWN0KGFycm93c3R5bGU9Jy0+JywgY29sb3I9JyM4MDNlOWQnLCBsdz0yKSlcbiIsCiAgICAiYXgudGV4dCg1LCAtMTEsIGYne25pfSDihpIge25mfVxcbnt3YXZlbGVuZ3RoOi4yZn0gbm0nLCBoYT0nY2VudGVyJywgZm9udHNpemU9MTMpXG4iLAogICAgImF4LnNldCh4bGltPSgwLCA3KSwgeWxpbT0oLTE0LCAwKSwgeHRpY2tzPXJhbmdlKDEsIDcpLFxuIiwKICAgICIgICAgICAgeGxhYmVsPSdQcmluY2lwYWwgcXVhbnR1bSBudW1iZXIgbicsIHlsYWJlbD0nRW5lcmd5IChlViknKVxuIiwKICAgICJcbiIsCiAgICAiZmlnLnRpZ2h0X2xheW91dCgpXG4iLAogICAgInBsdC5zaG93KCkiCiAgIF0KICB9LAogIHsKICAgImNlbGxfdHlwZSI6ICJtYXJrZG93biIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAic291cmNlIjogWwogICAgIiMjIFdvcmsgc2hlZXQgMy4xNCDCtyBMaWZldGltZSBvZiBhIGNvbXB1dGVyIHBhcnRcbiIsCiAgICAiXG4iLAogICAgIkxldCAkWCQgYmUgdGhlIGxpZmV0aW1lIGluIHllYXJzLCB3aXRoIG1lYW4gJFxcbXU9MTAkIHllYXJzLiBJZGVudGlmeSB0aGUgYXJlYSBmb3IgJFAoWD43KSQuIFRoZSBkZW5zaXR5IGlzICRmKHgpPVxcZXhwKC14L1xcbXUpL1xcbXUkIGZvciAkeFxcZ2VxIDAkLiBUaGUgaW50ZWdyYWwgaW5jbHVkZXMgdGhlIHRhaWwgYmV5b25kIDYwIHllYXJzLiIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogImNvZGUiLAogICAibWV0YWRhdGEiOiB7fSwKICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsCiAgICJvdXRwdXRzIjogW10sCiAgICJzb3VyY2UiOiBbCiAgICAiaW1wb3J0IG51bXB5IGFzIG5wXG4iLAogICAgImltcG9ydCBtYXRwbG90bGliLnB5cGxvdCBhcyBwbHRcbiIsCiAgICAiXG4iLAogICAgImN1dG9mZiA9IDcuMCAgICAgICAgICAgICMgeWVhcnNcbiIsCiAgICAibXUgPSAxMC4wICAgICAgICAgICAgICAgIyBtZWFuIGxpZmV0aW1lIGluIHllYXJzXG4iLAogICAgImFzc2VydCBjdXRvZmYgPj0gMCBhbmQgbXUgPiAwXG4iLAogICAgIlxuIiwKICAgICJkZWYgZGVuc2l0eSh4KTpcbiIsCiAgICAiICAgIHJldHVybiBucC5leHAoLXggLyBtdSkgLyBtdVxuIiwKICAgICJcbiIsCiAgICAieF9tYXggPSBtYXgoNiAqIG11LCBjdXRvZmYgKyAzICogbXUpXG4iLAogICAgInggPSBucC5saW5zcGFjZSgwLCB4X21heCwgMTAwMSlcbiIsCiAgICAidGFpbCA9IG5wLmxpbnNwYWNlKGN1dG9mZiwgeF9tYXgsIDEwMDEpXG4iLAogICAgInByaW50KGYnUChYID4ge2N1dG9mZjpnfSkgPSB7bnAuZXhwKC1jdXRvZmYvbXUpOi41Zn0nKVxuIiwKICAgICJmaWcsIGF4ID0gcGx0LnN1YnBsb3RzKGZpZ3NpemU9KDgsIDQuNSkpXG4iLAogICAgImF4LnBsb3QoeCwgZGVuc2l0eSh4KSwgbHc9Mi41LCBjb2xvcj0nIzExM2U3NCcpXG4iLAogICAgImF4LmZpbGxfYmV0d2Vlbih0YWlsLCAwLCBkZW5zaXR5KHRhaWwpLCBjb2xvcj0nIzAwNzg3MicsIGFscGhhPS4zMClcbiIsCiAgICAiYXgudmxpbmVzKGN1dG9mZiwgMCwgZGVuc2l0eShjdXRvZmYpLCBscz0nLS0nLCBjb2xvcj0nIzAwNzg3MicpXG4iLAogICAgImF4LnNldCh4bGltPSgwLCB4X21heCksIHlsaW09KDAsIDEuMTUvbXUpLCB4bGFiZWw9J0xpZmV0aW1lICh5ZWFycyknLFxuIiwKICAgICIgICAgICAgeWxhYmVsPSdQcm9iYWJpbGl0eSBkZW5zaXR5ICgxL3llYXIpJylcbiIsCiAgICAiXG4iLAogICAgImZpZy50aWdodF9sYXlvdXQoKVxuIiwKICAgICJwbHQuc2hvdygpIgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAibWFya2Rvd24iLAogICAibWV0YWRhdGEiOiB7fSwKICAgInNvdXJjZSI6IFsKICAgICIjIyBXb3JrIHNoZWV0IDQuMDUgwrcgQSBwYXJ0aWNsZSBpbiBhIHR1YmVcbiIsCiAgICAiXG4iLAogICAgIlRoZSB3YXZlIGZ1bmN0aW9uIGluc2lkZSB0aGUgdHViZSBpcyAkXFxwc2koeCk9XFxzcXJ0ezIvTH1cXGNvcyhcXHBpIHgvTCkkLiBJbiB1bml0cyBvZiAkdT14L0wkLCB0aGUgYXJlYSB1bmRlciAkTHxcXHBzaXxeMiQgZ2l2ZXMgdGhlIHByb2JhYmlsaXR5LiBDb21wYXJlIHRoZSBsYXN0IHF1YXJ0ZXIgd2l0aCB0aGUgY2VudGVyZWQgaW50ZXJ2YWwgJC0wLjEyNVxcbGVxIHVcXGxlcSAwLjEyNSQuIgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAiY29kZSIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwKICAgIm91dHB1dHMiOiBbXSwKICAgInNvdXJjZSI6IFsKICAgICJpbXBvcnQgbnVtcHkgYXMgbnBcbiIsCiAgICAiaW1wb3J0IG1hdHBsb3RsaWIucHlwbG90IGFzIHBsdFxuIiwKICAgICJcbiIsCiAgICAiYSwgYiA9IDAuMjUsIDAuNTAgICAgICAgIyBlbmRwb2ludHMgaW4gdW5pdHMgb2YgTFxuIiwKICAgICJhc3NlcnQgLTAuNSA8PSBhIDw9IGIgPD0gMC41XG4iLAogICAgIlxuIiwKICAgICJkZWYgc2NhbGVkX2RlbnNpdHkodSk6XG4iLAogICAgIiAgICByZXR1cm4gMiAqIG5wLmNvcyhucC5waSAqIHUpKioyXG4iLAogICAgIlxuIiwKICAgICJ1ID0gbnAubGluc3BhY2UoLTAuNSwgMC41LCAxMDAxKVxuIiwKICAgICJpbnRlcnZhbCA9IG5wLmxpbnNwYWNlKGEsIGIsIDEwMDEpXG4iLAogICAgImFyZWEgPSBucC50cmFwZXpvaWQgaWYgaGFzYXR0cihucCwgJ3RyYXBlem9pZCcpIGVsc2UgbnAudHJhcHpcbiIsCiAgICAicHJpbnQoZidQcm9iYWJpbGl0eSBpbiB0aGlzIGludGVydmFsID0ge2FyZWEoc2NhbGVkX2RlbnNpdHkoaW50ZXJ2YWwpLCBpbnRlcnZhbCk6LjVmfScpXG4iLAogICAgImZpZywgYXggPSBwbHQuc3VicGxvdHMoZmlnc2l6ZT0oOCwgNC41KSlcbiIsCiAgICAiYXgucGxvdCh1LCBzY2FsZWRfZGVuc2l0eSh1KSwgbHc9Mi41LCBjb2xvcj0nIzExM2U3NCcpXG4iLAogICAgImF4LmZpbGxfYmV0d2VlbihpbnRlcnZhbCwgMCwgc2NhbGVkX2RlbnNpdHkoaW50ZXJ2YWwpLCBjb2xvcj0nIzAwNzg3MicsIGFscGhhPS4zMClcbiIsCiAgICAiZm9yIGVuZCBpbiBbYSwgYl06XG4iLAogICAgIiAgICBheC52bGluZXMoZW5kLCAwLCBzY2FsZWRfZGVuc2l0eShlbmQpLCBjb2xvcj0nIzAwNzg3MicsIGxzPSctLScpXG4iLAogICAgImF4LnNldCh4bGltPSgtLjUsIC41KSwgeWxpbT0oMCwgMi4yKSwgeHRpY2tzPW5wLmxpbnNwYWNlKC0uNSwgLjUsIDUpLFxuIiwKICAgICIgICAgICAgeGxhYmVsPXInUG9zaXRpb24gJHgvTCQnLCB5bGFiZWw9cidTY2FsZWQgZGVuc2l0eSAkTHxcXHBzaXxeMiQnKVxuIiwKICAgICJcbiIsCiAgICAiZmlnLnRpZ2h0X2xheW91dCgpXG4iLAogICAgInBsdC5zaG93KCkiCiAgIF0KICB9LAogIHsKICAgImNlbGxfdHlwZSI6ICJtYXJrZG93biIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAic291cmNlIjogWwogICAgIiMjIFdvcmsgc2hlZXQgNC4xMCDCtyBBIGdsb2JhbCBwaGFzZSBmYWN0b3JcbiIsCiAgICAiXG4iLAogICAgIlVzZSB0aGUgdW5ub3JtYWxpemVkIGV4YW1wbGUgJFxccHNpKHgpPWVee2lcXHRoZXRhfVxcc2luIHgkLiBDb21wYXJlIHRoZSByZWFsIHBhcnQsIGltYWdpbmFyeSBwYXJ0IGFuZCBzcXVhcmVkIG1vZHVsdXMgYXQgJFxcdGhldGE9MCxcXHBpLzIsXFxwaSQuIgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAiY29kZSIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwKICAgIm91dHB1dHMiOiBbXSwKICAgInNvdXJjZSI6IFsKICAgICJpbXBvcnQgbnVtcHkgYXMgbnBcbiIsCiAgICAiaW1wb3J0IG1hdHBsb3RsaWIucHlwbG90IGFzIHBsdFxuIiwKICAgICJcbiIsCiAgICAidGhldGEgPSAwLjAgKiBucC5waSAgICAgICMgcmFkaWFuc1xuIiwKICAgICJ4ID0gbnAubGluc3BhY2UoMCwgbnAucGksIDEwMDEpXG4iLAogICAgInBzaSA9IG5wLmV4cCgxaiAqIHRoZXRhKSAqIG5wLnNpbih4KVxuIiwKICAgICJmaWcsIGF4ID0gcGx0LnN1YnBsb3RzKGZpZ3NpemU9KDgsIDQuNSkpXG4iLAogICAgImF4LmF4aGxpbmUoMCwgY29sb3I9JyM5ZWFhYjYnLCBsdz0xKVxuIiwKICAgICJheC5wbG90KHgsIHBzaS5yZWFsLCBjb2xvcj0nIzExM2U3NCcsIGx3PTIuNSwgbGFiZWw9cidSZSAkXFxwc2kkJylcbiIsCiAgICAiYXgucGxvdCh4LCBwc2kuaW1hZywgY29sb3I9JyNiZDRjMWInLCBscz0nLS0nLCBsdz0yLjUsIGxhYmVsPXInSW0gJFxccHNpJCcpXG4iLAogICAgImF4LnBsb3QoeCwgbnAuYWJzKHBzaSkqKjIsIGNvbG9yPScjMDA3ODcyJywgbHM9JzonLCBsdz0zLCBsYWJlbD1yJyR8XFxwc2l8XjIkJylcbiIsCiAgICAiYXguc2V0KHhsaW09KDAsIG5wLnBpKSwgeWxpbT0oLTEuMiwgMS4yKSwgeGxhYmVsPSdQb3NpdGlvbiB4JywgeWxhYmVsPSdGdW5jdGlvbiB2YWx1ZScpXG4iLAogICAgImF4LnNldF94dGlja3MobnAubGluc3BhY2UoMCwgbnAucGksIDUpKVxuIiwKICAgICJheC5zZXRfeHRpY2tsYWJlbHMoWycwJywgcickXFxwaS80JCcsIHInJFxccGkvMiQnLCByJyQzXFxwaS80JCcsIHInJFxccGkkJ10pXG4iLAogICAgImF4LmxlZ2VuZChuY29sPTMsIGxvYz0ndXBwZXIgY2VudGVyJywgYmJveF90b19hbmNob3I9KC41LCAxLjEzKSlcbiIsCiAgICAiXG4iLAogICAgImZpZy50aWdodF9sYXlvdXQoKVxuIiwKICAgICJwbHQuc2hvdygpIgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAibWFya2Rvd24iLAogICAibWV0YWRhdGEiOiB7fSwKICAgInNvdXJjZSI6IFsKICAgICIjIyBXb3JrIHNoZWV0IDQuMTggwrcgT3J0aG9nb25hbGl0eSBpbiBhIHVuaXQgYm94XG4iLAogICAgIlxuIiwKICAgICJGb3IgJDBcXGxlcSB4XFxsZXEgMSQsIHRoZSBub3JtYWxpemVkIHN0YXRlcyBhcmUgJFxccHNpX24oeCk9XFxzcXJ0ezJ9XFxzaW4oblxccGkgeCkkLiBDb21wYXJlIHRoZSBzaWduZWQgYXJlYXMgdW5kZXIgdGhlIHByb2R1Y3Qgd2l0aCAkbVxcbmUgbiQgYW5kICRtPW4kLiIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogImNvZGUiLAogICAibWV0YWRhdGEiOiB7fSwKICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsCiAgICJvdXRwdXRzIjogW10sCiAgICJzb3VyY2UiOiBbCiAgICAiaW1wb3J0IG51bXB5IGFzIG5wXG4iLAogICAgImltcG9ydCBtYXRwbG90bGliLnB5cGxvdCBhcyBwbHRcbiIsCiAgICAiXG4iLAogICAgIm0sIG4gPSAxLCAyXG4iLAogICAgImFzc2VydCBtID49IDEgYW5kIG4gPj0gMSBhbmQgaW50KG0pID09IG0gYW5kIGludChuKSA9PSBuXG4iLAogICAgIlxuIiwKICAgICJkZWYgd2F2ZShrLCB4KTpcbiIsCiAgICAiICAgIHJldHVybiBucC5zcXJ0KDIpICogbnAuc2luKGsgKiBucC5waSAqIHgpXG4iLAogICAgIlxuIiwKICAgICJ4ID0gbnAubGluc3BhY2UoMCwgMSwgNjAwMSlcbiIsCiAgICAicHJvZHVjdCA9IHdhdmUobSwgeCkgKiB3YXZlKG4sIHgpXG4iLAogICAgImFyZWEgPSBucC50cmFwZXpvaWQgaWYgaGFzYXR0cihucCwgJ3RyYXBlem9pZCcpIGVsc2UgbnAudHJhcHpcbiIsCiAgICAicHJpbnQoZidQb3NpdGl2ZSBhcmVhIHthcmVhKG5wLm1heGltdW0ocHJvZHVjdCwgMCksIHgpOi40Zn0nKVxuIiwKICAgICJwcmludChmJ05lZ2F0aXZlIGFyZWEge2FyZWEobnAubWluaW11bShwcm9kdWN0LCAwKSwgeCk6LjRmfScpXG4iLAogICAgInByaW50KGYnT3ZlcmxhcCB7cm91bmQoZmxvYXQoYXJlYShwcm9kdWN0LCB4KSksIDEwKSArIDAuMDouNGZ9JylcbiIsCiAgICAiXG4iLAogICAgImZpZywgKHRvcCwgYm90dG9tKSA9IHBsdC5zdWJwbG90cygyLCAxLCBmaWdzaXplPSg4LCA2KSwgc2hhcmV4PVRydWUpXG4iLAogICAgInRvcC5wbG90KHgsIHdhdmUobSwgeCksIGNvbG9yPScjMTEzZTc0JywgbHc9Mi41LCBsYWJlbD1mJ20gPSB7bX0nKVxuIiwKICAgICJ0b3AucGxvdCh4LCB3YXZlKG4sIHgpLCBjb2xvcj0nI2JkNGMxYicsIGx3PTIuNSwgbHM9Jy0tJywgbGFiZWw9ZiduID0ge259JylcbiIsCiAgICAidG9wLmxlZ2VuZChuY29sPTIpXG4iLAogICAgInRvcC5zZXRfeWxhYmVsKCdXYXZlIGZ1bmN0aW9uJylcbiIsCiAgICAiYm90dG9tLnBsb3QoeCwgcHJvZHVjdCwgY29sb3I9JyMxMTNlNzQnLCBsdz0yLjUpXG4iLAogICAgImJvdHRvbS5heGhsaW5lKDAsIGNvbG9yPScjOWVhYWI2JywgbHc9MSlcbiIsCiAgICAiYm90dG9tLmZpbGxfYmV0d2Vlbih4LCAwLCBucC5tYXhpbXVtKHByb2R1Y3QsIDApLCBjb2xvcj0nIzAwNzg3MicsIGFscGhhPS4zMClcbiIsCiAgICAiYm90dG9tLmZpbGxfYmV0d2Vlbih4LCAwLCBucC5taW5pbXVtKHByb2R1Y3QsIDApLCBjb2xvcj0nI2JkNGMxYicsIGFscGhhPS4zMClcbiIsCiAgICAiYm90dG9tLnNldCh4bGltPSgwLCAxKSwgeGxhYmVsPSdQb3NpdGlvbiB4JywgeWxhYmVsPSdQcm9kdWN0JylcbiIsCiAgICAiXG4iLAogICAgImZpZy50aWdodF9sYXlvdXQoKVxuIiwKICAgICJwbHQuc2hvdygpIgogICBdCiAgfQogXSwKICJtZXRhZGF0YSI6IHsKICAia2VybmVsc3BlYyI6IHsKICAgImRpc3BsYXlfbmFtZSI6ICJQeXRob24gMyIsCiAgICJsYW5ndWFnZSI6ICJweXRob24iLAogICAibmFtZSI6ICJweXRob24zIgogIH0sCiAgImxhbmd1YWdlX2luZm8iOiB7CiAgICJuYW1lIjogInB5dGhvbiIKICB9CiB9LAogIm5iZm9ybWF0IjogNCwKICJuYmZvcm1hdF9taW5vciI6IDQKfQo=" title="Download a Jupyter notebook with all six plotting examples">Download Python notebook <span aria-hidden="true">↓</span></a></div></header>
+<div class="wrap">
+<nav aria-label="Exercises" id="nav"></nav>
+<div class="top"><div><h1 id="title"></h1><p id="prompt"></p></div><div id="tag"></div></div>
+<main>
+<figure><div id="legend" class="legend"></div><svg xmlns="http://www.w3.org/2000/svg" id="plot" role="img" aria-labelledby="title prompt"></svg><figcaption id="caption"></figcaption></figure>
+<aside><div class="section"><h2>Explore the plot</h2><button id="reset" type="button">Reset</button></div>
+<div id="choices"></div><div id="numbers" class="reading" aria-live="polite"></div>
+<p id="note" class="note"></p><div id="extras"></div></aside>
+</main>
+<noscript>Open this file in a browser with JavaScript enabled to use the interactive plots.</noscript>
+</div>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const pages={
+'3.03':['Photoelectric effect','The photoelectric effect','At a fixed frequency, double the light intensity. What happens to the electron rate and the maximum kinetic energy?',{phi:2.30,nu:0.80,I:0.50}],
+'3.10':['Hydrogen','Hydrogen emission lines','Start with the transition from n = 4 to n = 2. What happens to the wavelength if the electron drops to n = 1 instead?',{ni:4,nf:2}],
+'3.14':['Lifetime','How long will a computer part last?','The mean lifetime is 10 years. Which area gives the probability that a part lasts more than 7 years?',{t:7,mu:10}],
+'4.05':['Tube','A particle in a tube','Compare the last quarter of the tube with an interval of the same width at the center. Which is more likely to contain the particle?',{a:0.25,b:0.50}],
+'4.10':['Phase','A global phase factor','Change the phase of a sine wave from 0 to π. Which curves change sign? Which curve stays fixed?',{theta:0}],
+'4.18':['Overlap','Orthogonality in a unit box','Compare the two wave functions with their product. What happens to the integral when the quantum numbers match?',{m:1,n:2,view:1}]
+};
+const c=299792458,h=6.62607015e-34,e=1.602176634e-19,pi=Math.PI;
+const navy='#113e74',rust='#bd4c1b',teal='#007872',violet='#803e9d';
+const hP=h*1e15/e,R=10973731.56816;
+function metal(phi,nu,I){
+ const nu0=phi/hP;
+ return {nu0,lambda0:c*1e-6/nu0,lambda:c*1e-6/nu,K:nu>=nu0?Math.max(0,hP*nu-phi):null,rate:nu>=nu0?I/(h*nu*1e33):0};
+}
+const E=n=>-h*c*R/e/(n*n);
+function emitted(ni,nf){
+ const wn=R*(1/(nf*nf)-1/(ni*ni));
+ return {wavenumber:wn/100,photon:E(ni)-E(nf),lambda:1e9/wn};
+}
+const density=(x,mu)=>Math.exp(-x/mu)/mu;
+const survival=(x,mu)=>Math.exp(-x/mu);
+const tube=u=>2*Math.cos(pi*u)**2,F=u=>u+Math.sin(2*pi*u)/(2*pi);
+const wave=(n,x)=>Math.SQRT2*Math.sin(n*pi*x);
+const overlap=(m,n,x)=>wave(m,x)*wave(n,x);
+function areas(m,n){
+ let above=0,below=0;
+ for(let i=0;i<6000;i++){const p=overlap(m,n,(i+.5)/6000)/6000;if(p>0)above+=p;else below+=p}
+ return [above,below];
+}
+function sync(id){
+ const set=(k,v)=>{state[k]=v;el(k).value=v;el(k).showValue()};
+ if(key==='3.10'&&state.nf>=state.ni){
+  if(id==='ni')set('nf',state.ni-1);else set('ni',state.nf+1);
+ }
+ if(key==='4.05'&&state.a>state.b){
+  if(id==='a')set('b',state.a);else set('a',state.b);
+ }
+}
+const minus=x=>String(x).replace(/-/g,'−');
+const fmt=(x,n=2)=>minus((Math.abs(x)<.5*10**(-n)?0:x).toFixed(n));
+const sub='₀₁₂₃₄₅₆';
+
+let key,state;
+el('nav').innerHTML=Object.entries(pages).map(([id,s])=>'<a href="#'+id+'"><b>'+id+'</b>'+s[0]+'</a>').join('');
+function slider(id,title,min,max,step,unit='',digits=0){
+ const section=document.createElement('div');section.className='slider';
+ section.innerHTML='<div class="line"><label for="'+id+'">'+title+'</label><output id="out'+id+'" for="'+id+'"></output></div><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+state[id]+'"><div class="ends" aria-hidden="true"><span>'+minus(min)+'</span><span>'+max+'</span></div>';
+ el('choices').append(section);
+ el(id).showValue=()=>el('out'+id).textContent=fmt(state[id],digits)+unit;
+ el(id).oninput=e=>{state[id]=Number(e.target.value);sync(id);el(id).showValue();draw()};el(id).showValue()
+}
+function buttons(id,lab,options){
+ const group=document.createElement('div');
+ group.innerHTML='<div>'+lab+'</div><div role="group" class="action" aria-label="'+lab+'">'+options.map((s,i)=>'<button type="button" aria-pressed="'+(i===state[id])+'">'+s+'</button>').join('')+'</div>';
+ el('choices').append(group);
+ const bs=group.querySelectorAll('button');
+ bs.forEach((b,i)=>b.onclick=()=>{state[id]=i;bs.forEach((q,j)=>q.setAttribute('aria-pressed',j===i));draw()});
+}
+function selectPage(){
+ const id=location.hash.slice(1);
+ key=Object.hasOwn(pages,id)?id:'3.03';const p=pages[key];state={...p[3]};
+ el('title').textContent=p[1];el('prompt').textContent=p[2];el('tag').textContent='Work sheet '+key;
+ document.title='Chem 334 · '+key+' · '+p[1];
+ for(const a of el('nav').children){if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ el('choices').replaceChildren();el('extras').replaceChildren();
+
+ switch(key){
+ case '3.03':slider('nu','Frequency ν',0.2,1.9,0.01,' PHz',2);slider('I','Intensity',0.1,1,0.05,' W/m²',2);slider('phi','Work function ϕ',2,5.5,0.05,' eV',2);break;
+ case '3.10':slider('ni','Initial level',2,6,1);slider('nf','Final level',1,5,1);break;
+ case '3.14':slider('t','Lifetime cutoff',0,30,0.5,' yr',1);slider('mu','Mean lifetime μ',5,15,1,' yr');break;
+ case '4.05':slider('a','Left endpoint a/L',-0.5,0.5,0.005,'',3);slider('b','Right endpoint b/L',-0.5,0.5,0.005,'',3);break;
+ case '4.10':slider('theta','Global phase θ',0,2,0.05,'π',2);break;
+ case '4.18':slider('m','First state m',1,6,1);slider('n','Second state n',1,6,1);buttons('view','Plot',['States','Product']);break;
+ }
+ draw();
+}
+function readout(rows){el('numbers').innerHTML=rows.map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')}
+function series(name,f,color,pattern='',start,end){return {name,f,color,pattern,start,end}}
+function draw(){
+ let x0=0,x1,y0=0,y1,ntx=5,nty=5,xLabel,yLabel,lines=[],dots=[],caption,note,guides=[],levels=false,fills=[],xtick;
+ const {phi,nu,I,ni,nf,t,mu,a,b,theta,m,n,view}=state;
+ if(key==='3.03'){
+  const q=metal(phi,nu,I);
+  x1=2;ntx=4;y1=7;nty=7;xLabel='Frequency ν (10¹⁵ Hz)';yLabel='Maximum kinetic energy (eV)';
+  lines=[series('K<sub>max</sub> = hν − ϕ',v=>hP*v-phi,navy,'',q.nu0),series('Threshold',null,teal,'5 4'),series('Incident light',null,rust,'5 4')];
+  guides=[[q.nu0,0,q.nu0,y1,teal],[nu,0,nu,y1,rust]];
+  if(q.K!==null)dots=[[nu,q.K,rust]];
+  readout([['Threshold ν₀',fmt(q.nu0,3)+' PHz'],['Cutoff λ₀',fmt(q.lambda0,1)+' nm'],['Incident λ',fmt(q.lambda,1)+' nm'],['K<sub>max</sub>',q.K===null?'No emission':fmt(q.K,3)+' eV'],['Electron rate',fmt(q.rate,3)]]);
+  el('numbers').innerHTML+='<div aria-hidden="true" style="margin-top:10px;height:6px;background:#d0e4e5"><div style="height:100%;width:'+Math.min(100,100*q.rate/3.125)+'%;background:#007872"></div></div>';
+  caption='The curve begins at the threshold frequency. One petahertz (PHz) is 10¹⁵ Hz.';
+  note='The rate is in 10¹⁸ electrons per m² per second. This idealized model counts one electron per photon at or above threshold.';
+ }else if(key==='3.10'){
+  const q=emitted(ni,nf);
+  x1=7;ntx=7;y0=-14;y1=0;nty=7;levels=true;xLabel='Principal quantum number n';yLabel='Energy (eV)';
+  lines=[series('Initial level',null,teal),series('Final level',null,rust),series('Other levels',null,navy)];
+  readout([['E'+sub[ni],fmt(E(ni),4)+' eV'],['E'+sub[nf],fmt(E(nf),4)+' eV'],['Photon energy',fmt(q.photon,4)+' eV'],['Wavenumber',fmt(q.wavenumber,1)+' cm⁻¹'],['Wavelength',fmt(q.lambda,2)+' nm']]);
+  caption='The arrow points from the higher energy level to the lower one. Zero energy is the ionization limit.';
+  note='Assume a fixed proton. Each level has energy Eₙ = −hcR∞/n². The photon carries away the difference in energy.';
+ }else if(key==='3.14'){
+  x1=60;ntx=6;y1=mu>=10?0.12:0.2;nty=mu>=10?6:5;
+  xLabel='Lifetime x (years)';yLabel='Probability density (yr⁻¹)';
+  const p=x=>density(x,mu);
+  lines=[series('Lifetime density',p,navy),series('Beyond '+t+' years',null,teal)];
+  guides=[[t,0,t,p(t),teal]];dots=[[t,p(t),teal]];fills=[[p,t,x1,teal]];
+  readout([['P(X > '+t+')',fmt(survival(t,mu),5)],['P(X ≤ '+t+')',fmt(1-survival(t,mu),5)]]);
+  caption='The shaded tail continues beyond 60 years. Its full area is included in the probability.';
+  note='For x ≥ 0, the density is f(x) = exp(−x/μ)/μ. Compare the height at the cutoff with the area to its right.';
+ }else if(key==='4.05'){
+  x0=-0.5;x1=0.5;ntx=4;y1=2.4;nty=6;
+  xLabel='Position x/L';yLabel='Scaled density L|ψ|²';
+  lines=[series('2 cos²(πx/L)',tube,navy),series('Selected interval',null,teal)];
+  guides=[[a,0,a,tube(a),teal],[b,0,b,tube(b),teal]];fills=[[tube,a,b,teal]];
+  readout([['Width (b − a)/L',fmt(b-a,3)],['P(a ≤ x ≤ b)',fmt(F(b)-F(a),5)]]);
+  caption='The area under the full curve is 1. The shaded area gives the probability between a and b.';
+  note='Inside the tube, ψ(x) = √(2/L) cos(πx/L). To center a quarter of the tube, set the endpoints to −0.125 and 0.125.';
+ }else if(key==='4.10'){
+  const re=Math.cos(pi*theta),im=Math.sin(pi*theta);
+  x1=pi;ntx=4;y0=-1.2;y1=1.2;nty=6;
+  xLabel='Position x';yLabel='Function value';xtick=v=>['0','π/4','π/2','3π/4','π'][Math.round(4*v/pi)];
+  lines=[series('Re ψ',x=>re*Math.sin(x),navy),series('Im ψ',x=>im*Math.sin(x),rust,'8 6'),series('|ψ|²',x=>Math.sin(x)**2,teal,'3 5')];
+  readout([['At x = π/2',''],['Re ψ',fmt(re,3)],['Im ψ',fmt(im,3)],['|ψ|²',fmt(re*re+im*im,3)]]);
+  caption='ψ(x) = exp(iθ) sin x. The same phase multiplies the wave at every position.';
+  note='The example uses an unnormalized sine wave. Compare the real and imaginary parts at θ = 0, π/2 and π.';
+ }else{
+  x1=1;ntx=4;y0=view?-2.4:-1.6;y1=-y0;nty=view?6:4;
+  xLabel='Position x';yLabel=view?'Product of states':'Wave function';
+  const p=x=>overlap(m,n,x),[positive,negative]=areas(m,n);
+  if(view){
+   lines=[series('ψ'+sub[m]+' ψ'+sub[n],p,navy),series('Positive',null,teal),series('Negative',null,rust)];
+   fills=[[x=>Math.max(0,p(x)),0,1,teal],[x=>Math.min(0,p(x)),0,1,rust]];
+  }else{
+   lines=[series('ψ'+sub[m],x=>wave(m,x),navy),series('ψ'+sub[n],x=>wave(n,x),rust,'8 6')];
+  }
+  readout([['Positive area',fmt(positive,4)],['Negative area',fmt(negative,4)],['Overlap',fmt(positive+negative,4)]]);
+  caption=view?'The overlap is the sum of the signed areas.':'Both states are normalized on the interval from 0 to 1.';
+  note='For a unit box, ψₙ(x) = √2 sin(nπx). The functions are real, so the overlap is the integral of their product.';
+ }
+ el('caption').textContent=caption;el('note').textContent=note;
+ el('legend').innerHTML=lines.map(q=>'<span><i class="sample" style="border-color:'+q.color+';border-top-style:'+(q.pattern?'dashed':'solid')+'"></i>'+q.name+'</span>').join('');
+ graph({x0,x1,y0,y1,ntx,nty,xLabel,yLabel,lines,dots,guides,levels,fills,xtick});
+}
+function graph({x0,x1,y0,y1,ntx,nty,xLabel,yLabel,lines,dots,guides,levels,fills,xtick}){
+ const svg=el('plot'),W=svg.clientWidth||800,H=svg.clientHeight||430;
+ const small=W<580,fs=small?12:16;
+ const L=small?55:79,R=small?19:28,top=17,bot=small?48:62;
+ let w=W-L-R,u=H-top-bot,left=L,up=top;
+ 
+ const X=v=>left+w*(v-x0)/(x1-x0),Y=v=>up+u-u*(v-y0)/(y1-y0);
+ let buf='<defs><clipPath id="clip"><rect x="'+(left-1.5)+'" y="'+up+'" width="'+(w+3)+'" height="'+(u+1.5)+'"/></clipPath></defs>';
+ const line=(x,y,m,n,color='#dbe3eb',width=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+m+'" y2="'+n+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+ const text=(x,y,s,anchor='middle',size=fs,style='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="#304761" text-anchor="'+anchor+'" '+style+'>'+s+'</text>';
+ const tick=n=>minus(Number(n.toFixed(2)));
+ for(let j=0;j<=ntx;j++){let v=x0+(x1-x0)*j/ntx;if(levels&&(j===0||j===ntx))continue;buf+=line(X(v),up,X(v),up+u)+text(X(v),up+u+fs+8,xtick?xtick(v):tick(v))}
+ const yn=(small&&nty>=8&&nty%2===0)?nty/2:nty;
+ for(let j=0;j<=yn;j++){let v=y0+(y1-y0)*j/yn;buf+=line(left,Y(v),left+w,Y(v))+text(left-9,Y(v)+fs*.33,tick(v),'end')}
+ buf+=line(left,Y(0),left+w,Y(0),'#758598',1.6)+line(X(0),up,X(0),up+u,'#758598',1.6);
+ buf+=text(left+w/2,up+u+bot-5,xLabel,'middle',fs+1,'font-weight="600"');
+ const ya=small?13:19,yb=up+u/2,yl=small?Math.min(13,Math.max(10,(H-12)/(0.53*yLabel.length))):17;
+ buf+=text(ya,yb,yLabel,'middle',yl,'font-weight="600" transform="rotate(-90 '+ya+' '+yb+')"');
+ buf+='<g clip-path="url(#clip)">';
+
+ const trace=(f,a,b,N=800)=>{
+  let path='';
+  for(let i=0;i<=N;i++){
+   const v=a+i*(b-a)/N;
+   path+=(i?'L':'M')+X(v).toFixed(2)+' '+Y(f(v)).toFixed(2);
+  }
+  return path;
+ };
+ for(const [f,a,b,col] of fills){
+  const d=trace(f,a,b)+' L'+X(b)+' '+Y(0)+' L'+X(a)+' '+Y(0)+' Z';
+  buf+='<path d="'+d+'" fill="'+col+'" fill-opacity=".29"/>';
+ }
+ for(const [a,b,c,d,col] of guides)buf+=line(X(a),Y(b),X(c),Y(d),col||'#658299',1.8,'5 4');
+ for(const q of lines){
+  if(!q.f)continue;
+  const path=trace(q.f,q.start??x0,q.end??x1);
+  buf+='<path d="'+path+'" fill="none" stroke="'+q.color+'" stroke-width="'+(small?2.4:3.1)+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+q.pattern+'"/>';
+ }
+ for(const [vx,vy,col] of dots)buf+='<circle cx="'+X(vx)+'" cy="'+Y(vy)+'" r="5.4" stroke="#fff" stroke-width="1.8" fill="'+col+'"/>';
+ if(levels){
+  const {ni,nf}=state;
+  for(let j=1;j<=6;j++){
+   const yy=Y(E(j)),selected=(j===ni||j===nf);
+   buf+=line(X(j-.35),yy,X(j+.35),yy,j===ni?teal:j===nf?rust:navy,selected?5:3);
+  }
+  const ax=X(ni),ay=Y(E(ni)),bx=X(nf),by=Y(E(nf));
+  const angle=Math.atan2(by-ay,bx-ax),r=small?9:14;
+  const d=[-.42,.42].map(t=>[bx-r*Math.cos(angle+t),by-r*Math.sin(angle+t)]);
+  buf+=line(ax,ay,bx,by,violet,2.4);
+  for(const p of d)buf+=line(bx,by,p[0],p[1],violet,2.6);
+  buf+=text(X(4.9),Y(-10.9),ni+' → '+nf,'middle',fs+4,'font-weight="700"');
+  buf+=text(X(4.9),Y(-10.9)+fs+11,fmt(emitted(ni,nf).lambda,2)+' nm','middle',fs+1);
+ }
+ svg.innerHTML=buf+'</g>';
+}
+el('reset').onclick=selectPage;
+window.addEventListener('hashchange',selectPage);
+window.addEventListener('resize',draw);
+selectPage();
+
+</script>
+</body></html>
