@@ -1,222 +1,466 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chem 334 · Interactive plots</title>
+<title>Interactive plots · CHEM 334 · Liu Lab</title>
+<meta name="description" content="Quantum mechanics plots and Python notebooks for CHEM 334. Find a plot by week, worksheet number or topic.">
 <style>
-:root{color-scheme:light;--ink:#142f56;--text:#213345;--muted:#4d6076;--rule:#d6dfe8;--teal:#006e72;--soft:#f1f7f7}
+:root{color-scheme:light;--ink:#122d53;--deep:#102b4b;--muted:#4b6278;--line:#dce5eb;--teal:#006e72;--wash:#eef7f7}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:#122d53;color:#fff}
-.wrap{width:min(1320px,94%);margin:auto}
-header .wrap,nav,.section,.top,.line,.legend,.action,.row{display:flex;align-items:center;gap:15px}
-header .wrap{height:68px;justify-content:space-between}
-.brand{font-weight:700;display:flex;align-items:center;gap:16px;font-size:21px;letter-spacing:-.5px}
-.brand span{font-size:16px;font-weight:400;letter-spacing:.1px;border-left:1px solid #7590a9;padding-left:16px}
-a,button{color:inherit}button,input{font:inherit}button,a,input{cursor:pointer}
-button{background:none;border:none;padding:0;font-weight:600}
-:focus-visible{outline:3px solid #dd8a21;outline-offset:3px}
-#download{display:flex;align-items:center;gap:9px;color:white;font-size:15px;text-decoration:underline;text-underline-offset:4px}
-nav{gap:0;justify-content:space-between;border-bottom:1px solid var(--rule);font-size:15px;flex-wrap:wrap}
-nav a{padding:16px 4px 13px;border-bottom:3px solid transparent;color:var(--muted);text-decoration:none;font-weight:500}
-nav b{margin-right:6px;font-variant-numeric:tabular-nums}
-nav a[aria-current],nav a:hover{border-color:var(--teal);color:var(--teal)}
-.top{margin:clamp(18px,3.5vh,40px) 0 22px;align-items:flex-start;justify-content:space-between;gap:25px}
-h1{font:normal clamp(30px,3.2vw,46px)/1.12 Georgia,serif;color:var(--ink);margin:0 0 12px;letter-spacing:-1px}
-p{margin:0}#prompt{font-size:clamp(17px,1.55vw,21px);color:var(--muted);max-width:940px}
-#tag{color:var(--teal);font-weight:650;white-space:nowrap;padding-top:9px;font-size:17px}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(284px,27%);column-gap:3%;align-items:start;border-top:1px solid var(--rule);padding:24px 0}
-figure{margin:0;min-width:0}
-.legend{flex-wrap:wrap;justify-content:center;gap:7px 25px;margin-bottom:8px;font-weight:600}
-.legend span{display:flex;align-items:center;gap:7px}
-.sample{width:28px;border-top:3px solid;display:inline-block}
-#plot{display:block;width:100%;height:clamp(325px,49vh,575px);font-variant-numeric:tabular-nums;overflow:visible}
-aside{border-left:1px solid var(--rule);padding-left:9%;min-height:300px}
-.section{justify-content:space-between;gap:8px;margin-bottom:20px}
-h2{font:600 20px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;color:var(--ink)}
-#reset{font-size:15px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
-.slider{margin-bottom:19px}
-.line,.row{justify-content:space-between;gap:8px}
-.line{font-weight:550}
-.line output,.row b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:650}
-.line output{color:var(--teal);font-size:18px}
-input[type=range]{width:100%;accent-color:var(--teal);margin:6px 0 0;height:21px;display:block}
-.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
-.action{gap:0;overflow:hidden;border:1px solid #98b1be;border-radius:6px;margin:8px 0 19px}
-.action button{flex:1;padding:9px 4px;color:#3c536f;font-size:15px}
-.action button+button{border-left:1px solid #98b1be}
-.action button[aria-pressed=true]{background:var(--teal);color:#fff}
-.reading{padding:15px 17px;background:var(--soft);border-left:3px solid var(--teal);margin:18px 0}
-.row+.row{margin-top:6px}.row b{white-space:nowrap}.row span{color:#305561}
-.note{font-size:15px;color:var(--muted);line-height:1.45}
-figcaption{font-size:15px;text-align:center;color:var(--muted);padding:6px 0 0}
-#extras{margin-top:14px;color:var(--teal)}
-#extras a{font-size:15px;text-underline-offset:3px;font-weight:550}
-#choices>label{font-weight:550}
-@media(max-width:1030px){nav{display:grid;grid-template-columns:repeat(3,1fr)}nav a{text-align:center;padding:8px 0}#plot{height:390px}aside{padding-left:6%}}
-@media(max-width:780px){.wrap{width:92%}header .wrap{height:54px}.brand{font-size:18px}.brand span{display:none}#download{font-size:14px}nav a{font-size:13px}nav b{display:block;margin-right:0}main{grid-template-columns:minmax(0,1fr);padding:15px 0}.top{margin:19px 0 16px}#tag{display:none}h1{font-size:29px;margin-bottom:7px}#prompt{font-size:16px}#plot{height:clamp(265px,44vh,410px)}aside{border:0;border-top:1px solid var(--rule);padding:16px 0;margin-top:15px;min-height:0}.section{margin-bottom:12px}.legend{font-size:14px;gap:6px 14px}.sample{width:20px}.slider{margin-bottom:12px}figcaption{font-size:14px}}
-</style></head>
+body{margin:0;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:#fff}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #db8219;outline-offset:3px}
+[hidden]{display:none!important}
+p,h1,h2,h3{margin:0}
+.wrap{width:min(1120px,92%);margin:0 auto}
+header{background:var(--ink);color:white}
+header .wrap,.course,.intro,.find,.plot,.item,h2,.revisit a,.books a{display:flex;align-items:center}
+header .wrap{min-height:68px;justify-content:space-between;gap:12px}
+.course{gap:17px;line-height:1.3}
+.course strong{font-size:21px;letter-spacing:-.4px}
+.course span{border-left:1px solid #7995ac;padding-left:17px}
+.home{font-size:15px;font-weight:550}
+.home:hover,.resources a:hover{text-decoration:underline;text-underline-offset:4px}
+.intro{justify-content:space-between;gap:24px;padding:36px 0 28px;border-bottom:1px solid var(--line)}
+h1{color:var(--deep);font-size:clamp(33px,4vw,43px);line-height:1.15;letter-spacing:-1.35px}
+#count{color:var(--muted);margin-top:7px;font-size:16px;font-variant-numeric:tabular-nums}
+.find{position:relative;width:min(385px,45%)}
+.find svg{width:21px;height:21px;color:var(--teal);position:absolute;left:15px;pointer-events:none}
+input,button,select{font:inherit;color:inherit}
+input{padding:12px 14px 12px 46px;background:white;border:1px solid #a5b7c5;border-radius:7px;width:100%;min-width:0}
+input::placeholder{color:#50657b;opacity:1}
+.content{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(32px,5vw,74px);align-items:start;padding:32px 0 54px}
+aside{position:sticky;top:18px;overflow:auto;max-height:calc(100vh - 36px);padding:5px 7px 10px 4px}
+nav a{display:flex;align-items:center;gap:13px;padding:7px 6px 7px 13px;line-height:1.35;font-size:15px;color:var(--muted);border-left:2px solid var(--line)}
+nav span{font-variant-numeric:tabular-nums;color:#5c7183;font-size:14px}
+nav a[aria-current],nav a:hover{color:var(--teal);border-color:var(--teal);background:var(--wash)}
+nav a[aria-current]{font-weight:650}
+nav a[aria-current] span{color:inherit}
+.cap,h2 span{color:var(--teal);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px}
+.cap{margin:0 0 12px 14px}
+nav .end{margin-top:14px;color:var(--teal);font-weight:600}
+nav .end+ .end{margin:0}
+.jumpbar,#jump{display:none}
+main{min-width:0}
+section{scroll-margin-top:22px;margin-bottom:36px}
+h2{font-size:23px;letter-spacing:-.45px;line-height:1.28;align-items:baseline;gap:15px;flex-wrap:wrap;padding-bottom:13px;border-bottom:2px solid #9ab8c5}
+h2 span{white-space:nowrap}
+.plot{gap:23px;min-height:87px;padding:14px 9px 14px 2px;border-bottom:1px solid var(--line)}
+.plot:hover,.revisit a:hover,.books a:hover{background:#f2f8fa}
+.plot:hover .item,.plot:focus-visible .item{color:var(--teal)}
+.trace{flex:0 0 auto;width:86px;height:42px}
+.details{min-width:0}
+.item{align-items:baseline;gap:10px;font-size:17px;line-height:1.3;font-weight:650;letter-spacing:-.15px}
+.item b{font-weight:650;color:var(--teal);font-variant-numeric:tabular-nums;white-space:nowrap}
+.summary,.review,.resources p,.downloads p,#empty{display:block;color:var(--muted);font-size:15px}
+.summary{margin-top:4px}
+.arrow{width:20px;height:20px;flex:none;color:var(--teal);margin-left:auto}
+.revisit,.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 25px}
+.review,.downloads p{margin:16px 0 4px}
+.revisit a,.books a{gap:5px 10px;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 6px 14px 0;font-weight:600}
+small{font-size:14px;color:var(--teal);font-weight:500}
+.resources h3{font-size:16px;margin:18px 0 5px}
+.resources p{display:flex;flex-wrap:wrap;gap:7px 22px}
+.resources a,#empty button,footer a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+#empty{padding:24px 0}
+#empty button{background:none;border:0;padding:0;cursor:pointer}
+footer{font-size:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;padding:22px 0 32px;color:var(--muted)}
+@media(max-height:730px){nav a{padding-block:5px}}
+@media(max-width:960px){
+.content{grid-template-columns:211px minmax(0,1fr);gap:26px}
+nav a{font-size:14px;gap:10px}.plot{gap:16px}.trace{width:70px}
+}
+@media(max-width:810px){
+.content{display:block;padding-top:0}
+aside{display:none}
+#jump{display:block;width:100%;background:white;border:1px solid #a5b7c5;border-radius:6px;height:46px;padding:0 10px}
+.jumpbar{display:block;position:sticky;top:0;background:#fff;z-index:1;padding:12px 0 17px}
+section{scroll-margin-top:80px;margin-bottom:28px}
+.intro{padding:24px 0 10px;border:0}
+.course strong{font-size:19px}.course span{font-size:15px}
+h2{font-size:21px;gap:6px 12px}
+}
+@media(max-width:650px){
+header .wrap{min-height:60px}.home{font-size:14px}.course span{display:none}
+.intro{display:block;padding-bottom:0}
+.find{margin-top:18px;width:100%}
+.revisit,.books{display:block}
+.plot{padding:15px 2px;gap:12px}.arrow{width:16px;height:16px}
+.item{font-size:16px;display:block}.item b{margin-right:5px}
+.summary{font-size:14px}.trace{width:58px;height:32px}
+h2{display:block;font-size:21px;padding-bottom:10px}
+h2 span{display:block;margin-bottom:4px;font-size:12px}
+footer{font-size:14px}
+}
+@media(max-width:370px){.trace{display:none}.home{font-size:13px}.course strong{font-size:17px}}
+</style>
+</head>
 <body>
-<header><div class="wrap"><div class="brand">CHEM 334 <span>Quantum Mechanics</span></div>
-<a id="download" download="Chem334_Plots.ipynb" href="data:application/octet-stream;base64,ewogImNlbGxzIjogWwogIHsKICAgImNlbGxfdHlwZSI6ICJtYXJrZG93biIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAic291cmNlIjogWwogICAgIiMgQ2hlbSAzMzQgwrcgUGxvdHRpbmcgZXhlcmNpc2VzXG4iLAogICAgIlxuIiwKICAgICJTa2V0Y2ggeW91ciBwcmVkaWN0aW9uIG9uIHRoZSB3b3Jrc2hlZXQuIFNlbGVjdCBhbnkgY29kZSBjZWxsIGFuZCBwcmVzcyAqKlNoaWZ0K0VudGVyKiogdG8gcnVuIGl0LiBFYWNoIGNlbGwgaXMgaW5kZXBlbmRlbnQgYW5kIHVzZXMgb25seSBOdW1QeSBhbmQgTWF0cGxvdGxpYi4gQ2hhbmdlIGEgcGFyYW1ldGVyIG5lYXIgdGhlIHRvcCBhbmQgcnVuIHRoZSBjZWxsIGFnYWluIHRvIGNvbXBhcmUuIgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAibWFya2Rvd24iLAogICAibWV0YWRhdGEiOiB7fSwKICAgInNvdXJjZSI6IFsKICAgICIjIyBXb3JrIHNoZWV0IDEuMDIgwrcgQmxhY2tib2R5IHJhZGlhdGlvbiBieSB3YXZlbGVuZ3RoXG4iLAogICAgIlxuIiwKICAgICJDb21wYXJlIHRoZSBwb3NpdGlvbnMgYW5kIGhlaWdodHMgb2YgdGhlIHBlYWtzLiBCb3RoIGN1cnZlcyB1c2UgdGhlIHBlYWsgb2YgdGhlIDUwMDAgSyBzcGVjdHJ1bSBhcyBhIGNvbW1vbiByZWZlcmVuY2UuIgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAiY29kZSIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwKICAgIm91dHB1dHMiOiBbXSwKICAgInNvdXJjZSI6IFsKICAgICJpbXBvcnQgbnVtcHkgYXMgbnBcbiIsCiAgICAiaW1wb3J0IG1hdHBsb3RsaWIucHlwbG90IGFzIHBsdFxuIiwKICAgICJcbiIsCiAgICAidGVtcGVyYXR1cmVzID0gWzM1MDAsIDUwMDBdICAjIEtcbiIsCiAgICAid2F2ZWxlbmd0aF91bSA9IG5wLmxpbnNwYWNlKDAuMSwgMy4wLCAxNTAwKVxuIiwKICAgICJcbiIsCiAgICAiaCwgYywga0IgPSA2LjYyNjA3MDE1ZS0zNCwgMjk5NzkyNDU4LjAsIDEuMzgwNjQ5ZS0yM1xuIiwKICAgICJcbiIsCiAgICAiZGVmIHJhZGlhbmNlKHdhdmVsZW5ndGhfbSwgVCk6XG4iLAogICAgIiAgICB4ID0gaCAqIGMgLyAod2F2ZWxlbmd0aF9tICoga0IgKiBUKVxuIiwKICAgICIgICAgcmV0dXJuIDIgKiBoICogYyoqMiAvICh3YXZlbGVuZ3RoX20qKjUgKiBucC5leHBtMSh4KSlcbiIsCiAgICAiXG4iLAogICAgInJlZmVyZW5jZV9UID0gNTAwMCAgIyBLXG4iLAogICAgInBlYWtfbSA9IDIuODk3NzcxOTU1ZS0zIC8gcmVmZXJlbmNlX1QgICMgV2llbiBkaXNwbGFjZW1lbnQgbGF3XG4iLAogICAgInJlZmVyZW5jZV9wZWFrID0gcmFkaWFuY2UocGVha19tLCByZWZlcmVuY2VfVClcbiIsCiAgICAiXG4iLAogICAgImZpZywgYXggPSBwbHQuc3VicGxvdHMoZmlnc2l6ZT0oNywgNCkpXG4iLAogICAgImZvciBULCBzdHlsZSBpbiB6aXAodGVtcGVyYXR1cmVzLCBbXCItXCIsIFwiLS1cIl0pOlxuIiwKICAgICIgICAgQiA9IHJhZGlhbmNlKHdhdmVsZW5ndGhfdW0gKiAxZS02LCBUKVxuIiwKICAgICIgICAgYXgucGxvdCh3YXZlbGVuZ3RoX3VtLCBCIC8gcmVmZXJlbmNlX3BlYWssIHN0eWxlLCBsdz0yLCBsYWJlbD1mXCJ7VH0gS1wiKVxuIiwKICAgICJheC5zZXQoeGxhYmVsPVwiV2F2ZWxlbmd0aCAowrVtKVwiLCB5bGFiZWw9clwiJEJfXFxsYW1iZGEkIC8gcGVhayBhdCA1MDAwIEtcIixcbiIsCiAgICAiICAgICAgIHhsaW09KHdhdmVsZW5ndGhfdW1bMF0sIHdhdmVsZW5ndGhfdW1bLTFdKSwgeWxpbT0oMCwgTm9uZSkpXG4iLAogICAgImF4LmdyaWQoYWxwaGE9MC4yKVxuIiwKICAgICJheC5sZWdlbmQoKVxuIiwKICAgICJcbiIsCiAgICAiZmlnLnRpZ2h0X2xheW91dCgpXG4iLAogICAgInBsdC5zaG93KCkiCiAgIF0KICB9LAogIHsKICAgImNlbGxfdHlwZSI6ICJtYXJrZG93biIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAic291cmNlIjogWwogICAgIiMjIFdvcmsgc2hlZXQgMS4wMyDCtyBDbGFzc2ljYWwgZW5lcmd5IGRlbnNpdHlcbiIsCiAgICAiXG4iLAogICAgIlNrZXRjaCBib3RoIHRlbXBlcmF0dXJlcyBvbiB0aGUgc2FtZSBmcmVxdWVuY3kgYXhpcy4gV2hpY2ggcGFydHMgb2YgeW91ciBza2V0Y2ggY2hhbmdlIHdoZW4geW91IGFkanVzdCB0aGUgdGVtcGVyYXR1cmU/IgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAiY29kZSIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwKICAgIm91dHB1dHMiOiBbXSwKICAgInNvdXJjZSI6IFsKICAgICJpbXBvcnQgbnVtcHkgYXMgbnBcbiIsCiAgICAiaW1wb3J0IG1hdHBsb3RsaWIucHlwbG90IGFzIHBsdFxuIiwKICAgICJcbiIsCiAgICAidGVtcGVyYXR1cmVzID0gWzI5OCwgNDAwXSAgIyBLXG4iLAogICAgImZyZXF1ZW5jeV9USHogPSBucC5saW5zcGFjZSgwLCAxMCwgNjAwKVxuIiwKICAgICJcbiIsCiAgICAiYywga0IgPSAyOTk3OTI0NTguMCwgMS4zODA2NDllLTIzXG4iLAogICAgIm51ID0gZnJlcXVlbmN5X1RIeiAqIDFlMTIgICMgSHpcbiIsCiAgICAiXG4iLAogICAgImZpZywgYXggPSBwbHQuc3VicGxvdHMoZmlnc2l6ZT0oNywgNCkpXG4iLAogICAgImZvciBULCBzdHlsZSBpbiB6aXAodGVtcGVyYXR1cmVzLCBbXCItXCIsIFwiLS1cIl0pOlxuIiwKICAgICIgICAgcmhvID0gOCAqIG5wLnBpICoga0IgKiBUICogbnUqKjIgLyBjKiozXG4iLAogICAgIiAgICBheC5wbG90KGZyZXF1ZW5jeV9USHosIHJobyAvIDFlLTE5LCBzdHlsZSwgbHc9MiwgbGFiZWw9Zlwie1R9IEtcIilcbiIsCiAgICAiYXguc2V0KHhsYWJlbD1cIkZyZXF1ZW5jeSAoVEh6KVwiLCB4bGltPSgwLCBmcmVxdWVuY3lfVEh6Wy0xXSksIHlsaW09KDAsIE5vbmUpLFxuIiwKICAgICIgICAgICAgeWxhYmVsPXJcIiRcXHJob19cXG51JCAoJDEwXnstMTl9JCBKIG0kXnstM30kIEh6JF57LTF9JClcIilcbiIsCiAgICAiYXguZ3JpZChhbHBoYT0wLjIpXG4iLAogICAgImF4LmxlZ2VuZCgpXG4iLAogICAgIlxuIiwKICAgICJmaWcudGlnaHRfbGF5b3V0KClcbiIsCiAgICAicGx0LnNob3coKSIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogIm1hcmtkb3duIiwKICAgIm1ldGFkYXRhIjoge30sCiAgICJzb3VyY2UiOiBbCiAgICAiIyMgV29yayBzaGVldHMgMS4wNWEgYW5kIDEuMDViIMK3IFBsYW5jayBhbmQgUmF5bGVpZ2jigJNKZWFucyBzcGVjdHJhXG4iLAogICAgIlxuIiwKICAgICJDb21wYXJlIHRoZSB0d28gbW9kZWxzIGF0IHRoZSBzYW1lIHRlbXBlcmF0dXJlLiBDaGVjayB0aGUgYXhpcyBzY2FsZXMgYmVmb3JlIGNvbXBhcmluZyB0aGUgcGFuZWxzLiBVc2UgdGhlIHNlY29uZCBwYW5lbCB0byB0ZXN0IHlvdXIgVGF5bG9yIGFwcHJveGltYXRpb24uIgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAiY29kZSIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwKICAgIm91dHB1dHMiOiBbXSwKICAgInNvdXJjZSI6IFsKICAgICJpbXBvcnQgbnVtcHkgYXMgbnBcbiIsCiAgICAiaW1wb3J0IG1hdHBsb3RsaWIucHlwbG90IGFzIHBsdFxuIiwKICAgICJcbiIsCiAgICAiVCA9IDI5OCAgIyBLXG4iLAogICAgIiMgRWFjaCB0dXBsZSBnaXZlcyB0aGUgdXBwZXIgZnJlcXVlbmN5IGluIFRIeiwgdGhlIHktYXhpcyBleHBvbmVudCBhbmQgdGhlIHkgbGltaXQuXG4iLAogICAgInBhbmVscyA9IFsoNDIsIC0xOSwgMyksICgxLCAtMjEsIDQpXVxuIiwKICAgICJcbiIsCiAgICAiaCwgYywga0IgPSA2LjYyNjA3MDE1ZS0zNCwgMjk5NzkyNDU4LjAsIDEuMzgwNjQ5ZS0yM1xuIiwKICAgICJmaWcsIGF4ZXMgPSBwbHQuc3VicGxvdHMoMSwgMiwgZmlnc2l6ZT0oMTAsIDQpKVxuIiwKICAgICJmb3IgYXgsIChtYXhfVEh6LCBleHBvbmVudCwgeV9tYXgpIGluIHppcChheGVzLCBwYW5lbHMpOlxuIiwKICAgICIgICAgZnJlcXVlbmN5X1RIeiA9IG5wLmxpbnNwYWNlKDAsIG1heF9USHosIDEyMDApXG4iLAogICAgIiAgICBudSA9IGZyZXF1ZW5jeV9USHogKiAxZTEyXG4iLAogICAgIiAgICBjbGFzc2ljYWwgPSA4ICogbnAucGkgKiBrQiAqIFQgKiBudSoqMiAvIGMqKjNcbiIsCiAgICAiXG4iLAogICAgIiAgICAjIFVzZSB0aGUgbGltaXRpbmcgdmFsdWUgYXQgemVybyBmcmVxdWVuY3kgdG8gYXZvaWQgZGl2aXNpb24gYnkgemVyby5cbiIsCiAgICAiICAgIHBsYW5jayA9IG5wLnplcm9zX2xpa2UobnUpXG4iLAogICAgIiAgICBmID0gbnVbMTpdXG4iLAogICAgIiAgICBwbGFuY2tbMTpdID0gOCAqIG5wLnBpICogaCAqIChmIC8gYykqKjMgLyBucC5leHBtMShoICogZiAvIChrQiAqIFQpKVxuIiwKICAgICJcbiIsCiAgICAiICAgIHNjYWxlID0gMTAuMCoqZXhwb25lbnRcbiIsCiAgICAiICAgIGF4LnBsb3QoZnJlcXVlbmN5X1RIeiwgcGxhbmNrIC8gc2NhbGUsIGx3PTIsIGxhYmVsPVwiUGxhbmNrXCIpXG4iLAogICAgIiAgICBheC5wbG90KGZyZXF1ZW5jeV9USHosIGNsYXNzaWNhbCAvIHNjYWxlLCBcIi0tXCIsIGx3PTIsIGxhYmVsPVwiUmF5bGVpZ2jigJNKZWFuc1wiKVxuIiwKICAgICIgICAgYXguc2V0KHhsaW09KDAsIG1heF9USHopLCB5bGltPSgwLCB5X21heCksIHhsYWJlbD1cIkZyZXF1ZW5jeSAoVEh6KVwiLFxuIiwKICAgICIgICAgICAgICAgIHlsYWJlbD1yZlwiJFxccmhvX1xcbnUkICgkMTBee3t7ZXhwb25lbnR9fX0kIEogbSRee3stM319JCBIeiRee3stMX19JClcIilcbiIsCiAgICAiICAgIGF4LmdyaWQoYWxwaGE9MC4yKVxuIiwKICAgICIgICAgYXgubGVnZW5kKGxvYz1cImJlc3RcIilcbiIsCiAgICAiXG4iLAogICAgImZpZy50aWdodF9sYXlvdXQoKVxuIiwKICAgICJwbHQuc2hvdygpIgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAibWFya2Rvd24iLAogICAibWV0YWRhdGEiOiB7fSwKICAgInNvdXJjZSI6IFsKICAgICIjIyBXb3JrIHNoZWV0IDIuMDRiIMK3IFRheWxvciBwb2x5bm9taWFscyBmb3IgdGhlIG5hdHVyYWwgbG9nYXJpdGhtXG4iLAogICAgIlxuIiwKICAgICJTdGFydCBhdCAkeD0xJC4gQ29tcGFyZSB0aGUgZ3JhcGggb2YgJFxcbG4geCQgd2l0aCBlYWNoIHBvbHlub21pYWwgY2xvc2UgdG8gdGhlIGV4cGFuc2lvbiBwb2ludCBhbmQgZmFydGhlciBhd2F5LiIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogImNvZGUiLAogICAibWV0YWRhdGEiOiB7fSwKICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsCiAgICJvdXRwdXRzIjogW10sCiAgICJzb3VyY2UiOiBbCiAgICAiaW1wb3J0IG51bXB5IGFzIG5wXG4iLAogICAgImltcG9ydCBtYXRwbG90bGliLnB5cGxvdCBhcyBwbHRcbiIsCiAgICAiXG4iLAogICAgImNlbnRlciA9IDEuMCAgIyBDaG9vc2UgYSBwb3NpdGl2ZSBleHBhbnNpb24gcG9pbnQuXG4iLAogICAgImRlZ3JlZSA9IDMgICAgIyBTaG93IGFsbCBwb2x5bm9taWFscyBmcm9tIGRlZ3JlZSAwIHRocm91Z2ggdGhpcyBkZWdyZWUuXG4iLAogICAgInggPSBucC5saW5zcGFjZSgwLjAwMSwgNCwgMTUwMClcbiIsCiAgICAiXG4iLAogICAgInUgPSAoeCAtIGNlbnRlcikgLyBjZW50ZXJcbiIsCiAgICAicCA9IG5wLmZ1bGxfbGlrZSh4LCBucC5sb2coY2VudGVyKSlcbiIsCiAgICAiZmlnLCBheCA9IHBsdC5zdWJwbG90cyhmaWdzaXplPSg3LCA0LjUpKVxuIiwKICAgICJheC5wbG90KHgsIG5wLmxvZyh4KSwgY29sb3I9XCJibGFja1wiLCBsdz0yLjQsIGxhYmVsPXJcIiRcXGxuIHgkXCIpXG4iLAogICAgImF4LnBsb3QoeCwgcCwgXCItLVwiLCBsdz0xLjgsIGxhYmVsPXJcIiRwXzAkXCIpXG4iLAogICAgImZvciBuIGluIHJhbmdlKDEsIGRlZ3JlZSArIDEpOlxuIiwKICAgICIgICAgcCA9IHAgKyAoLTEpKioobiArIDEpICogdSoqbiAvIG5cbiIsCiAgICAiICAgIGF4LnBsb3QoeCwgcCwgbHc9MS44LCBsYWJlbD1yZlwiJHBfe259JFwiKVxuIiwKICAgICJheC5zZXQoeGxhYmVsPVwieFwiLCB5bGFiZWw9XCJGdW5jdGlvbiB2YWx1ZVwiLCB4bGltPSgwLCA0KSwgeWxpbT0oLTIsIDIuNSkpXG4iLAogICAgImF4LmdyaWQoYWxwaGE9MC4yKVxuIiwKICAgICJheC5sZWdlbmQobG9jPVwidXBwZXIgbGVmdFwiLCBuY29sPTIpXG4iLAogICAgIlxuIiwKICAgICJmaWcudGlnaHRfbGF5b3V0KClcbiIsCiAgICAicGx0LnNob3coKSIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogIm1hcmtkb3duIiwKICAgIm1ldGFkYXRhIjoge30sCiAgICJzb3VyY2UiOiBbCiAgICAiIyMgV29yayBzaGVldCAyLjA1IMK3IFRoZSBjb21wbGV4IHBsYW5lXG4iLAogICAgIlxuIiwKICAgICJNYXJrICR6PS0yKzNpJCBvbiBwYXBlci4gUHl0aG9uIHVzZXMgdGhlIGxldHRlciAqKmoqKiBmb3IgdGhlIGltYWdpbmFyeSB1bml0LiBDaGFuZ2Ugb25lIGNvbXBvbmVudCBhdCBhIHRpbWUgYW5kIGNvbXBhcmUgdGhlIHBvc2l0aW9ucy4iCiAgIF0KICB9LAogIHsKICAgImNlbGxfdHlwZSI6ICJjb2RlIiwKICAgIm1ldGFkYXRhIjoge30sCiAgICJleGVjdXRpb25fY291bnQiOiBudWxsLAogICAib3V0cHV0cyI6IFtdLAogICAic291cmNlIjogWwogICAgImltcG9ydCBudW1weSBhcyBucFxuIiwKICAgICJpbXBvcnQgbWF0cGxvdGxpYi5weXBsb3QgYXMgcGx0XG4iLAogICAgIlxuIiwKICAgICJ6ID0gLTIgKyAzalxuIiwKICAgICJsaW1pdCA9IG1heCg1LCBucC5jZWlsKGFicyh6LnJlYWwpKSArIDEsIG5wLmNlaWwoYWJzKHouaW1hZykpICsgMSlcbiIsCiAgICAiXG4iLAogICAgImZpZywgYXggPSBwbHQuc3VicGxvdHMoZmlnc2l6ZT0oNSwgNSkpXG4iLAogICAgImF4LmF4aGxpbmUoMCwgY29sb3I9XCIwLjMwXCIsIGx3PTEpXG4iLAogICAgImF4LmF4dmxpbmUoMCwgY29sb3I9XCIwLjMwXCIsIGx3PTEpXG4iLAogICAgImF4LnBsb3QoW3oucmVhbCwgei5yZWFsLCAwXSwgWzAsIHouaW1hZywgei5pbWFnXSwgXCItLVwiLCBjb2xvcj1cIjAuNDVcIilcbiIsCiAgICAiYXgucGxvdCh6LnJlYWwsIHouaW1hZywgXCJvXCIsIG1zPTksIGNvbG9yPVwiIzEyM2Y3M1wiKVxuIiwKICAgICJheC5hbm5vdGF0ZShcInpcIiwgeHk9KHoucmVhbCwgei5pbWFnKSwgeHl0ZXh0PSg4LCA1KSwgdGV4dGNvb3Jkcz1cIm9mZnNldCBwb2ludHNcIixcbiIsCiAgICAiICAgICAgICAgICAgZm9udHNpemU9MTQsIGZvbnRzdHlsZT1cIml0YWxpY1wiKVxuIiwKICAgICJheC5zZXQoeGxhYmVsPVwiUmVhbCBheGlzXCIsIHlsYWJlbD1cIkltYWdpbmFyeSBheGlzXCIsIGFzcGVjdD1cImVxdWFsXCIsXG4iLAogICAgIiAgICAgICB4bGltPSgtbGltaXQsIGxpbWl0KSwgeWxpbT0oLWxpbWl0LCBsaW1pdCkpXG4iLAogICAgImlmIGxpbWl0IDw9IDEwOlxuIiwKICAgICIgICAgdGlja3MgPSBucC5hcmFuZ2UoLWxpbWl0LCBsaW1pdCArIDEpXG4iLAogICAgIiAgICBheC5zZXRfeHRpY2tzKHRpY2tzKVxuIiwKICAgICIgICAgYXguc2V0X3l0aWNrcyh0aWNrcylcbiIsCiAgICAiYXguZ3JpZChhbHBoYT0wLjIpXG4iLAogICAgIlxuIiwKICAgICJmaWcudGlnaHRfbGF5b3V0KClcbiIsCiAgICAicGx0LnNob3coKSIKICAgXQogIH0KIF0sCiAibWV0YWRhdGEiOiB7CiAgImtlcm5lbHNwZWMiOiB7CiAgICJkaXNwbGF5X25hbWUiOiAiUHl0aG9uIDMiLAogICAibGFuZ3VhZ2UiOiAicHl0aG9uIiwKICAgIm5hbWUiOiAicHl0aG9uMyIKICB9LAogICJsYW5ndWFnZV9pbmZvIjogewogICAibmFtZSI6ICJweXRob24iCiAgfQogfSwKICJuYmZvcm1hdCI6IDQsCiAibmJmb3JtYXRfbWlub3IiOiA0Cn0K" title="Download a Jupyter notebook with all five plotting examples">Download Python notebook <span aria-hidden="true">↓</span></a></div></header>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="arrow" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M2 10H17M11 4L17 10L11 16"/></symbol></svg>
+<header id="top"><div class="wrap">
+  <div class="course"><strong>CHEM 334</strong><span>Quantum Mechanics</span></div>
+  <a class="home" href="../">← Liu Lab Tutorials</a>
+</div></header>
 <div class="wrap">
-<nav aria-label="Exercises" id="nav"></nav>
-<div class="top"><div><h1 id="title"></h1><p id="prompt"></p></div><div id="tag"></div></div>
-<main>
-<figure><div id="legend" class="legend"></div><svg xmlns="http://www.w3.org/2000/svg" id="plot" role="img" aria-labelledby="title prompt"></svg><figcaption id="caption"></figcaption></figure>
-<aside><div class="section"><h2>Explore the plot</h2><button id="reset" type="button">Reset</button></div>
-<div id="choices"></div><div id="numbers" class="reading" aria-live="polite"></div>
-<p id="note" class="note"></p><div id="extras"></div></aside>
+<div class="intro">
+  <div><h1>Interactive plots</h1><p id="count" role="status">28 plots · Weeks 1–14</p></div>
+  <label class="find" hidden>
+    <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+    <input type="search" id="search" placeholder="Search by worksheet number or topic" aria-label="Search by worksheet number or topic" autocomplete="off" aria-controls="catalog">
+  </label>
+</div>
+<div class="content">
+<aside>
+<p class="cap">Jump to week</p>
+<nav aria-label="Week and resource links">
+<a href="#week-1"><span>01</span>Thermal radiation</a>
+<a href="#week-2"><span>02</span>Math review</a>
+<a href="#week-3"><span>03</span>Photons &amp; probability</a>
+<a href="#week-4"><span>04</span>Wave functions</a>
+<a href="#week-5"><span>05</span>Particle in a box</a>
+<a href="#week-6"><span>06</span>Expectation values</a>
+<a href="#week-7"><span>07</span>Superposition</a>
+<a href="#week-8"><span>08</span>Midterm review</a>
+<a href="#week-9"><span>09</span>Harmonic oscillator</a>
+<a href="#week-10"><span>10</span>Three dimensions</a>
+<a href="#week-11"><span>11</span>Rigid rotor</a>
+<a href="#week-12"><span>12</span>Hydrogen atom</a>
+<a href="#week-13"><span>13</span>Radial probability</a>
+<a href="#week-14"><span>14</span>Variational method</a>
+<a class="end" href="#notebooks">Python notebooks</a>
+<a class="end" href="#resources">Related resources</a>
+</nav>
+</aside>
+<div class="jumpbar" hidden><select id="jump" aria-label="Jump to week or resource">
+<option value="">Jump to week or resource</option>
+<option value="week-1">Week 1 · Thermal radiation</option>
+<option value="week-2">Week 2 · Math review</option>
+<option value="week-3">Week 3 · Photons &amp; probability</option>
+<option value="week-4">Week 4 · Wave functions</option>
+<option value="week-5">Week 5 · Particle in a box</option>
+<option value="week-6">Week 6 · Expectation values</option>
+<option value="week-7">Week 7 · Superposition</option>
+<option value="week-8">Week 8 · Midterm review</option>
+<option value="week-9">Week 9 · Harmonic oscillator</option>
+<option value="week-10">Week 10 · Three dimensions</option>
+<option value="week-11">Week 11 · Rigid rotor</option>
+<option value="week-12">Week 12 · Hydrogen atom</option>
+<option value="week-13">Week 13 · Radial probability</option>
+<option value="week-14">Week 14 · Variational method</option>
+<option value="notebooks">Python notebooks</option>
+<option value="resources">Related resources</option>
+</select></div>
+<main id="catalog">
+<p id="empty" hidden>No matching plots. <button type="button">Show all plots</button></p>
+<section id="week-1" aria-labelledby="w1"><h2 id="w1"><span>Week 1</span> Blackbody radiation</h2>
+<a class="plot" href="week1-2/#1.02" data-keywords="wien thermal radiation">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-1-02"/></svg>
+  <span class="details"><span class="item"><b>1.02</b> Blackbody radiation</span>
+  <span class="summary">Change the temperature and track the peak wavelength.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<a class="plot" href="week1-2/#1.03" data-keywords="rayleigh jeans ultraviolet catastrophe frequency">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-1-03"/></svg>
+  <span class="details"><span class="item"><b>1.03</b> The classical spectrum</span>
+  <span class="summary">Compare energy densities at two temperatures.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<a class="plot" href="week1-2/#1.05a" data-keywords="quantum rayleigh jeans week 2">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-1-05a"/></svg>
+  <span class="details"><span class="item"><b>1.05a</b> Planck and classical spectra</span>
+  <span class="summary">Zoom in to see where the two predictions agree.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+</section>
+<section id="week-2" aria-labelledby="w2"><h2 id="w2"><span>Week 2</span> Taylor series and complex numbers</h2>
+<a class="plot" href="week1-2/#2.04b" data-keywords="logarithm math review">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-2-04b"/></svg>
+  <span class="details"><span class="item"><b>2.04b</b> Taylor polynomials for ln x</span>
+  <span class="summary">Change the order of the expansion about x = 1.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<a class="plot" href="week1-2/#1.05b" data-keywords="rayleigh jeans limit blackbody">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-1-05b"/></svg>
+  <span class="details"><span class="item"><b>1.05b</b> The low-frequency limit</span>
+  <span class="summary">Follow the ratio of Planck’s law to the classical prediction as frequency falls.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<a class="plot" href="week1-2/#2.05" data-keywords="argand coordinates">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-2-05"/></svg>
+  <span class="details"><span class="item"><b>2.05</b> A point in the complex plane</span>
+  <span class="summary">Move the real and imaginary components independently.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+</section>
+<section id="week-3" aria-labelledby="w3"><h2 id="w3"><span>Week 3</span> Photons and probability</h2>
+<a class="plot" href="week3-4/#3.03" data-keywords="photon electron threshold">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-3-03"/></svg>
+  <span class="details"><span class="item"><b>3.03</b> The photoelectric effect</span>
+  <span class="summary">Adjust the frequency, intensity and work function.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<a class="plot" href="week3-4/#3.10" data-keywords="bohr rydberg spectrum atomic spectra transition">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-3-10"/></svg>
+  <span class="details"><span class="item"><b>3.10</b> Hydrogen emission lines</span>
+  <span class="summary">Choose two energy levels and find the emitted wavelength.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<a class="plot" href="week3-4/#3.14" data-keywords="exponential distribution survival">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-3-14"/></svg>
+  <span class="details"><span class="item"><b>3.14</b> Lifetime of a computer part</span>
+  <span class="summary">Change the time interval and read the probability from the shaded area.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+</section>
+<section id="week-4" aria-labelledby="w4"><h2 id="w4"><span>Week 4</span> Wave functions and overlap</h2>
+<a class="plot" href="week3-4/#4.05" data-keywords="probability density position integral">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-4-05"/></svg>
+  <span class="details"><span class="item"><b>4.05</b> A particle in a tube</span>
+  <span class="summary">Move the interval and compare the probabilities of finding the particle.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<a class="plot" href="week3-4/#4.10" data-keywords="complex real imaginary">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-4-10"/></svg>
+  <span class="details"><span class="item"><b>4.10</b> A global phase factor</span>
+  <span class="summary">Rotate the phase and compare the wave function with its density.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<a class="plot" href="week3-4/#4.18" data-keywords="overlap integral operators">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-4-18"/></svg>
+  <span class="details"><span class="item"><b>4.18</b> Orthogonality in a unit box</span>
+  <span class="summary">Choose two states and examine the signed areas of their product.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+</section>
+<section id="week-5" aria-labelledby="w5"><h2 id="w5"><span>Week 5</span> Particle in a box</h2>
+<a class="plot" href="week5-6/#5.11" data-keywords="square well quantization">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-5-11"/></svg>
+  <span class="details"><span class="item"><b>5.11</b> Energy levels in a one-dimensional box</span>
+  <span class="summary">Select a level and compare the gaps above and below it.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<a class="plot" href="week5-6/#5.13" data-keywords="infinite square well 5.14">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-5-13"/></svg>
+  <span class="details"><span class="item"><b>5.13</b> Wave functions and probability densities</span>
+  <span class="summary">Compare nodes in the first four states. Also used in 5.14.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+</section>
+<section id="week-6" aria-labelledby="w6"><h2 id="w6"><span>Week 6</span> Bound states and expectation values</h2>
+<a class="plot" href="week5-6/#6.01" data-keywords="integral">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-6-01"/></svg>
+  <span class="details"><span class="item"><b>6.01</b> Orthogonality of box states</span>
+  <span class="summary">Compare the overlap of two different states with a state’s self-overlap.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<a class="plot" href="week5-6/#6.06" data-keywords="tunneling box">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-6-06"/></svg>
+  <span class="details"><span class="item"><b>6.06</b> Bound states in a finite square well</span>
+  <span class="summary">Locate the allowed energies and inspect the wave beyond the walls.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<a class="plot" href="week5-6/#6.10" data-keywords="average expectation value">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-6-10"/></svg>
+  <span class="details"><span class="item"><b>6.10</b> Mean position in a box</span>
+  <span class="summary">Change the quantum number and locate the balance point of the density.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<a class="plot" href="week5-6/#6.13" data-keywords="probability standard deviation gaussian">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-6-13"/></svg>
+  <span class="details"><span class="item"><b>6.13</b> Spread of measurement outcomes</span>
+  <span class="summary">Vary the mean and variance of a distribution.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+</section>
+<section id="week-7" aria-labelledby="w7"><h2 id="w7"><span>Week 7</span> Superposition</h2>
+<a class="plot" href="week7-14/#7.13" data-keywords="7.12 time evolution oscillating density">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-7-13"/></svg>
+  <span class="details"><span class="item"><b>7.13</b> Interference in a box</span>
+  <span class="summary">Compare the two superpositions from 7.12 and 7.13 over one period.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+</section>
+<section id="week-8" aria-labelledby="w8"><h2 id="w8"><span>Week 8</span> Midterm review</h2>
+<p class="review">Review two earlier plots for the midterm.</p>
+<div class="revisit"><a href="week5-6/#5.13">8.02 &nbsp;·&nbsp; Infinite box <small>Plot 5.13 →</small></a>
+<a href="week3-4/#3.03">8.05 &nbsp;·&nbsp; Photoelectric effect <small>Plot 3.03 →</small></a></div>
+</section>
+<section id="week-9" aria-labelledby="w9"><h2 id="w9"><span>Week 9</span> Harmonic and anharmonic motion</h2>
+<a class="plot" href="week7-14/#9.05" data-keywords="9.08 9.09 maxima vibrational wave functions">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-9-05"/></svg>
+  <span class="details"><span class="item"><b>9.05</b> Harmonic oscillator states</span>
+  <span class="summary">Compare nodes and turning points. Also used in 9.08 and 9.09.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<a class="plot" href="week7-14/#9.15" data-keywords="dissociation harmonic limit 10.01d">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-9-15"/></svg>
+  <span class="details"><span class="item"><b>9.15</b> The Morse potential</span>
+  <span class="summary">Compare bond compression and stretching. Revisit this plot in 10.01(d).</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+</section>
+<section id="week-10" aria-labelledby="w10"><h2 id="w10"><span>Week 10</span> Derivatives and the three-dimensional box</h2>
+<a class="plot" href="week7-14/#10.04" data-keywords="tangent gradient">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-10-04"/></svg>
+  <span class="details"><span class="item"><b>10.04</b> Partial derivatives on a paraboloid</span>
+  <span class="summary">Switch between the x and y directions to compare slopes.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<a class="plot" href="week7-14/#10.05" data-keywords="directional derivative">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-10-05"/></svg>
+  <span class="details"><span class="item"><b>10.05</b> Following a gradient</span>
+  <span class="summary">Rotate the direction of a cross section to find the steepest ascent.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+<a class="plot" href="week7-14/#10.09" data-keywords="degeneracy cubic 3d">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-10-09"/></svg>
+  <span class="details"><span class="item"><b>10.09</b> Different box states at the same energy</span>
+  <span class="summary">Change the quantum numbers while keeping the energy fixed.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+</section>
+<section id="week-11" aria-labelledby="w11"><h2 id="w11"><span>Week 11</span> Rigid rotor</h2>
+<a class="plot" href="week7-14/#11.10" data-keywords="rotation angular momentum density">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-11-10"/></svg>
+  <span class="details"><span class="item"><b>11.10</b> A particle on a ring</span>
+  <span class="summary">Reverse the angular quantum number and compare the wave functions.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+</section>
+<section id="week-12" aria-labelledby="w12"><h2 id="w12"><span>Week 12</span> Hydrogen atom</h2>
+<a class="plot" href="week7-14/#12.08" data-keywords="atomic orbitals">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-12-08"/></svg>
+  <span class="details"><span class="item"><b>12.08</b> Radial nodes in hydrogen</span>
+  <span class="summary">Compare an orbital’s radial function with its radial probability distribution.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+</section>
+<section id="week-13" aria-labelledby="w13"><h2 id="w13"><span>Week 13</span> Radial probability</h2>
+<a class="plot" href="week7-14/#13.01" data-keywords="many electron atoms">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-13-01"/></svg>
+  <span class="details"><span class="item"><b>13.01</b> The hydrogen 1s orbital</span>
+  <span class="summary">Move the radius to compare local density with probability in a spherical shell.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+</section>
+<section id="week-14" aria-labelledby="w14"><h2 id="w14"><span>Week 14</span> The variational method</h2>
+<a class="plot" href="week7-14/#14.10" data-keywords="helium variational principle approximation kinetic potential">
+  <svg class="trace" aria-hidden="true" viewBox="0 0 86 42"><use href="previews.svg#plot-14-10"/></svg>
+  <span class="details"><span class="item"><b>14.10</b> A Gaussian trial function</span>
+  <span class="summary">Adjust the exponent to locate the minimum of the total energy.</span></span>
+  <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg>
+</a>
+</section>
+<section class="downloads" id="notebooks" aria-labelledby="python">
+<h2 id="python">Python notebooks</h2>
+<p>Download a Jupyter notebook to run the examples with NumPy and Matplotlib.</p>
+<div class="books">
+<a href="week1-2/Chem334_Plots.ipynb" download>Weeks 1–2 <small>.ipynb ↓</small></a>
+<a href="week3-4/Chem334_Weeks3-4_Plots.ipynb" download>Weeks 3–4 <small>.ipynb ↓</small></a>
+<a href="week5-6/Chem334_Weeks5-6_Plots.ipynb" download>Weeks 5–6 <small>.ipynb ↓</small></a>
+<a href="week7-14/Chem334_Weeks7-14_Plots.ipynb" download>Weeks 7–14 <small>.ipynb ↓</small></a>
+</div>
+</section>
+<section class="resources" id="resources" aria-labelledby="more">
+<h2 id="more">Related resources</h2>
+<h3>Liu Lab tutorials</h3>
+<p><a href="../interactive-ultraviolet/">Ultraviolet catastrophe</a><a href="../interactive-PIB/">Particle in a box</a><a href="../interactive-HO/">Harmonic oscillator</a></p>
+<h3>Original CHEM 370 notebooks on Binder</h3>
+<p><a href="https://mybinder.org/v2/gh/ffangliu/chem370/main?urlpath=lab/tree/Lecture1.ipynb">Lecture 1</a><a href="https://mybinder.org/v2/gh/ffangliu/chem370/main?urlpath=lab/tree/Lecture2.ipynb">Lecture 2</a></p>
+<h3>PhET simulations for Week 3</h3>
+<p><a href="https://phet.colorado.edu/sims/cheerpj/photoelectric/latest/photoelectric.html?simulation=photoelectric">Photoelectric effect</a><a href="https://phet.colorado.edu/sims/html/rutherford-scattering/latest/rutherford-scattering_en.html">Rutherford scattering</a><a href="https://phet.colorado.edu/sims/html/models-of-the-hydrogen-atom/latest/models-of-the-hydrogen-atom_en.html">Models of the hydrogen atom</a></p>
+</section>
 </main>
-<noscript>Open this file in a browser with JavaScript enabled to use the interactive plots.</noscript>
+</div>
+<footer><span>CHEM 334 · Quantum Mechanics</span><a href="#top">Back to top ↑</a></footer>
 </div>
 <script>
 'use strict';
-const el=id=>document.getElementById(id);
-const pages={
-'1.02':['Wavelength','Blackbody radiation','How do the position and height of the peak change as a blackbody heats up?',{t1:3500,t2:5000}],
-'1.03':['Classical law','The classical spectrum','Sketch both curves first. How does temperature affect the energy density at a fixed frequency?',{t1:298,t2:400}],
-'1.05a':['Spectra','Planck and classical spectra','Where do the two curves agree most closely? Switch between the full spectrum and the low-frequency range.',{T:298,zoom:0}],
-'2.04b':['Taylor series','Taylor polynomials for ln x','Compare the logarithm with its first four Taylor polynomials about x = 1. Where does each approximation work well?',{order:3,x:1.5}],
-'1.05b':['Low frequency','The low-frequency limit','At a fixed temperature, how does the ratio of the Planck and classical predictions change as frequency approaches zero?',{T:298,zoom:1}],
-'2.05':['Complex plane','A point in the complex plane','Plot z = −2 + 3i on paper. Then move the point by changing one component at a time.',{a:-2,b:3}]
-};
-const c=299792458,h=6.62607015e-34,k=1.380649e-23,pi=Math.PI;
-const navy='#113e74',rust='#bd4c1b',teal='#007872',violet='#803e9d',gold='#9e7310';
-const RJ=(f,T)=>8*pi*k*T*(f*1e12)**2/c**3;
-const ratio=(f,T)=>{const x=h*f*1e12/(k*T);return x===0?1:x/Math.expm1(x)};
-const B=(x,T)=>{const l=x*1e-6;return l===0?0:2*h*c*c/(l**5*Math.expm1(h*c/(l*k*T)))};
-const peak=T=>2897.771955/T;
-function poly(x,n){let y=0;for(let j=1;j<=n;j++)y+=(-1)**(j+1)*(x-1)**j/j;return y}
-const minus=x=>String(x).replace(/-/g,'−');
-const fmt=(x,n=2)=>minus(x.toFixed(n));
-const sub='₀₁₂₃';
-const nice=(v,step)=>Math.ceil((v-1e-10)/step)*step;
-let key,state;
-el('nav').innerHTML=Object.entries(pages).map(([id,s])=>'<a href="#'+id+'"><b>'+id+'</b>'+s[0]+'</a>').join('');
-function slider(id,title,min,max,step,unit='',digits=0){
- const section=document.createElement('div');section.className='slider';
- section.innerHTML='<div class="line"><label for="'+id+'">'+title+'</label><output id="out'+id+'" for="'+id+'"></output></div><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+state[id]+'"><div class="ends" aria-hidden="true"><span>'+minus(min)+'</span><span>'+max+'</span></div>';
- el('choices').append(section);
- const show=()=>el('out'+id).textContent=fmt(state[id],digits)+unit;
- el(id).oninput=e=>{state[id]=Number(e.target.value);show();draw()};show()
-}
-function buttons(id,lab,options){
- const group=document.createElement('div');
- group.innerHTML='<div>'+lab+'</div><div role="group" class="action" aria-label="'+lab+'">'+options.map((s,i)=>'<button type="button" aria-pressed="'+(i===state[id])+'">'+s+'</button>').join('')+'</div>';
- el('choices').append(group);
- const bs=group.querySelectorAll('button');
- bs.forEach((b,i)=>b.onclick=()=>{state[id]=i;bs.forEach((q,j)=>q.setAttribute('aria-pressed',j===i));draw()});
-}
-function selectPage(){
- const id=location.hash.slice(1);
- key=Object.hasOwn(pages,id)?id:'1.02';const p=pages[key];state={...p[3]};
- el('title').textContent=p[1];el('prompt').textContent=p[2];el('tag').textContent='Work sheet '+key;
- document.title='Chem 334 · '+key+' · '+p[1];
- for(const a of el('nav').children){if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
- el('choices').replaceChildren();el('extras').replaceChildren();
- switch(key){
- case '1.02':slider('t1','Temperature T₁',2000,4000,50,' K');slider('t2','Temperature T₂',4050,6500,50,' K');break;
- case '1.03':slider('t1','Temperature T₁',150,350,1,' K');slider('t2','Temperature T₂',351,600,1,' K');break;
- case '1.05a':case '1.05b':slider('T','Temperature',150,600,1,' K');buttons('zoom','Frequency range',['0–42 THz','0–1 THz']);break;
- case '2.04b':buttons('order','Highest degree shown',['0','1','2','3']);slider('x','Compare at x',0.1,3.9,0.05,'',2);break;
- case '2.05':slider('a','Real part',-5,5,1);slider('b','Imaginary part',-5,5,1);break
- }
- if(['1.03','1.05a','1.05b'].includes(key))el('extras').innerHTML='<a target="_blank" rel="noopener noreferrer" href="https://mybinder.org/v2/gh/ffangliu/chem370/main?urlpath=lab/tree/Lecture1.ipynb">Original Chem 370 notebook on Binder ↗</a>';
- draw();
-}
-function readout(rows){el('numbers').innerHTML=rows.map(([a,b])=>'<div class="row"><span>'+a+'</span><b>'+b+'</b></div>').join('')}
-function series(name,f,color,pattern=''){return {name,f,color,pattern}}
-function draw(){
- let x0=0,x1,y0=0,y1,ntx=5,nty=5,xLabel,yLabel,lines=[],dots=[],caption,note,guides=[],square=false;
- const {t1,t2,T,zoom,order,x,a,b}=state;
- if(key==='1.02'){
-  const ref=B(peak(5000),5000);
-  x1=3;ntx=6;y1=nice(1.09*B(peak(t2),t2)/ref,0.2);
-  xLabel='Wavelength (µm)';yLabel='Radiance relative to the 5000 K peak';
-  lines=[series(t1+' K',v=>B(v,t1)/ref,navy),series(t2+' K',v=>B(v,t2)/ref,rust,'9 5')];
-  dots=[t1,t2].map((t,i)=>[peak(t),B(peak(t),t)/ref,lines[i].color]);
-  readout([['Peak at '+t1+' K',fmt(peak(t1),3)+' µm'],['Peak at '+t2+' K',fmt(peak(t2),3)+' µm']]);
-  caption='Both curves use the same scale. The peak at 5000 K has height 1.';
-  note='The vertical axis shows spectral radiance per unit wavelength. The dots mark the two peaks.';
- }else if(key==='1.03'){
-  x1=10;y1=Math.max(6,nice(RJ(x1,t2)*1e19*1.05,1));nty=y1;
-  xLabel='Frequency (THz)';yLabel='ρ (10⁻¹⁹ J m⁻³ Hz⁻¹)';
-  lines=[series(t1+' K',v=>RJ(v,t1)*1e19,navy),series(t2+' K',v=>RJ(v,t2)*1e19,rust,'9 5')];
-  readout([['At 5 THz','ρ (axis units)'],[t1+' K',fmt(lines[0].f(5),3)],[t2+' K',fmt(lines[1].f(5),3)]]);
-  caption='The horizontal axis is linear. Both curves use the Rayleigh–Jeans law.';
-  note='Change one temperature while keeping the other fixed. Look at the heights of both curves at 5 THz.';
- }else if(key==='1.05a'||key==='1.05b'){
-  x1=zoom?1:42;ntx=zoom?4:6;const scale=zoom?1e21:1e19;
-  y1=zoom?nice(RJ(1,T)*scale*1.025,0.5):nice(RJ(2.821439*k*T/h/1e12,T)*ratio(2.821439*k*T/h/1e12,T)*scale*1.34,0.5);
-  nty=zoom?4:6;
-  xLabel='Frequency (THz)';yLabel='ρ ('+(zoom?'10⁻²¹':'10⁻¹⁹')+' J m⁻³ Hz⁻¹)';
-  lines=[series('Planck',v=>RJ(v,T)*ratio(v,T)*scale,navy),series('Rayleigh–Jeans',v=>RJ(v,T)*scale,rust,'8 6')];
-  readout([['Frequency','Planck / classical'],...[0.1,1,10].map(f=>[f+' THz',fmt(ratio(f,T),4)])]);
-  caption=zoom?'The same two spectra are shown from 0 to 1 THz.':'The classical curve continues above the top of the plot.';
-  note='Each row compares the two energy densities at the same frequency and temperature. Change the frequency range to inspect the curves near zero.';
- }else if(key==='2.04b'){
-  x1=4;y0=-2;y1=2.5;ntx=4;nty=9;
-  xLabel='x';yLabel='Function value';
-  lines=[series('ln x',v=>Math.log(Math.max(v,1e-7)),navy)];
-  for(let j=0;j<=order;j++)lines.push(series('p'+sub[j],v=>poly(v,j),[gold,teal,violet,rust][j],['5 4','12 5','2 5','8 4'][j]));
-  guides=[[x,y0,x,y1]];dots=[[x,Math.log(x),navy],[x,poly(x,order),lines[order+1].color]];
-  readout([['ln x',fmt(Math.log(x),4)],['p'+sub[order]+'(x)',fmt(poly(x,order),4)],['Absolute error',fmt(Math.abs(Math.log(x)-poly(x,order)),4)]]);
-  caption='The dots compare ln x and the highest degree shown. Values outside the axes are clipped.';
-  note='Move x toward 1, then away from it. Compare the errors at each degree.';
- }else{
-  x0=y0=-6;x1=y1=6;ntx=nty=6;square=true;
-  xLabel='Real part';yLabel='Imaginary part';
-  const z=minus(a)+(b<0?' − ':' + ')+Math.abs(b)+'i';
-  lines=[series('z = '+z,null,navy)];dots=[[a,b,navy]];guides=[[a,0,a,b],[0,b,a,b]];
-  readout([['Re(z)',minus(a)],['Im(z)',minus(b)]]);
-  caption='The same length represents one unit on each axis.';
-  note='Try changing the sign of the imaginary part. What happens to the point?';
- }
- el('caption').textContent=caption;el('note').textContent=note;
- el('legend').innerHTML=lines.map(q=>'<span><i class="sample" style="border-color:'+q.color+';border-top-style:'+(q.pattern?'dashed':'solid')+'"></i>'+q.name+'</span>').join('');
- graph({x0,x1,y0,y1,ntx,nty,xLabel,yLabel,lines,dots,guides,square});
-}
+const rows = [...document.querySelectorAll('.plot')];
+const sections = [...document.querySelectorAll('main section')];
+const links = [...document.querySelectorAll('nav a')];
+const field = document.getElementById('search');
+const jump = document.getElementById('jump');
+const count = document.getElementById('count');
+const empty = document.getElementById('empty');
+const summary = count.textContent;
 
-function graph({x0,x1,y0,y1,ntx,nty,xLabel,yLabel,lines,dots,guides,square}){
- const svg=el('plot'),W=svg.clientWidth||800,H=svg.clientHeight||430;
- const small=W<580,fs=small?12:16;
- const L=small?55:79,R=small?14:26,top=17,bot=small?48:62;
- let w=W-L-R,u=H-top-bot,left=L,up=top;
- if(square){const d=Math.min(w,u);left+=(w-d)/2;up+=(u-d)/2;w=u=d}
- const X=v=>left+w*(v-x0)/(x1-x0),Y=v=>up+u-u*(v-y0)/(y1-y0);
- let buf='<defs><clipPath id="clip"><rect x="'+(left-1.5)+'" y="'+up+'" width="'+(w+3)+'" height="'+(u+1.5)+'"/></clipPath></defs>';
- const line=(x,y,m,n,color='#dbe3eb',width=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+m+'" y2="'+n+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
- const text=(x,y,s,anchor='middle',size=fs,style='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="#304761" text-anchor="'+anchor+'" '+style+'>'+s+'</text>';
- const tick=n=>minus(Number(n.toFixed(2)));
- for(let j=0;j<=ntx;j++){let v=x0+(x1-x0)*j/ntx;buf+=line(X(v),up,X(v),up+u)+text(X(v),up+u+fs+8,tick(v))}
- const yn=(small&&nty>=8&&nty%2===0)?nty/2:nty;
- for(let j=0;j<=yn;j++){let v=y0+(y1-y0)*j/yn;buf+=line(left,Y(v),left+w,Y(v))+text(left-9,Y(v)+fs*.33,tick(v),'end')}
- buf+=line(left,Y(0),left+w,Y(0),'#758598',1.6)+line(X(0),up,X(0),up+u,'#758598',1.6);
- buf+=text(left+w/2,up+u+bot-5,xLabel,'middle',fs+1,'font-weight="600"');
- const ya=small?13:19,yb=up+u/2,yl=small?Math.min(13,Math.max(10,(H-12)/(0.53*yLabel.length))):17;
- buf+=text(ya,yb,yLabel,'middle',yl,'font-weight="600" transform="rotate(-90 '+ya+' '+yb+')"');
- buf+='<g clip-path="url(#clip)">';
- for(const [a,b,c,d] of guides)buf+=line(X(a),Y(b),X(c),Y(d),'#658299',1.6,'5 4');
- if(square)buf+=line(X(0),Y(0),X(dots[0][0]),Y(dots[0][1]),navy,2.2);
- for(const q of lines){
-  if(!q.f)continue;
-  let path='';
-  for(let i=0;i<=1000;i++){
-   let v=x0+i*(x1-x0)/1000,y=Y(q.f(v));
-   path+=(i?'L':'M')+X(v).toFixed(2)+' '+Math.min(8*H,Math.max(-8*H,y)).toFixed(2);
+// The first two weeks originally lived here. Keep the original slide URLs
+// working and accept a direct worksheet number for all subsequent weeks too.
+function route() {
+  const target = rows.find(row => row.hash === location.hash);
+  if (target) {
+    location.replace(target.href);
+    return true;
   }
-  buf+='<path d="'+path+'" fill="none" stroke="'+q.color+'" stroke-width="'+(small?2.4:3.1)+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+q.pattern+'"/>';
- }
- for(const [vx,vy,col] of dots)buf+='<circle cx="'+X(vx)+'" cy="'+Y(vy)+'" r="'+(square?7:5.4)+'" stroke="#fff" stroke-width="1.8" fill="'+col+'"/>';
- if(square){
-  const [a,b]=dots[0];buf+=text(X(a)+(a>1?-12:12),Y(b)+(b>4?22:-12),'('+minus(a)+', '+minus(b)+')',a>1?'end':'start',fs+1,'font-weight="700" stroke="white" stroke-width="4" paint-order="stroke"')
- }
- svg.innerHTML=buf+'</g>';
+  return false;
 }
-el('reset').onclick=selectPage;
-window.addEventListener('hashchange',selectPage);
-window.addEventListener('resize',draw);
-selectPage();
+const normalize = text => text.toLowerCase().replace(/work\s*sheet|#/g,'').replace(/week\s*0?(\d+)/g,'week$1 ').replace(/\s+/g,' ').trim();
+const searchText = rows.map(row => {
+  const heading = row.closest('section').querySelector('h2').textContent;
+  return normalize([heading,row.textContent,row.dataset.keywords].join(' '));
+});
+function highlight() {
+  let active = sections.find(section => !section.hidden);
+  const offset = matchMedia('(max-width:810px)').matches ? 90 : 44;
+  for (const section of sections) {
+    if (!section.hidden && section.getBoundingClientRect().top <= offset) active = section;
+  }
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 3 && !field.value) active = sections.at(-1);
+  for (const a of links) {
+    if (active && a.hash === '#'+active.id) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  }
+}
+function filter() {
+  const q = normalize(field.value);
+  const terms = q.split(' ');
+  let hits = 0;
+  rows.forEach((row,i) => {
+    row.hidden = !terms.every(t => {
+      if (/^week\d+$/.test(t)) return searchText[i].split(' ').includes(t);
+      if (/^\d+\.\d/.test(t)) return searchText[i].split(/[^a-z0-9.]+/).some(word => word.startsWith(t));
+      return searchText[i].includes(t);
+    });
+    if (!row.hidden) hits++;
+  });
+  for (const section of sections) {
+    if (section.querySelector('.plot')) section.hidden = !section.querySelector('.plot:not([hidden])');
+    else {
+      const showReview = section.id === 'week-8' && terms.every(t => normalize(section.textContent).includes(t));
+      section.hidden = !!q && !showReview;
+    }
+  }
+  const review = !document.getElementById('week-8').hidden;
+  count.textContent = !q ? summary : review && hits === 0 ? 'Week 8 · Midterm review' : hits + (hits === 1 ? ' plot' : ' plots') + ' found';
+  empty.hidden = hits > 0 || review;
+  highlight();
+}
+function clearSearch() {
+  if (field.value) { field.value = ''; filter(); }
+}
+field.addEventListener('input', filter);
+field.addEventListener('keydown', event => { if (event.key === 'Escape') clearSearch(); });
+empty.querySelector('button').addEventListener('click', () => { clearSearch(); field.focus(); });
+links.forEach(a => a.addEventListener('click', clearSearch));
+jump.addEventListener('change', () => {
+  if (!jump.value) return;
+  clearSearch();
+  const section = document.getElementById(jump.value);
+  location.hash = jump.value;
+  section.scrollIntoView();
+  jump.value = '';
+});
+window.addEventListener('hashchange', () => { if (!route()) highlight(); });
+window.addEventListener('pageshow', filter);
+window.addEventListener('scroll', highlight, {passive:true});
+window.addEventListener('resize', highlight);
+if (!route()) {
+  document.querySelector('.find').hidden = false;
+  document.querySelector('.jumpbar').hidden = false;
+  filter();
+}
 </script>
-</body></html>
+</body>
+</html>
