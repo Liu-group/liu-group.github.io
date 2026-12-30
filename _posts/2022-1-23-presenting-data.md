@@ -74,7 +74,7 @@ Since $\lambda=c/\nu$, you might expect the peaks to appear on opposite sides of
 2. The intervals differ. The upper plot spans $10^{12}$ to $10^{16}$ Hz. Wavelengths from 100 to 10,000 nm in the lower plot correspond to about $3\times10^{15}$ down to $3\times10^{13}$ Hz.
 3. The upper axis starts on a logarithmic scale. The lower axis is linear. The peak position on the page depends on both the scale and the endpoints.
 
-Both vertical axes show spectral energy density **per hertz**. The lower panel simply evaluates the same function at $\nu=c/\lambda$. To obtain a density **per unit wavelength**, one must also include the factor $|d\nu/d\lambda|=c/\lambda^2$ with $\lambda$ in meters.
+Both vertical axes show spectral energy density **per hertz**. The lower panel simply evaluates the same function at $\nu=c/\lambda$. To obtain a density **per unit wavelength**, one must also include the factor $\lvert d\nu/d\lambda \rvert=c/\lambda^2$ with $\lambda$ in meters.
 
 ## Take home messages
 

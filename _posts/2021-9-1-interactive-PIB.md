@@ -33,7 +33,7 @@ $$
 
 ## Try and learn
 
-The upper panel shows $\psi_n(x)$ and the lower panel shows $|\psi_n(x)|^2$. Vary $n$ from 1 to 100, then change the box length $L$ from 0.1 to 100 bohr. The dashed lines mark the two walls.
+The upper panel shows $\psi_n(x)$ and the lower panel shows $\lvert \psi_n(x) \rvert^2$. Vary $n$ from 1 to 100, then change the box length $L$ from 0.1 to 100 bohr. The dashed lines mark the two walls.
 
 Move the controls to update the live plot and the parameter lines in the Python source. Edit the code and choose **Run Python** to see your own figure. The first run downloads Python packages in your browser. **Save .py** downloads your current code. **Reset** restores the example.
 

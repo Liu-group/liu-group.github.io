@@ -125,7 +125,7 @@ plt.show()</pre>
 
 ### Integrate the probability density
 
-The code uses the trapezoidal rule to estimate the integral of $|\psi|^2$. Vary the grid size. Is the result equal to one?
+The code uses the trapezoidal rule to estimate the integral of $\lvert \psi \rvert^2$. Vary the grid size. Is the result equal to one?
 
 <div class="liu-lab tex2jax_ignore" data-lab="15b" markdown="0">
 <pre class="lab-source">import numpy as np
