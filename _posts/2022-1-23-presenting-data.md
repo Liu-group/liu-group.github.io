@@ -18,111 +18,63 @@ We have learned about plotting the blackbody radiation equation in an earlier tu
 
 We can either plot the energy density function $$\rho(\nu,T)$$ as a function of frequency $$\nu$$, or as a function of wavelength $$\lambda$$.
 
-## Try ploting (with ambiguity)
+## Try and learn
 
-Instruction:
-* First click "Activate" to activate the code block
-* Once you see the buttons to "run" at the bottom left corner of the code block, click "run" to run the code. Please be patient. Starting the kernel can be slow sometimes.
-* You will see two plots for the Planck's radiation curves, as a function of $$\nu$$ or $$\lambda$$.
+First compare the two plots with their default settings. Then match the temperatures and switch the frequency axis from logarithmic to linear. What happens to each peak?
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+Move the controls to update the live plot and the parameter lines in the Python source. Edit the code and choose **Run Python** to see your own figure. The first run downloads Python packages in your browser. **Save .py** downloads your current code. **Reset** restores the example.
 
-<script type="text/x-thebe-config">
-  {
-    requestKernel: true,
-    binderOptions: {
-      repo: "matplotlib/ipympl",
-      ref: "0.6.1",
-      repoProvider: "github",
-    },
-  }
-</script>
-<script src="https://unpkg.com/thebe@latest/lib/index.js"></script>
+<link rel="stylesheet" href="/tutorial-plots.css" />
+<script defer src="/tutorial-plots.js"></script>
 
-<button id="activateButton" style="width: 120px; height: 40px; font-size: 1.5em;">
-  Activate
-</button>
-<script>
-var bootstrapThebe = function() {
-    thebelab.bootstrap();
-}
-document.querySelector("#activateButton").addEventListener('click', bootstrapThebe)
-</script>
-
-<pre data-executable="true" data-language="python">
-{% highlight python %}
-import numpy as np
+<div class="liu-lab tex2jax_ignore" data-lab="20a" markdown="0">
+<pre class="lab-source">import numpy as np
 import matplotlib.pyplot as plt
 
-# A series of nu in the range from 1 Hz to 1 PHz (1e15 Hz), evenly distributed in the log scale
-nu = np.logspace(np.log10(1),np.log10(1e15), num=1000, endpoint=True)
-wavelength = np.linspace(100,10000, num=1000, endpoint=True)
+T_freq = 298 # @param
+T_wave = 5000 # @param
+scale = "Log" # @param
+
+# SI units. Spectral energy density per hertz.
 h = 6.62607015e-34
-c = 299792458
 k = 1.380649e-23
-nm2m = 1e-9
+c = 299792458
 
-def rho_planck(nu,T):
-    return 8*np.pi*h*(nu/c)**3/(np.exp(h*nu/(k*T))-1)
+def planck(nu, T):
+    with np.errstate(over="ignore"):
+        return 8*np.pi*h*(nu/c)**3 / np.expm1(h*nu/(k*T))
 
-def RhoNu(T):
-    plt.plot(nu, rho_planck(nu, T), label='Planck')
-    # Add a title
-    plt.title(r'$\rho(\nu;T)$ at $T$ = ' + str(T) + ' K')
-    # Add X and y Label
-    plt.xlabel(r'$\nu$ (Hz)')
-    plt.ylabel(r'$\rho(\nu)$ (J$\times$m$^{-3}$)')
+nu = np.logspace(12, 16, 1201)
+nm = np.linspace(100, 10000, 1601)
+fig, axes = plt.subplots(2, 1, figsize=(7, 6.5))
+axes[0].plot(nu, planck(nu, T_freq), color="#173e73")
+axes[0].set(xscale=scale.lower(), xlim=(1e12, 1e16),
+            xlabel="Frequency (Hz)", title=f"Frequency at {T_freq} K")
 
-    # Set the x and y ranges to display
-    plt.ylim(0, 2*max(rho_planck(nu, T)))
-    plt.xlim(1e12,1e16)
-    plt.xscale('log')
-    plt.legend()
-
-def RhoLambda(T):
-    plt.plot(wavelength, rho_planck(c/(wavelength*nm2m), T), label='Planck')
-    # Add a title
-    plt.title(r'$\rho(\lambda;T)$ at $T$ = ' + str(T) + ' K')
-    # Add X and y Label
-    plt.xlabel(r'$\lambda$ (nm)')
-    plt.ylabel(r'$\rho(\lambda)$ (J$\times$m$^{-3}$)')
-
-    # Set the x and y ranges to display
-    plt.ylim(0, 2*max(rho_planck(c/(wavelength*nm2m), T)))
-    #print(max(rho_planck(c/(wavelength*nm2m), T)))
-    plt.xlim(0,10000)
-    plt.xscale('linear')
-    plt.legend()
- 
-fig1=plt.figure()
-RhoNu(298)   
-fig2=plt.figure()
-RhoLambda(5000)  
-{% endhighlight %}
-</pre>
+# Same quantity per Hz, now evaluated at nu = c / wavelength.
+axes[1].plot(nm, planck(c / (nm * 1e-9), T_wave), color="#067773")
+axes[1].set(xlim=(100, 10000), xlabel="Wavelength (nm)",
+            title=f"Wavelength at {T_wave} K")
+for ax in axes:
+    ax.set_ylabel("Energy density (J m⁻³ Hz⁻¹)")
+    ax.set_ylim(bottom=0)
+    ax.grid(alpha=0.2)
+fig.tight_layout()
+plt.show()</pre>
+</div>
 
 
 ## Paradox
 
-Then here comes the paradox: We know and the relation between $$\nu$$ and $$\lambda$$ is $$\frac{c}{\mu} = \lambda$$.
-
-Therefore, we expect that the $$\rho$$ curve should have different skews when we change the horizontal axis from $$\nu$$ to $$\lambda$$, i.e., the peak of the $$\nu$$ plot is on the left side, and one expects the peak of the $$\lambda$$ plot to be on the opposite side of the axis due to the reciprocal relation between $$\lambda$$ and $$\nu$$. However, we see that the peaks on both plots are on the left side of the horizontal axis. Why?
+Since $\lambda=c/\nu$, you might expect the peaks to appear on opposite sides of the two panels. Why do both peaks appear toward the left at the default settings?
 
 ## Answer
 
-The reason is that the two plots are not directly comparable.
+1. The temperatures differ. The frequency plot starts at 298 K and the wavelength plot at 5000 K.
+2. The intervals differ. The upper plot spans $10^{12}$ to $10^{16}$ Hz. Wavelengths from 100 to 10,000 nm in the lower plot correspond to about $3\times10^{15}$ down to $3\times10^{13}$ Hz.
+3. The upper axis starts on a logarithmic scale. The lower axis is linear. The peak position on the page depends on both the scale and the endpoints.
 
-1. They are plotted at different temperatures. 
-   The $$\nu$$ plot is plotted for $T=298 K$. The $$\lambda$$ plot is plotted for $$T=5000k$$.
-   Although we focus on the $$\rho$$ - $$\nu$$ relationship, there is another parameter controlling the $$\rho$$ function: the temperature. That information is given in the title of the plot.
-
-2. They are plotted at different ranges of $$\nu$$.
-   The $$\nu$$ plot is plotted for frequency in the range of 1 Hz to 1e15 Hz, as shown in the source code comments.
-   The $$\lambda$$ plot is plotted for the wavelength range of 100 nm to 1000 nm, corresponding to the frequency in the range of 3e15 Hz to 3e13 Hz.
-   The ranges of frequencies are not the same in the two plots.
-
-3. The $$\nu$$ plot uses a log scale for the horizontal axis. The $$\lambda$$ plot uses a linear scale for the horizontal axis. This difference further changed the appearance of the curves, making it hard to compare.
+Both vertical axes show spectral energy density **per hertz**. The lower panel simply evaluates the same function at $\nu=c/\lambda$. To obtain a density **per unit wavelength**, one must also include the factor $|d\nu/d\lambda|=c/\lambda^2$ with $\lambda$ in meters.
 
 ## Take home messages
 

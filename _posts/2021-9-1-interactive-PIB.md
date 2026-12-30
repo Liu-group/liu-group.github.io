@@ -33,134 +33,39 @@ $$
 
 ## Try and learn
 
-Run the following code to see how the wave function shape changes with the quantum number $n$ and box length $L$ (both can be tuned interactively).
+The upper panel shows $\psi_n(x)$ and the lower panel shows $|\psi_n(x)|^2$. Vary $n$ from 1 to 100, then change the box length $L$ from 0.1 to 100 bohr. The dashed lines mark the two walls.
 
-Instruction:
-* First, click "Activate" to activate the code block.
-* Once you see the buttons to "run" at the bottom left corner of the code block, click "run" to run the code.
-* Please be patient. Starting the kernel can be slow sometimes.
-* You will see a plot with two panels. Upper is $\psi$; lower is $\vert\psi\vert ^2$.
-* Play with the slider to select the quantum number you want. $n$ can be any positive integer. In this demo, we allow $n$ up to 100.
-* Enter the wanted box length (in atomic unit bohr) in the text box. In this demo, we allow $L$ to be any float number between 0.1 and 100 just for demonstration purposes. Theoretically, $L$ can be any positive number.
+Move the controls to update the live plot and the parameter lines in the Python source. Edit the code and choose **Run Python** to see your own figure. The first run downloads Python packages in your browser. **Save .py** downloads your current code. **Reset** restores the example.
 
+<link rel="stylesheet" href="/tutorial-plots.css" />
+<script defer src="/tutorial-plots.js"></script>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-
-<script type="text/x-thebe-config">
-  {
-    requestKernel: true,
-    binderOptions: {
-      repo: "matplotlib/ipympl",
-      ref: "0.6.1",
-      repoProvider: "github",
-    },
-  }
-</script>
-<script src="https://unpkg.com/thebe@latest/lib/index.js"></script>
-
-<button id="activateButton" style="width: 120px; height: 40px; font-size: 1.5em;">
-  Activate
-</button>
-<script>
-var bootstrapThebe = function() {
-    thebelab.bootstrap();
-}
-document.querySelector("#activateButton").addEventListener('click', bootstrapThebe)
-</script>
-
-<pre data-executable="true" data-language="python">
-{% highlight python %}
-%matplotlib widget
-import ipywidgets as widgets
-import numpy as np
+<div class="liu-lab tex2jax_ignore" data-lab="12a" markdown="0">
+<pre class="lab-source">import numpy as np
 import matplotlib.pyplot as plt
 
-def psi(x,n,L):
-    return np.sqrt(2/L)*np.sin(n*np.pi*x/L)
+n = 1 # @param
+L = 1.0 # @param
 
-# Box length can be any float value between 0.1 and 100 inputed by the user
-L_button = widgets.BoundedFloatText(
-    description=r'$L$:',                             
-    value=1.0,
-    min=0.1,
-    max=100.0,
-    padding = 8)
+# Sample at least 32 intervals per half wave.
+x = np.linspace(0, L, max(601, 32*n + 1))
+psi = np.sqrt(2/L) * np.sin(n*np.pi*x/L)
+density = np.abs(psi)**2
 
-# Quantum number can be any integer between 1 and 100
-n_options = widgets.IntSlider(
-    value=1,
-    min=1,
-    max=100,
-    step=1,
-    description=r'$n$:',
-    disabled=False,
-)
-
-# Plot psi and |psi|**2 in two subplots
-fig,(ax1,ax2) = plt.subplots(2, sharex=True)
-plt.subplots_adjust(hspace=0)
-
-@widgets.interact(L=L_button, n=n_options)
-def update(n,L):
-    ax1.cla()
-    ax2.cla()
-
-    x = np.linspace(0,L, num=1000)
-
-    ###################
-    # First work on psi
-    ####################
-
-    plt.sca(ax1)
-    plt.plot(x,psi(x,n,L))
-    # Add a title
-    plt.title('Particle in a 1D box\n' + r'$L$='+str(L) + ' bohr, $n$=' + str(n))
-    # Add y Label
-    plt.ylabel(r'$\psi$')
-
-    # Draw the walls of the box
-    ymin = -np.sqrt(2/L)
-    ymax = np.sqrt(2/L)
-    margin = 0.1 #Allow 10% of margin for the x and y axis in both directions
-    ylo = ymin*(1+margin) # lower boundary for y axis
-    yup = ymax*(1+margin) # upper boundary for y axis
-    #Left wall
-    plt.plot([0,0],[ylo,yup],'gray', linewidth=5)
-    #Right wall
-    plt.plot([L,L],[ylo, yup],'gray',linewidth=5)
-
-    # Set grid
-    plt.grid(True)
-
-    ########################
-    # Then  work on |psi|**2  #
-    ########################
-
-    plt.sca(ax2)
-    plt.plot(x,psi(x,n,L)**2,c='r')
-    plt.fill_between(x,psi(x,n,L)**2, color='r',alpha=0.5)
-    # Add X and y Label
-    plt.xlabel(r'$x$ (bohr)')
-    plt.ylabel(r'$|\psi|^2$')
-
-    # Draw the walls of the box
-    ymin = -2/L
-    ymax = 2/L
-    margin = 0.1 #Allow 10% of margin for the x and y axis in both directions
-    ylo = ymin*(1+margin) # lower boundary for y axis
-    yup = ymax*(1+margin) # upper boundary for y axis
-    #Left wall
-    plt.plot([0,0],[ylo,yup],'gray', linewidth=5)
-    #Right wall
-    plt.plot([L,L],[ylo, yup],'gray',linewidth=5)
-
-    # Set the x and y ranges to display
-    plt.ylim(ylo,yup)
-    plt.xlim(-L*margin,L+L*margin)
-    plt.grid(True)
-{% endhighlight %}
-</pre>
+fig, axes = plt.subplots(2, 1, figsize=(7, 5), sharex=True)
+axes[0].plot(x, psi, color="#173e73")
+axes[0].set_ylabel("ψ(x)")
+axes[1].plot(x, density, color="#067773")
+axes[1].fill_between(x, density, color="#067773", alpha=0.14)
+axes[1].set(xlabel="Position (bohr)", ylabel="|ψ(x)|²", ylim=(0, 2.2/L))
+for ax in axes:
+    ax.axhline(0, color="gray", linewidth=0.7)
+    for wall in [0, L]:
+        ax.axvline(wall, linestyle="--", color="#b54419")
+    ax.grid(alpha=0.2)
+fig.suptitle(f"Particle in a box, n = {n}, L = {L} bohr")
+plt.show()</pre>
+</div>
 
 ## Question
 * The wavefunction is zero at certain points; these points are called nodes. How does the number of nodes change with $n$?

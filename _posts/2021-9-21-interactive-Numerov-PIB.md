@@ -25,7 +25,7 @@ Intuitively, the Numerov method is based on finite difference approximation, lik
 <iframe width="425" src="/images/tutorial15/numerov_right.mp4" frameborder="0" loop ></iframe>
 
 
-This interactive tutorial will use the Numerov method to solve the particle-in-a-box problem in 1 dimension. In the next tutorial, we will use Numerov to solve the Harmonic Oscillator.
+This interactive tutorial will use the Numerov method to solve the particle-in-a-box problem in 1 dimension.
 
 ### Solution
 In this example, we use atomic units. Then $\hbar=1$. Mass unit is electron mass $m_e$=1. The energy unit is Hartree $E_h$=1. The length unit is bohr.
@@ -46,21 +46,21 @@ $$\psi(1)=0$$
 
 $$\frac{n^2h^2}{8mL^2}=\frac{(2\pi\hbar)^2n^2}{8mL^2}=\frac{\pi^2}{2}$$
 
-(in bohr). Let's use Numerov to solve the wave function for the first eigenstate. (In our next tutorial for Harmonic Oscillator, we will show how to search for the eigenvalues (energies) if we don't know them in advance.)
+(in hartree, for $n=1$). We will use this energy to solve for the ground-state wave function.
 
 The Schrödinger equation can be simplified as
 
 $$ \psi''=-\pi^2 \psi$$
 
-Based on Numerov method, the Schrödinger equation of the following form
+The Schrödinger equation
 
 $$\psi''=-k^2(x) \psi$$
 
-has the finite difference approximation
+has the second-order finite difference approximation
 
 $$\psi(x_{n+1}) = 2\psi(x_n)-\psi(x_{n-1})-\delta^2k^2(x_n)\psi(x_n)$$
 
-and in this case $k^2(x_n)=\pi^2$
+For constant $k^2=\pi^2$, write $q=(\pi\delta)^2$. The three-point formula above has coefficient $2-q$ on $\psi(x_n)$. Numerov replaces it with $2(1-5q/12)/(1+q/12)$. Compare both methods below.
 
 Writing the code is straightforward, except for one immediate problem:
 
@@ -70,246 +70,159 @@ Writing the code is straightforward, except for one immediate problem:
 
 ## Try and learn
 
-### Run the following code to explore how the grid size can influence the result
+Compare Numerov with the three-point finite difference method on the same grid.
 
-**Instructions**
-* First, click "Activate" to activate the code block.
-* Once you see the buttons to "run" at the bottom left corner of the code block, click "run" to run the code.
-* Please be patient. Starting the kernel can be slow sometimes.
-* You will see a plot for the numerical solution of the PIB ground state.
-* Drag the slider bar to adjust the grid size (how many discrete points to use in the range [0,1])
+1. Do the solutions propagated from opposite walls agree with three grid points? What changes above 50 points?
+2. Why does the vertical scale change when the value at the second grid point is fixed? How could you remove this dependence?
+3. How does propagation time vary with grid size? Compare several runs.
 
-* Then answer the questions below
-    1. Do the numerical solutions obtained from propagating from the left and from the right match with each other? Do they match when the number of grid points is small (say 3)? Do they match when the number of grid points is large (say >50)?
-    1. Have you noticed that the y-axis scale is changing? It's because the $\psi$ value at the send initial point is guessed, and the numerical solution is not normalized. How can we handle that?
-    1. Read the title of the plot. How does the runtime change with grid size?
+Move the controls to update the live plot and the parameter lines in the Python source. Edit the code and choose **Run Python** to see your own figure. The first run downloads Python packages in your browser. **Save .py** downloads your current code. **Reset** restores the example.
 
+<link rel="stylesheet" href="/tutorial-plots.css" />
+<script defer src="/tutorial-plots.js"></script>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-
-<script type="text/x-thebe-config">
-  {
-    requestKernel: true,
-    binderOptions: {
-      repo: "matplotlib/ipympl",
-      ref: "0.6.1",
-      repoProvider: "github",
-    },
-  }
-</script>
-<script src="https://unpkg.com/thebe@latest/lib/index.js"></script>
-
-<button id="activateButton" style="width: 120px; height: 40px; font-size: 1.5em;">
-  Activate
-</button>
-<script>
-var bootstrapThebe = function() {
-    thebelab.bootstrap();
-}
-document.querySelector("#activateButton").addEventListener('click', bootstrapThebe)
-</script>
-
-<pre data-executable="true" data-language="python">
-{% highlight python %}
-%matplotlib widget
-import ipywidgets as widgets
-import numpy as np
+<div class="liu-lab tex2jax_ignore" data-lab="15a" markdown="0">
+<pre class="lab-source">import numpy as np
 import matplotlib.pyplot as plt
-import time
 
-class NumerovSolverPIB:
-    def __init__(self, xlower, xupper, npoints=1000):
-        self.xlower = xlower
-        self.xupper = xupper
-        self.npoints = npoints
-        self.x = np.linspace(self.xlower,self.xupper,self.npoints)
-        self.delta = self.x[1]-self.x[0]
-        self.x1 = 1e-2 # A small positive value as the initial guess the psi value at the second grid point
-        self.psi_left = None
-        self.psi_right = None
-        self.k2 = np.pi**2
-        self.prob_left = None
-        self.prob_right = None
+npoints = 10 # @param
+method = 'Numerov' # @param
 
-    def propagateNumerov(self,x0,x1,psi0,psi1):
-        psi2 = 2*psi1 - psi0 - self.k2*psi1*self.delta**2
-        return psi2
+# Atomic units. Ground state in a unit box at E = pi^2 / 2.
+x = np.linspace(0, 1, npoints)
+h = x[1] - x[0]
+q = (np.pi * h)**2
+if method == 'Numerov':
+    c = 2 * (1 - 5*q/12) / (1 + q/12)
+else:
+    c = 2 - q
 
-    def Numerov_left(self):
-        self.psi_left = np.zeros(len(self.x))
-        self.psi_left[1] = self.x1
-        for i in range(1,len(self.x)-1):
-            self.psi_left[i+1] = self.propagateNumerov(self.x[i-1],self.x[i],self.psi_left[i-1],self.psi_left[i])
+def propagate():
+    left, right = np.zeros_like(x), np.zeros_like(x)
+    left[1] = right[-2] = 0.01
+    for j in range(1, npoints - 1):
+        left[j+1] = c * left[j] - left[j-1]
+        right[-j-2] = c * right[-j-1] - right[-j]
+    return left, right
 
-    def Numerov_right(self):
-        self.psi_right = np.zeros(len(self.x))
-        self.psi_right[-2] = self.x1
-        for i in range(len(self.x)-2,0,-1):
-            self.psi_right[i-1] = self.propagateNumerov(self.x[i+1],self.x[i],self.psi_right[i+1],self.psi_right[i])
+from time import perf_counter
+trials = 100
+start = perf_counter()
+for _ in range(trials):
+    left, right = propagate()
+us = (perf_counter() - start) * 1e6 / trials
+title = f"{npoints} points, {us:.3g} µs per pair of sweeps"
 
-# Number of discrete points to use in the range
-n_options = widgets.IntSlider(
-    value=10,
-    min=3,
-    max=101,
-    step=5,
-    description=r'npoints:',
-    disabled=False,
-)
+fig, ax = plt.subplots(figsize=(7, 4), constrained_layout=True)
+marker = "o" if npoints &lt;= 35 else None
+ax.plot(x, left, color="#113e74", marker=marker, label="From left")
+ax.plot(x, right, "--", color="#bd4c1b", marker=marker, label="From right")
+ax.set(xlim=(0, 1), xlabel="Position x (bohr)",
+       ylabel=r"$\psi(x)$ (arbitrary units)", title=title)
+ax.legend()
+plt.show()</pre>
+</div>
 
-fig1=plt.figure()
-@widgets.interact(npoints=n_options)
-def update(npoints):
-    plt.clf()
-    solver=NumerovSolverPIB(0,1,npoints)
-    start=time.time()
-    solver.Numerov_left()
-    solver.Numerov_right()
-    end=time.time()
-    timetaken=end-start
+### Integrate the probability density
 
-    # The wave funciton is not normalized.
-    prob = np.trapz(np.power(solver.psi_left,2),solver.x)
-    plt.title("Numerov solution to PIB\n" + "Time taken: {:.2f} ms".format(timetaken*1000))
+The code uses the trapezoidal rule to estimate the integral of $|\psi|^2$. Vary the grid size. Is the result equal to one?
 
-    # plot both the lines and points to make it visually better
-    plt.plot(solver.x, solver.psi_left, c='b',label=r'$\psi_\mathrm{left}$')
-    plt.scatter(solver.x, solver.psi_left, c='b')
+<div class="liu-lab tex2jax_ignore" data-lab="15b" markdown="0">
+<pre class="lab-source">import numpy as np
+import matplotlib.pyplot as plt
 
-    plt.plot(solver.x, solver.psi_right, c='r',label=r'$\psi_\mathrm{right}$')
-    plt.scatter(solver.x, solver.psi_right, c='r')
-    plt.xlabel(r'$x$ (bohr)')
-    plt.ylabel(r'$\psi(x)$')
-    plt.legend()
+npoints = 10 # @param
+method = 'Numerov' # @param
 
-{% endhighlight %}
-</pre>
+# Atomic units. Ground state in a unit box at E = pi^2 / 2.
+x = np.linspace(0, 1, npoints)
+h = x[1] - x[0]
+q = (np.pi * h)**2
+if method == 'Numerov':
+    c = 2 * (1 - 5*q/12) / (1 + q/12)
+else:
+    c = 2 - q
 
-## Let's investigate the integral of the probability density and see how to normalize the wave function
-To do this, we are going to use numerical integration of the probability density corresponding to the numerically solved wave function. Please look at the lines below " # Let's calculate the numerical integral of psi**2". We use the Numpy function ```trapz``` to do the numerical integration.
+def propagate():
+    left, right = np.zeros_like(x), np.zeros_like(x)
+    left[1] = right[-2] = 0.01
+    for j in range(1, npoints - 1):
+        left[j+1] = c * left[j] - left[j-1]
+        right[-j-2] = c * right[-j-1] - right[-j]
+    return left, right
 
-**Instructions**
-* Run the following code block in your browser.
-* Drag the slider bar to adjust the grid size (how many discrete points to use in the range [0,1]).
-* Read the title of the graph and see what the integral of probability density is. Is it 1 (normalized)?
+left, right = propagate()
 
-<pre data-executable="true" data-language="python">
-{% highlight python %}
-fig2=plt.figure()
-@widgets.interact(npoints=n_options)
-def update2(npoints):
-    plt.clf()
-    solver=NumerovSolverPIB(0,1,npoints)
-    start=time.time()
-    solver.Numerov_left()
-    solver.Numerov_right()
-    end=time.time()
-    timetaken=end-start
+# Integrate |psi|^2 by the trapezoidal rule.
+def probability(psi):
+    density = np.abs(psi)**2
+    return h * np.sum((density[1:] + density[:-1]) / 2)
 
-    # Let's calculate the numerical integral of psi**2
-    prob_left = np.trapz(np.power(solver.psi_left,2),solver.x)
-    prob_right = np.trapz(np.power(solver.psi_right,2),solver.x)
-    plt.title("Numerov solution to PIB, "
-              + r"$\int\psi_\mathrm{left}$=" + "{:.2g}".format(prob_left)
-              + r", $\int\psi_\mathrm{right}=$" + "{:.2g}".format(prob_right)
-              + "\nTime taken: {:.2f} ms".format(timetaken*1000))
+title = (r"$\int |\psi|^2\,dx$"
+         f"   Left {probability(left):.5g}   Right {probability(right):.5g}")
 
-    # plot both the lines and points to make it visually better
-    plt.plot(solver.x, solver.psi_left, c='b',label=r'$\psi_\mathrm{left}$')
-    plt.scatter(solver.x, solver.psi_left, c='b')
+fig, ax = plt.subplots(figsize=(7, 4), constrained_layout=True)
+marker = "o" if npoints &lt;= 35 else None
+ax.plot(x, left, color="#113e74", marker=marker, label="From left")
+ax.plot(x, right, "--", color="#bd4c1b", marker=marker, label="From right")
+ax.set(xlim=(0, 1), xlabel="Position x (bohr)",
+       ylabel=r"$\psi(x)$ (arbitrary units)", title=title)
+ax.legend()
+plt.show()</pre>
+</div>
 
-    plt.plot(solver.x, solver.psi_right, c='r',label=r'$\psi_\mathrm{right}$')
-    plt.scatter(solver.x, solver.psi_right, c='r')
-    plt.xlabel(r'$x$ (bohr)')
-    plt.ylabel(r'$\psi(x)$')
-    plt.legend()
-{% endhighlight %}
-</pre>
+### Normalize and compare with the exact solution
 
-### Now, let's write a better version of Numerov Solver where we normalize the wave functions
-**Instructions**
-* Please look for the lines below ```# Calculate the integral of probability distribution``` and see how the normalization is done.
-* Drag the slider bar to adjust the grid size (how many discrete points to use in the range [0,1]).
-* Read the title of the graph and see what the integral of probability density is. Is it 1 (normalized)?
-* The exact analytical solution is also plotted in the figure (black line). Start with the most sparse grid: npoint=3, gradually increase the number of grid points and see how well the numerical result matches the exact solution.
+Find the normalization step in the source. Start with three grid points, then refine the grid. What happens to the integral and to the difference between the computed solution and the exact curve?
 
-<pre data-executable="true" data-language="python">
-{% highlight python %}
-# An improved version that handles normalization
-class NumerovSolverPIB_v2:
-    def __init__(self, xlower, xupper, npoints=1000):
-        self.xlower = xlower
-        self.xupper = xupper
-        self.npoints = npoints
-        self.x = np.linspace(self.xlower,self.xupper,self.npoints)
-        self.delta = self.x[1]-self.x[0]
-        self.x1 = 1e-2 # A small positive value as the initial guess the psi value at the second grid point
-        self.psi_left = None
-        self.psi_right = None
-        self.k2 = np.pi**2
-        self.prob_left = None
-        self.prob_right = None
+<div class="liu-lab tex2jax_ignore" data-lab="15c" markdown="0">
+<pre class="lab-source">import numpy as np
+import matplotlib.pyplot as plt
 
-    def propagateNumerov(self,x0,x1,psi0,psi1):
-        psi2 = 2*psi1 - psi0 - self.k2*psi1*self.delta**2
-        return psi2
+npoints = 10 # @param
+method = 'Numerov' # @param
 
-    def Numerov_left(self):
-        self.psi_left = np.zeros(len(self.x))
-        self.psi_left[1] = self.x1
-        for i in range(1,len(self.x)-1):
-            self.psi_left[i+1] = self.propagateNumerov(self.x[i-1],self.x[i],self.psi_left[i-1],self.psi_left[i])
-        # Calculate the integral of probability distribution
-        self.prob_left = np.trapz(np.power(self.psi_left,2),self.x)
-        # Normalize the function
-        self.psi_left = self.psi_left/np.sqrt(self.prob_left)
+# Atomic units. Ground state in a unit box at E = pi^2 / 2.
+x = np.linspace(0, 1, npoints)
+h = x[1] - x[0]
+q = (np.pi * h)**2
+if method == 'Numerov':
+    c = 2 * (1 - 5*q/12) / (1 + q/12)
+else:
+    c = 2 - q
 
-    def Numerov_right(self):
-        self.psi_right = np.zeros(len(self.x))
-        self.psi_right[-2] = self.x1
-        for i in range(len(self.x)-2,0,-1):
-            self.psi_right[i-1] = self.propagateNumerov(self.x[i+1],self.x[i],self.psi_right[i+1],self.psi_right[i])
-        # Calculate the integral of probability distribution
-        self.prob_right = np.trapz(np.power(self.psi_right,2),self.x)
-        # Normalize the function
-        self.psi_right = self.psi_right/np.sqrt(self.prob_right)
-fig3=plt.figure()
-@widgets.interact(npoints=n_options)
-def update3(npoints):
-    plt.clf()
-    solver=NumerovSolverPIB_v2(0,1,npoints)
-    start=time.time()
-    solver.Numerov_left()
-    solver.Numerov_right()
-    end=time.time()
-    timetaken=end-start
+def propagate():
+    left, right = np.zeros_like(x), np.zeros_like(x)
+    left[1] = right[-2] = 0.01
+    for j in range(1, npoints - 1):
+        left[j+1] = c * left[j] - left[j-1]
+        right[-j-2] = c * right[-j-1] - right[-j]
+    return left, right
 
-    # The wave funciton is not normalized.
-    prob_left = np.trapz(np.power(solver.psi_left,2),solver.x)
-    prob_right = np.trapz(np.power(solver.psi_right,2),solver.x)
-    plt.title("Numerov solution to PIB, "
-              + r"$\int\psi_\mathrm{left}$=" + "{:.2g}".format(prob_left)
-              + r", $\int\psi_\mathrm{right}=$" + "{:.2g}".format(prob_right)
-              + "\nTime taken: {:.2f} ms".format(timetaken*1000))
+left, right = propagate()
 
-    # plot both the lines and points to make it visually better
-    plt.plot(solver.x, solver.psi_left, c='b',label=r'$\psi_\mathrm{left}$')
-    plt.scatter(solver.x, solver.psi_left, c='b')
+# Integrate |psi|^2 by the trapezoidal rule.
+def probability(psi):
+    density = np.abs(psi)**2
+    return h * np.sum((density[1:] + density[:-1]) / 2)
 
-    plt.plot(solver.x, solver.psi_right, c='r',label=r'$\psi_\mathrm{right}$')
-    plt.scatter(solver.x, solver.psi_right, c='r')
+left /= np.sqrt(probability(left))
+right /= np.sqrt(probability(right))
 
-    # Plot the reference analytical solution
-    x = np.linspace(0,1,1000)
-    psi = np.sqrt(2)*np.sin(np.pi*x)
-    plt.plot(x, psi, c='k',label=r'$\psi$')
+title = (r"$\int |\psi|^2\,dx$"
+         f"   Left {probability(left):.5g}   Right {probability(right):.5g}")
 
-    plt.xlabel(r'$x$ (bohr)')
-    plt.ylabel(r'$\psi(x)$')
-    plt.legend()
-{% endhighlight %}
-</pre>
+fig, ax = plt.subplots(figsize=(7, 4), constrained_layout=True)
+xx = np.linspace(0, 1, 401)
+ax.plot(xx, np.sqrt(2)*np.sin(np.pi*xx), color="#007872", label="Exact")
+marker = "o" if npoints &lt;= 35 else None
+ax.plot(x, left, color="#113e74", marker=marker, label="From left")
+ax.plot(x, right, "--", color="#bd4c1b", marker=marker, label="From right")
+ax.set(xlim=(0, 1), xlabel="Position x (bohr)",
+       ylabel=r"$\psi(x)$ (bohr$^{-1/2}$)", title=title)
+ax.legend()
+plt.show()</pre>
+</div>
 
 ## Take home messages
 * "Rome wasn't built in a day." Even for this simple example of Numerov solution to PIB, we identify problems and solve them one by one to get a good numerical solution.

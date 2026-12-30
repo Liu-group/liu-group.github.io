@@ -31,188 +31,100 @@ We can then present the 2D potential in 3D, or 2D contour plot, or 1D plot along
 
 ## Try and learn
 
-Run the following code blocks to visualize the 2D harmonic potential in different ways and understand how $k_{11}$, $k_{22}$ and $k_{12}$ influence the shape of the potential.
+Set $k_{12}=0$ and change $k_{11}$ or $k_{22}$ one at a time. Next, fix both diagonal terms and vary $k_{12}$. Compare the surface, its contours and a slice through the origin. Each figure has independent controls.
 
-**Instructions**
-* First, click "Activate" to activate the code block.
-* Once you see the buttons to "run" at the bottom left corner of the code block, click "run" to run the code.
-* Please be patient. Starting the kernel can be slow sometimes.
-* You may drag the sliders to change $k_{11}$, $k_{22}$ and $k_{12}$ values.
-* To isolate the effects of changing $k_{11}$, $k_{22}$ and $k_{12}$ values, first set $k_{12}=0$, adjust $k_{11}$ or $k_{22}$ and see how the shape of V changes.
-* With $k_{11}$ and $k_{22}$ values fixed, adjust $k_{12}$ and see how the shape of V changes.
+Move the controls to update the live plot and the parameter lines in the Python source. Edit the code and choose **Run Python** to see your own figure. The first run downloads Python packages in your browser. **Save .py** downloads your current code. **Reset** restores the example.
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg==" crossorigin="anonymous" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
-
-<script type="text/x-thebe-config">
-  {
-    requestKernel: true,
-    binderOptions: {
-      repo: "matplotlib/ipympl",
-      ref: "main",
-      repoProvider: "github",
-    },
-  }
-</script>
-<script src="https://unpkg.com/thebe@latest/lib/index.js"></script>
-
-<button id="activateButton" style="width: 120px; height: 40px; font-size: 1.5em;">
-  Activate
-</button>
-<script>
-var bootstrapThebe = function() {
-    thebelab.bootstrap();
-}
-document.querySelector("#activateButton").addEventListener('click', bootstrapThebe)
-</script>
+<link rel="stylesheet" href="/tutorial-plots.css" />
+<script defer src="/tutorial-plots.js"></script>
 
 ### 1. 3D contour plot
 This code block visualizes the 3D contour plot of the harmonic potential. Both the color and the height in Z-direction indicate the potential value. The contour lines represent regions in the (x,y) plane with the same value of V(x,y).
 
-<pre data-executable="true" data-language="python">
-{% highlight python %}
-%matplotlib widget
-import ipywidgets as widgets
-import numpy as np
+<div class="liu-lab tex2jax_ignore" data-lab="17a" markdown="0">
+<pre class="lab-source">import numpy as np
 import matplotlib.pyplot as plt
-from mpl_toolkits import mplot3d
 
-def V(x, y, k11, k22, k12):
-    return 0.5*k11*x ** 2 + 0.5*k22*y ** 2 + k12*x*y
+k11 = 1 # @param
+k22 = 1 # @param
+k12 = 0 # @param
+azimuth = 55 # @param
 
-# Define the interactive widgets
+u = np.linspace(-6, 6, 161)
+x, y = np.meshgrid(u, u)
+V = 0.5*k11*x**2 + 0.5*k22*y**2 + k12*x*y
+levels = np.linspace(V.min(), V.max(), 26)[1:-1]
+# Include the contour through the saddle if the well is unstable.
+if V.min() &lt; -1e-9:
+    levels = np.sort(np.append(levels[np.abs(levels) &gt; 1e-9], 0))
 
-k11_options = widgets.FloatSlider(
-    value=1.0,
-    min=0.1,
-    max=2.0,
-    step=0.1,
-    description=r'$k_{11}$:',
-    disabled=False,
-)
-
-k22_options = widgets.FloatSlider(
-    value=1.0,
-    min=0.1,
-    max=2.0,
-    step=0.1,
-    description=r'$k_{22}$:',
-    disabled=False,
-)
-
-k12_options = widgets.FloatSlider(
-    value=0,
-    min=-1.0,
-    max=1.0,
-    step=0.1,
-    description=r'$k_{12}$:',
-    disabled=False,
-)
-
-y_options = widgets.FloatSlider(
-    value=0,
-    min=-6,
-    max=6,
-    step=0.5,
-    description=r'$Y$:',
-    disabled=False,
-)
-
-x_options = widgets.FloatSlider(
-    value=0,
-    min=-6,
-    max=6,
-    step=0.5,
-    description=r'$X$:',
-    disabled=False,
-)
-
-
-theta_options = widgets.FloatSlider(
-    value=0,
-    min=0,
-    max=180,
-    step=10,
-    description=r'$\theta$:',
-    disabled=False,
-)
-
-fig = plt.figure()
-
-@widgets.interact(k11=k11_options,k22=k22_options, k12=k12_options)
-def update(k11,k22,k12):
-    fig.clf()
-
-    x = np.linspace(-6, 6, 30)
-    y = np.linspace(-6, 6, 30)
-
-    X, Y = np.meshgrid(x, y)
-    Z = V(X, Y, k11, k22, k12)
-
-    ax = plt.axes(projection='3d')
-    ax.contour3D(X, Y, Z, 50, cmap='viridis')
-    ax.set_xlabel('x')
-    ax.set_ylabel('y')
-    ax.set_zlabel('V(x,y)');
-
-{% endhighlight %}
-</pre>
+fig = plt.figure(figsize=(7, 5))
+ax = fig.add_subplot(111, projection='3d')
+ax.contour3D(x, y, V, levels=levels, cmap='viridis')
+ax.view_init(elev=25, azim=-azimuth)
+ax.set(xlabel='x', ylabel='y', zlabel='V(x,y)')
+plt.show()</pre>
+</div>
 
 ### 2. 2D contour plot
 The next code block visualizes the 2D contour plot of the harmonic potential. The color indicates the potential value. The contour lines represent regions in the (x,y) plane with the same value of V(x,y).
 
-<pre data-executable="true" data-language="python">
-{% highlight python %}
-fig2=plt.figure()
+<div class="liu-lab tex2jax_ignore" data-lab="17b" markdown="0">
+<pre class="lab-source">import numpy as np
+import matplotlib.pyplot as plt
 
-@widgets.interact(k11=k11_options,k22=k22_options, k12=k12_options)
-def update2(k11,k22,k12):
-    fig2.clf()
+k11 = 1 # @param
+k22 = 1 # @param
+k12 = 0 # @param
 
-    x = np.linspace(-6, 6, 30)
-    y = np.linspace(-6, 6, 30)
+u = np.linspace(-6, 6, 161)
+x, y = np.meshgrid(u, u)
+V = 0.5*k11*x**2 + 0.5*k22*y**2 + k12*x*y
+levels = np.linspace(V.min(), V.max(), 26)[1:-1]
+# Include the contour through the saddle if the well is unstable.
+if V.min() &lt; -1e-9:
+    levels = np.sort(np.append(levels[np.abs(levels) &gt; 1e-9], 0))
 
-    X, Y = np.meshgrid(x, y)
-    Z = V(X, Y, k11, k22, k12)
-
-    ax2=plt.axes()
-
-    plt.contour(X, Y, Z, 50, cmap='viridis');
-    ax2.set_xlabel('x')
-    ax2.set_ylabel('y')
-    ax3 = plt.colorbar();
-    ax3.set_label('V(x,y)');
-{% endhighlight %}
-</pre>
+fig, ax = plt.subplots(figsize=(6, 5))
+cs = ax.contour(x, y, V, levels=levels, cmap='viridis')
+ax.set(xlabel='x', ylabel='y', aspect='equal')
+fig.colorbar(cs, ax=ax, label='V(x,y)')
+fig.tight_layout()
+plt.show()</pre>
+</div>
 
 ### 3. Value along a line in X-Y plane across the origin.
 In the next code block, we want to visualize the V(x,y) value along a line in the X-Y plane across the origin. We can set an angle $\theta$ to denote the direction of the line. Then we plot the V(x,y) value along the line in a 1D plot.
 
 ![Plot along a direction in XY plane](/images/tutorial17/2Dcontour.jpg)
 
-<pre data-executable="true" data-language="python">
-{% highlight python %}
-# Then visualize the parabola in the theta=theta_value direction,
+<div class="liu-lab tex2jax_ignore" data-lab="17c" markdown="0">
+<pre class="lab-source">import numpy as np
+import matplotlib.pyplot as plt
 
-fig4=plt.figure()
+k11 = 1 # @param
+k22 = 1 # @param
+k12 = 0 # @param
+theta = 0 # @param
 
-@widgets.interact(k11=k11_options,k22=k22_options, k12=k12_options, theta=theta_options)
-def update3(k11,k22,k12,theta):
-    fig4.clf()
+# Resolve the displacement v into x and y components.
+angle = np.deg2rad(theta)
+c, s = np.cos(angle), np.sin(angle)
+k_eff = k11*c**2 + k22*s**2 + 2*k12*c*s
+if abs(k_eff) &lt; 1e-11:
+    k_eff = 0.0
 
-    v = np.linspace(-6, 6, 100)
-    x = np.cos(theta)*v
-    y = np.sin(theta)*v
-
-    z = V(x,y, k11, k22, k12)
-
-    plt.plot(v,z)
-    plt.xlabel('v')
-    plt.ylabel('V(x,y)')
-    plt.ylim(0,50)
-    plt.title(r'V(x,y) with $\theta$= {:.1f}'.format(theta))
-{% endhighlight %}
-</pre>
+v = np.linspace(-6, 6, 301)
+V = 0.5*k_eff*v**2
+fig, ax = plt.subplots(figsize=(7, 4))
+ax.plot(v, V, color='#173e73')
+ax.set(xlabel='Displacement v', ylabel='V(x,y)', xlim=(-6, 6),
+       ylim=(min(-0.8, 19.8*k_eff), max(0.8, 19.8*k_eff)))
+ax.set_title(f'{theta} degrees, effective force constant = {k_eff:.4g}')
+ax.grid(alpha=0.2)
+fig.tight_layout()
+plt.show()</pre>
+</div>
 
 
 ## Questions
