@@ -1,0 +1,78 @@
+/* Interactive examples for the Liu Lab tutorials */
+.liu-lab {
+  --teal:#046964; --rule:#d3e1e6; --blue:#183751;
+  position:relative; left:50%; transform:translateX(-50%);
+  width:min(1160px,calc(100vw - 58px)); max-width:none;
+  margin:28px 0 38px; font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#fff; color:var(--blue); border:1px solid var(--rule);
+  border-top:3px solid var(--teal); border-radius:5px;
+}
+.liu-lab, .liu-lab * {box-sizing:border-box}
+.liu-lab [hidden]{display:none!important}
+.liu-lab .lab-head,.liu-lab .lab-tools,.liu-lab .lab-params>div {
+  display:flex; gap:10px; align-items:center; min-width:0
+}
+.liu-lab .lab-head {padding:16px 20px 11px; justify-content:space-between}
+.liu-lab strong {font-size:19px; font-weight:650; line-height:1.25}
+.liu-lab .lab-params {
+  display:grid; padding:0 20px 18px; gap:10px 28px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));
+}
+.liu-lab label {font-size:14px;font-weight:550}
+.liu-lab input,.liu-lab select,.liu-lab button {
+  background:white; font:inherit; font-size:14px; color:inherit;
+  border:1px solid #a9c1c9; border-radius:5px; min-width:0; padding:5px 8px;
+}
+.liu-lab input[type=range] {flex:1; width:62px; accent-color:var(--teal);cursor:pointer; padding:0}
+.liu-lab input[type=number] {width:80px; font-variant-numeric:tabular-nums}
+.liu-lab select {flex:1; max-width:300px}
+.liu-lab button {cursor:pointer; font-weight:600; white-space:nowrap; color:var(--teal)}
+.liu-lab button:hover:enabled {background:#e5f4f2}
+.liu-lab button:disabled {opacity:.52; cursor:default}
+.liu-lab :focus-visible {outline:2px solid #078884;outline-offset:1px}
+.liu-lab .lab-body {display:grid;grid-template-columns:53% 47%;border-top:1px solid var(--rule)}
+.liu-lab .lab-view,.liu-lab .lab-editor {min-width:0}
+.liu-lab .lab-tools {height:54px;border-bottom:1px solid var(--rule);padding:0 16px}
+.liu-lab .lab-tools label {margin-right:auto}
+.liu-lab .lab-editor {display:flex;flex-direction:column;border-left:1px solid var(--rule);background:#f5f8fa}
+.liu-lab .lab-view button,.liu-lab .lab-download,.liu-lab .lab-reset {
+  border:0; border-radius:0; background:transparent; padding:6px;
+}
+.liu-lab .lab-view button {height:100%;border-bottom:3px solid transparent; color:#456171}
+.liu-lab button[aria-pressed=true] {color:var(--teal);border-bottom-color:var(--teal)}
+.liu-lab .lab-run {color:white;background:var(--teal);padding:7px 13px;border:0}
+.liu-lab .lab-run:hover:enabled {background:#004946}
+.liu-lab textarea {
+  display:block; margin:0; flex:1; width:100%; height:360px; min-height:335px;
+  border:none; resize:vertical; background:transparent; color:#122f4d; tab-size:4;
+  font:14px/1.55 "SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  padding:14px 17px; white-space:pre; overflow:auto; text-align:left;
+}
+.liu-lab textarea:focus {outline-offset:-2px}
+.liu-lab .lab-status,.liu-lab .lab-note {font-size:13px; color:#485f70; line-height:1.45}
+.liu-lab .lab-status {border-top:1px solid var(--rule);padding:11px 17px}
+.liu-lab .lab-graph,.liu-lab .lab-output {padding:16px 18px}
+.liu-lab svg,.liu-lab .lab-output img {display:block;width:100%;height:auto;margin:0 auto}
+.liu-lab .lab-caption {font-size:15px;font-weight:600;text-align:center; margin-bottom:6px}
+.liu-lab .lab-legend {display:flex;justify-content:center;flex-wrap:wrap;gap:2px 14px;font-size:13px}
+.liu-lab .lab-legend i {display:inline-block;vertical-align:middle;width:20px;margin-right:6px}
+.liu-lab .lab-note {margin-top:5px}
+.liu-lab .lab-caption:not(:first-child){margin-top:13px}
+.liu-lab .lab-output pre {max-height:320px;padding:9px;font-size:13px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.liu-lab .lab-error {color:#93361b;background:#fff6f0}
+@media(max-width:880px){
+  .liu-lab {width:calc(100vw - 34px)}
+  .liu-lab .lab-body {display:block}
+  .liu-lab .lab-editor {border-left:none;border-top:1px solid var(--rule)}
+  .liu-lab .lab-graph,.liu-lab .lab-output {max-width:640px;margin:auto;padding:12px 8px}
+  .liu-lab .lab-head,.liu-lab .lab-tools,.liu-lab .lab-params {padding-left:11px;padding-right:11px}
+  .liu-lab .lab-tools,.liu-lab .lab-params>div {gap:6px}
+  .liu-lab textarea {flex:none;min-height:180px;height:325px; padding:12px}
+}
+@media(max-width:470px){
+  .liu-lab input[type=number]{width:68px}
+  .liu-lab label,.liu-lab button {font-size:13px}
+  .liu-lab .lab-run {padding:7px}
+  .liu-lab .lab-params label {max-width:37%}
+  .liu-lab strong {font-size:17px}
+}
