@@ -67,19 +67,146 @@ figcaption{font-size:15px;text-align:center;color:var(--muted);padding:6px 0 0}
 @media(max-width:900px){header .brand span{display:none}}
 @media(max-width:540px){header .wrap{width:94%;gap:4px;flex-wrap:wrap;height:auto;min-height:58px;padding:10px 0}.brand{gap:8px;font-size:16px}.return{font-size:14px;padding-right:8px}#download{font-size:13px;gap:4px}}
 @media(max-width:380px){header .wrap{padding:12px 0;gap:9px}header .brand{justify-content:space-between;width:100%}}
+
+/* Worksheet context and display controls */
+[hidden]{display:none!important}
+.top{margin:21px 0 16px;gap:18px;align-items:center}
+.top>div:first-child{min-width:0}
+#tag{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;white-space:normal;padding:0;font-size:15px;letter-spacing:.01em}
+#session{font-weight:500;color:var(--muted)}
+#session:after{content:' /';margin-left:8px;color:#98aebf}
+#related{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+#related a{color:var(--teal);text-underline-offset:4px;font-variant-numeric:tabular-nums}
+#related [aria-current]{font-weight:700;color:var(--ink);text-decoration:none}
+#related a[aria-current]{border-bottom:2px solid var(--teal)}
+#title{font-size:clamp(27px,2.65vw,39px);letter-spacing:-.7px;margin:6px 0 0}
+.mode{flex-shrink:0;display:flex;border:1px solid #9ab4bd;border-radius:6px;align-items:stretch}
+.mode button{padding:8px 14px;font-size:14px;color:#30506a}
+.mode button:first-child{border-radius:5px 0 0 5px}
+.mode button:last-child{border-radius:0 5px 5px 0}
+.mode button+button{border-left:1px solid #9ab4bd}
+.mode button:hover{background:#e6f2f3}
+.mode [aria-pressed="true"],.mode [aria-pressed="true"]:hover{background:var(--teal);color:white}
+#worksheet{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:3%;margin:0 0 18px;align-items:start;font-size:clamp(16px,1.18vw,18px);line-height:1.48}
+#worksheet h2{font-size:15px;margin:0 0 6px;color:var(--teal)}
+#worksheet .given{min-width:0;background:#f1f7f7;border-left:3px solid var(--teal);padding:14px 20px 16px;border-radius:0 5px 5px 0}
+#worksheet .task{min-width:0;padding:12px 4px 0 0}
+#worksheet .eqs{display:flex;gap:13px 24px;align-items:center;justify-content:space-evenly;flex-wrap:wrap;margin-top:12px}
+#worksheet .equation{min-width:0;max-width:100%;padding:3px 0;color:var(--ink);overflow-x:auto;overflow-y:hidden}
+#worksheet math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","STIXGeneral",math;font-size:1.08em;color:var(--ink)}
+#worksheet math[display="block"]{font-size:1.18em;width:max-content;margin:0 auto;padding:2px 0 4px}
+#worksheet .eq-name{display:block;text-align:center;font-size:14px;font-weight:600;margin-bottom:5px;color:#31576a}
+#worksheet .key{color:#43596a;font-size:.87em;line-height:1.42;margin-top:9px}
+#worksheet ol{margin:0;padding:0 0 0 1.65em;text-align:left}
+#worksheet p+ol{margin-top:6px}
+#worksheet li{padding-left:.25em;line-height:1.43}
+#worksheet li+li{margin-top:5px}
+#worksheet li::marker{font-weight:650;color:var(--teal)}
+#worksheet .mc li+li{margin-top:2px}
+#worksheet .bridge{font-size:.93em;line-height:1.44;margin-top:11px;color:var(--muted)}
+#worksheet .bridge strong{color:var(--teal);font-weight:600;margin-right:6px}
+[data-mode="question"] #worksheet .bridge{display:none}
+[data-mode="question"] #worksheet{font-size:clamp(18px,1.48vw,22px);margin:30px 0}
+[data-mode="question"] #worksheet h2{font-size:18px}
+[data-mode="question"] #worksheet li+li{margin-top:10px}
+[data-mode="plot"] #plot{height:clamp(340px,58vh,660px)}
+main{padding-top:19px}
+@media(max-width:920px){
+ .top{align-items:flex-start;flex-direction:column;gap:12px;margin:17px 0}
+ #worksheet,[data-mode="question"] #worksheet{grid-template-columns:minmax(0,1fr);gap:13px;margin:0 0 16px}
+ #worksheet .task{padding:0 4px}
+ #worksheet .given{padding:12px 15px}
+ #worksheet .eqs{gap:10px 23px;margin-top:9px}
+ .mode button{padding:7px 15px}
+}
+@media(max-width:540px){
+ #tag{font-size:14px;gap:5px 7px}
+ #session:after{margin-left:4px}
+ #worksheet math[display="block"]{font-size:1.06em}
+ #worksheet .eqs{gap:6px 18px}
+ #worksheet .given{padding:12px}
+ #worksheet .equation{font-size:16px}
+ #worksheet .eq-name{font-size:13px}
+ [data-mode="plot"] #plot{height:clamp(268px,43vh,420px)}
+}
+@media print{.mode,#download,#nav,#all-plots{display:none}#worksheet{break-inside:avoid}}
+@media(max-width:1160px){#choices .action button{white-space:normal;overflow-wrap:anywhere;font-size:13px}}
 </style></head>
 <body>
 <header><div class="wrap"><div class="brand"><a class="return" href="../" id="all-plots">← All plots</a> CHEM 334 <span>Quantum Mechanics · Weeks 5–6</span></div>
 <a id="download" download="Chem334_Weeks5-6_Plots.ipynb" href="data:application/octet-stream;base64,ewogImNlbGxzIjogWwogIHsKICAgImNlbGxfdHlwZSI6ICJtYXJrZG93biIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAic291cmNlIjogWwogICAgIiMgQ0hFTSAzMzQgwrcgV2Vla3MgNSBhbmQgNlxuIiwKICAgICJcbiIsCiAgICAiU2tldGNoIHlvdXIgcHJlZGljdGlvbiBvbiB0aGUgd29ya3NoZWV0IGJlZm9yZSBydW5uaW5nIGVhY2ggcGxvdC4gRWFjaCBjZWxsIHJ1bnMgb24gaXRzIG93biBpbiBhIFB5dGhvbiAzIGtlcm5lbCB3aXRoIE51bVB5IGFuZCBNYXRwbG90bGliLiBDaGFuZ2UgdGhlIHBhcmFtZXRlcnMgYXQgdGhlIHRvcCBvZiBhIGNlbGwgYW5kIHJ1biBpdCBhZ2Fpbi5cbiIsCiAgICAiXG4iLAogICAgIlRoZSBib3ggZXh0ZW5kcyBmcm9tICR4PTAkIHRvICR4PUwkLiBVc2luZyAkdT14L0wkIGxldHMgdXMgY29tcGFyZSBzdGF0ZXMgd2l0aG91dCBjaG9vc2luZyBhIG51bWVyaWNhbCB2YWx1ZSBmb3IgdGhlIGxlbmd0aC4iCiAgIF0KICB9LAogIHsKICAgImNlbGxfdHlwZSI6ICJtYXJrZG93biIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAic291cmNlIjogWwogICAgIiMjIFdvcmsgc2hlZXQgNS4xMSDCtyBFbmVyZ3kgbGV2ZWxzXG4iLAogICAgIlxuIiwKICAgICJVc2UgJEVfMSQgYXMgdGhlIHVuaXQgb2YgZW5lcmd5LiBIb3cgZG9lcyB0aGUgZ2FwIHRvIHRoZSBuZXh0IGxldmVsIGNoYW5nZSBhcyAkbiQgaW5jcmVhc2VzPyIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogImNvZGUiLAogICAibWV0YWRhdGEiOiB7fSwKICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsCiAgICJvdXRwdXRzIjogW10sCiAgICJzb3VyY2UiOiBbCiAgICAiaW1wb3J0IG51bXB5IGFzIG5wXG4iLAogICAgImltcG9ydCBtYXRwbG90bGliLnB5cGxvdCBhcyBwbHRcbiIsCiAgICAiXG4iLAogICAgImhpZ2hlc3RfbiA9IDRcbiIsCiAgICAiaGlnaGxpZ2h0ID0gMVxuIiwKICAgICJmaWcsIGF4ID0gcGx0LnN1YnBsb3RzKGZpZ3NpemU9KDcsIDQpKVxuIiwKICAgICJmb3IgbiBpbiByYW5nZSgxLCBoaWdoZXN0X24gKyAxKTpcbiIsCiAgICAiICAgIGNvbG9yID0gJyNiZDRjMWInIGlmIG4gPT0gaGlnaGxpZ2h0IGVsc2UgJyMxMTNlNzQnXG4iLAogICAgIiAgICBheC5obGluZXMobioqMiwgMCwgMSwgbGluZXdpZHRoPTMsIGNvbG9yPWNvbG9yKVxuIiwKICAgICIgICAgYXgudGV4dCgxLjA1LCBuKioyLCBmJ24gPSB7bn0nLCB2YT0nY2VudGVyJywgY29sb3I9Y29sb3IpXG4iLAogICAgImF4LnNldCh4bGltPSgtMC4wNSwgMS4zKSwgeWxpbT0oMCwgaGlnaGVzdF9uKioyICogMS4xKSxcbiIsCiAgICAiICAgICAgIHh0aWNrcz1bXSwgeGxhYmVsPSdCb3ggb2Ygd2lkdGggTCcsIHlsYWJlbD1yJ0VuZXJneSAkRS9FXzEkJylcbiIsCiAgICAiXG4iLAogICAgImZpZy50aWdodF9sYXlvdXQoKVxuIiwKICAgICJwbHQuc2hvdygpIgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAibWFya2Rvd24iLAogICAibWV0YWRhdGEiOiB7fSwKICAgInNvdXJjZSI6IFsKICAgICIjIyBXb3JrIHNoZWV0IDUuMTMgwrcgV2F2ZSBmdW5jdGlvbnMgYW5kIHByb2JhYmlsaXR5IGRlbnNpdGllc1xuIiwKICAgICJcbiIsCiAgICAiRm9yICRuPTEsMiwzLDQkLCBjb21wYXJlIHRoZSB6ZXJvcyBvZiB0aGUgdHdvIGN1cnZlcy4gV2hhdCBoYXBwZW5zIHRvIHRoZSBkZW5zaXR5IGF0IHRoZSBjZW50ZXIgb2YgdGhlIGJveD8iCiAgIF0KICB9LAogIHsKICAgImNlbGxfdHlwZSI6ICJjb2RlIiwKICAgIm1ldGFkYXRhIjoge30sCiAgICJleGVjdXRpb25fY291bnQiOiBudWxsLAogICAib3V0cHV0cyI6IFtdLAogICAic291cmNlIjogWwogICAgImltcG9ydCBudW1weSBhcyBucFxuIiwKICAgICJpbXBvcnQgbWF0cGxvdGxpYi5weXBsb3QgYXMgcGx0XG4iLAogICAgIlxuIiwKICAgICJzdGF0ZXMgPSBbMSwgMiwgMywgNF1cbiIsCiAgICAidSA9IG5wLmxpbnNwYWNlKDAsIDEsIDEwMDEpXG4iLAogICAgImZpZywgYXhlcyA9IHBsdC5zdWJwbG90cyhsZW4oc3RhdGVzKSwgMiwgZmlnc2l6ZT0oOSwgMS41NSpsZW4oc3RhdGVzKSsxKSxcbiIsCiAgICAiICAgICAgICAgICAgICAgICAgICAgICAgIHNoYXJleD1UcnVlLCBzcXVlZXplPUZhbHNlKVxuIiwKICAgICJmb3IgbiwgKGxlZnQsIHJpZ2h0KSBpbiB6aXAoc3RhdGVzLCBheGVzKTpcbiIsCiAgICAiICAgIHdhdmUgPSBucC5zcXJ0KDIpKm5wLnNpbihuKm5wLnBpKnUpXG4iLAogICAgIiAgICBsZWZ0LmF4aGxpbmUoMCwgY29sb3I9JzAuNjUnLCBsdz0wLjgpXG4iLAogICAgIiAgICBsZWZ0LnBsb3QodSwgd2F2ZSwgY29sb3I9JyMxMTNlNzQnKVxuIiwKICAgICIgICAgbGVmdC5zZXQoeWxhYmVsPWYnbiA9IHtufScsIHlsaW09KC0xLjcsIDEuNykpXG4iLAogICAgIiAgICByaWdodC5wbG90KHUsIHdhdmUqKjIsIGNvbG9yPScjYmQ0YzFiJylcbiIsCiAgICAiICAgIHJpZ2h0LnNldCh5bGltPSgwLCAyLjI1KSlcbiIsCiAgICAiICAgIGZvciBheCBpbiAobGVmdCwgcmlnaHQpOlxuIiwKICAgICIgICAgICAgIGF4LnNldCh4bGltPSgwLCAxKSwgeHRpY2tzPW5wLmFyYW5nZSg1KS80KVxuIiwKICAgICIgICAgICAgIGF4LmF4dmxpbmUoMC41LCBjb2xvcj0nMC41JywgbHM9JzonLCBsdz0xKVxuIiwKICAgICJheGVzWzAsIDBdLnNldF90aXRsZShyJ1dhdmUgZnVuY3Rpb24gJFxcc3FydHtMfVxcLFxccHNpX24kJylcbiIsCiAgICAiYXhlc1swLCAxXS5zZXRfdGl0bGUocidQcm9iYWJpbGl0eSBkZW5zaXR5ICRMfFxccHNpX258XjIkJylcbiIsCiAgICAiZm9yIGF4IGluIGF4ZXNbLTFdOlxuIiwKICAgICIgICAgYXguc2V0X3hsYWJlbChyJ1Bvc2l0aW9uICR4L0wkJylcbiIsCiAgICAiXG4iLAogICAgImZpZy50aWdodF9sYXlvdXQoKVxuIiwKICAgICJwbHQuc2hvdygpIgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAibWFya2Rvd24iLAogICAibWV0YWRhdGEiOiB7fSwKICAgInNvdXJjZSI6IFsKICAgICIjIyBXb3JrIHNoZWV0IDYuMDEgwrcgT3ZlcmxhcCBvZiBib3ggc3RhdGVzXG4iLAogICAgIlxuIiwKICAgICJDb21wYXJlIHRoZSBwb3NpdGl2ZSBhbmQgbmVnYXRpdmUgYXJlYXMgaW4gdGhlIHByb2R1Y3Qgb2YgdHdvIHJlYWwgc3RhdGVzLiBDaGFuZ2UgJGokIHRvIG1hdGNoICRpJCBhbmQgcmVwZWF0LiIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogImNvZGUiLAogICAibWV0YWRhdGEiOiB7fSwKICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsCiAgICJvdXRwdXRzIjogW10sCiAgICJzb3VyY2UiOiBbCiAgICAiaW1wb3J0IG51bXB5IGFzIG5wXG4iLAogICAgImltcG9ydCBtYXRwbG90bGliLnB5cGxvdCBhcyBwbHRcbiIsCiAgICAiXG4iLAogICAgImksIGogPSAxLCAyICAgIyBQb3NpdGl2ZSBpbnRlZ2Vyc1xuIiwKICAgICJ1ID0gbnAubGluc3BhY2UoMCwgMSwgMzAwMSlcbiIsCiAgICAiYSA9IG5wLnNxcnQoMikqbnAuc2luKGkqbnAucGkqdSlcbiIsCiAgICAiYiA9IG5wLnNxcnQoMikqbnAuc2luKGoqbnAucGkqdSlcbiIsCiAgICAicCA9IGEqYlxuIiwKICAgICJmaWcsICh0b3AsIGJvdHRvbSkgPSBwbHQuc3VicGxvdHMoMiwgMSwgc2hhcmV4PVRydWUsIGZpZ3NpemU9KDgsIDUpKVxuIiwKICAgICJ0b3AucGxvdCh1LCBhLCBjb2xvcj0nIzExM2U3NCcsIGxhYmVsPWYnaSA9IHtpfScpXG4iLAogICAgInRvcC5wbG90KHUsIGIsICctLScsIGNvbG9yPScjYmQ0YzFiJywgbGFiZWw9ZidqID0ge2p9JylcbiIsCiAgICAidG9wLmxlZ2VuZChuY29sPTIsIGxvYz0ndXBwZXIgcmlnaHQnKVxuIiwKICAgICJ0b3Auc2V0KHlsYWJlbD0nU2NhbGVkIHdhdmUgZnVuY3Rpb24nLCB5bGltPSgtMS43LCAyLjE1KSlcbiIsCiAgICAiYm90dG9tLnBsb3QodSwgcCwgY29sb3I9JyMxMTNlNzQnKVxuIiwKICAgICJib3R0b20uZmlsbF9iZXR3ZWVuKHUsIDAsIG5wLm1heGltdW0ocCwgMCksIGNvbG9yPScjMDA3ODcyJywgYWxwaGE9LjM1KVxuIiwKICAgICJib3R0b20uZmlsbF9iZXR3ZWVuKHUsIDAsIG5wLm1pbmltdW0ocCwgMCksIGNvbG9yPScjYmQ0YzFiJywgYWxwaGE9LjM1KVxuIiwKICAgICJib3R0b20uc2V0KHhsaW09KDAsIDEpLCB4bGFiZWw9J1Bvc2l0aW9uIHgvTCcsIHlsYWJlbD1yJyRMXFxwc2lfaVxccHNpX2okJywgeWxpbT0oLTIuMiwgMi4yKSlcbiIsCiAgICAiZm9yIGF4IGluICh0b3AsIGJvdHRvbSk6XG4iLAogICAgIiAgICBheC5heGhsaW5lKDAsIGNvbG9yPScwLjUnLCBsdz0wLjgpXG4iLAogICAgIlxuIiwKICAgICJmaWcudGlnaHRfbGF5b3V0KClcbiIsCiAgICAicGx0LnNob3coKSIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogIm1hcmtkb3duIiwKICAgIm1ldGFkYXRhIjoge30sCiAgICJzb3VyY2UiOiBbCiAgICAiIyMgV29yayBzaGVldCA2LjA2IMK3IEEgZmluaXRlIHNxdWFyZSB3ZWxsIChvcHRpb25hbClcbiIsCiAgICAiXG4iLAogICAgIlVzZSAkVl8wPWheMi8obUxeMikkLCAkXFx2YXJlcHNpbG9uPUUvVl8wJCBhbmQgJGI9TFxcc3FydHsybVZfMH0vXFxoYmFyPTJcXHNxcnR7Mn1cXHBpJC4gQ291bnQgdGhlIHplcm9zIG9mICRmJCBpbiB0aGUgb3BlbiBpbnRlcnZhbCAkMDxcXHZhcmVwc2lsb248MSQuIEZvbGxvdyB0aGUgaGlnaGxpZ2h0ZWQgc3RhdGUgYWNyb3NzIHRoZSBwbG90cy4gV2hlcmUgaXMgaXRzIHdhdmUgZnVuY3Rpb24gbGFyZ2VzdD8iCiAgIF0KICB9LAogIHsKICAgImNlbGxfdHlwZSI6ICJjb2RlIiwKICAgIm1ldGFkYXRhIjoge30sCiAgICJleGVjdXRpb25fY291bnQiOiBudWxsLAogICAib3V0cHV0cyI6IFtdLAogICAic291cmNlIjogWwogICAgImltcG9ydCBudW1weSBhcyBucFxuIiwKICAgICJpbXBvcnQgbWF0cGxvdGxpYi5weXBsb3QgYXMgcGx0XG4iLAogICAgIlxuIiwKICAgICJuID0gMSAgICMgSGlnaGxpZ2h0IGEgYm91bmQgc3RhdGUsIGNvdW50aW5nIGZyb20gdGhlIGxvd2VzdCBlbmVyZ3lcbiIsCiAgICAiYiA9IDIqbnAuc3FydCgyKSpucC5waVxuIiwKICAgICJkZWYgZihlKTpcbiIsCiAgICAiICAgIHogPSBiKm5wLnNxcnQoZSlcbiIsCiAgICAiICAgIHJldHVybiAoMiplLTEpKm5wLnNpbih6KSAtIDIqbnAuc3FydChlKigxLWUpKSpucC5jb3MoeilcbiIsCiAgICAiXG4iLAogICAgImUgPSBucC5saW5zcGFjZSgwLCAxLCA0MDAxKVsxOi0xXVxuIiwKICAgICJ5ID0gZihlKVxuIiwKICAgICIjIEZpbmQgc2lnbiBjaGFuZ2VzIGFuZCBuYXJyb3cgZWFjaCBpbnRlcnZhbCB0byBsb2NhdGUgaXRzIGNyb3NzaW5nLlxuIiwKICAgICJpID0gbnAuZmxhdG5vbnplcm8obnAuc2lnbmJpdCh5WzE6XSkgIT0gbnAuc2lnbmJpdCh5WzotMV0pKVxuIiwKICAgICJsbywgaGkgPSBlW2ldLCBlW2krMV1cbiIsCiAgICAiZm9yIF8gaW4gcmFuZ2UoNDUpOlxuIiwKICAgICIgICAgbWlkID0gKGxvK2hpKS8yXG4iLAogICAgIiAgICBzYW1lX3NpZ24gPSBucC5zaWduYml0KGYobWlkKSkgPT0gbnAuc2lnbmJpdChmKGxvKSlcbiIsCiAgICAiICAgIGxvID0gbnAud2hlcmUoc2FtZV9zaWduLCBtaWQsIGxvKVxuIiwKICAgICIgICAgaGkgPSBucC53aGVyZShzYW1lX3NpZ24sIGhpLCBtaWQpXG4iLAogICAgImxldmVscyA9IChsbytoaSkvMlxuIiwKICAgICJhc3NlcnQgMSA8PSBuIDw9IGxlbihsZXZlbHMpLCAnQ2hvb3NlIGEgc3RhdGUgc2hvd24gYnkgdGhlIGNyb3NzaW5ncydcbiIsCiAgICAiRSA9IGxldmVsc1tuLTFdXG4iLAogICAgIlxuIiwKICAgICJmaWcsIChheCwgZW5lcmd5LCB3YXZlKSA9IHBsdC5zdWJwbG90cygxLCAzLCBmaWdzaXplPSgxMSwgMy42KSlcbiIsCiAgICAiYXguYXhobGluZSgwLCBjb2xvcj0nMC41JywgbHc9LjkpXG4iLAogICAgImF4LnBsb3QoZSwgeSwgY29sb3I9JyMxMTNlNzQnKVxuIiwKICAgICJheC5zY2F0dGVyKGxldmVscywgMCpsZXZlbHMsIGM9JyMwMDc4NzInLCB6b3JkZXI9MylcbiIsCiAgICAiYXguc2NhdHRlcihFLCAwLCBjPScjYmQ0YzFiJywgem9yZGVyPTQpXG4iLAogICAgImF4LnNldCh4bGFiZWw9cickXFx2YXJlcHNpbG9uPUUvVl8wJCcsIHlsYWJlbD1yJyRmKFxcdmFyZXBzaWxvbikkJyxcbiIsCiAgICAiICAgICAgIHRpdGxlPSdDcm9zc2luZ3MnLCB4bGltPSgwLCAxKSlcbiIsCiAgICAiZW5lcmd5LnBsb3QoWy0uNSwgMCwgMCwgMSwgMSwgMS41XSwgWzEsIDEsIDAsIDAsIDEsIDFdLCBjb2xvcj0nIzExM2U3NCcpXG4iLAogICAgImVuZXJneS5obGluZXMobGV2ZWxzLCAwLCAxLCBjb2xvcj0nIzAwNzg3MicsIGxzPSctLScpXG4iLAogICAgImVuZXJneS5obGluZXMoRSwgMCwgMSwgY29sb3I9JyNiZDRjMWInLCBsdz0yKVxuIiwKICAgICJlbmVyZ3kuc2V0KHhsYWJlbD0nUG9zaXRpb24geC9MJywgeWxhYmVsPXInRW5lcmd5IC8gJFZfMCQnLCB0aXRsZT0nQm91bmQgbGV2ZWxzJyxcbiIsCiAgICAiICAgICAgICAgICB4bGltPSgtLjUsIDEuNSksIHlsaW09KC0uMDUsIDEuMSkpXG4iLAogICAgIlxuIiwKICAgICIjIE9zY2lsbGF0aW9ucyBpbnNpZGUgdGhlIHdlbGwgam9pbiBleHBvbmVudGlhbCB0YWlscyBhdCBib3RoIHdhbGxzLlxuIiwKICAgICJ1ID0gbnAubGluc3BhY2UoLS41LCAxLjUsIDIwMDEpXG4iLAogICAgImssIGEgPSBiKm5wLnNxcnQoRSksIGIqbnAuc3FydCgxLUUpXG4iLAogICAgInMgPSBucC5jbGlwKHUsIDAsIDEpXG4iLAogICAgInBzaSA9IG5wLnNpbihrKnMgKyBucC5hcmNzaW4obnAuc3FydChFKSkpICogbnAuZXhwKC1hKm5wLmFicyh1LXMpKVxuIiwKICAgICJwc2kgPSBwc2kvbnAuc3FydCguNSArIDEvYSkgICMgTm9ybWFsaXphdGlvbiBpbmNsdWRlcyBib3RoIHRhaWxzXG4iLAogICAgIndhdmUucGxvdCh1LCBwc2ksIGNvbG9yPScjMTEzZTc0JylcbiIsCiAgICAiZm9yIHdhbGwgaW4gKDAsIDEpOlxuIiwKICAgICIgICAgd2F2ZS5heHZsaW5lKHdhbGwsIGNvbG9yPScjYmQ0YzFiJywgbHM9Jy0tJywgbHc9MSlcbiIsCiAgICAid2F2ZS5heGhsaW5lKDAsIGNvbG9yPScwLjUnLCBsdz0uOClcbiIsCiAgICAid2F2ZS5zZXQoeGxhYmVsPSdQb3NpdGlvbiB4L0wnLCB5bGFiZWw9cickXFxzcXJ0e0x9XFwsXFxwc2lfbiQnLFxuIiwKICAgICIgICAgICAgICB0aXRsZT1mJ1N0YXRlIG4gPSB7bn0nLCB4bGltPSgtLjUsIDEuNSksIHlsaW09KC0xLjUsIDEuNSkpXG4iLAogICAgIlxuIiwKICAgICJmaWcudGlnaHRfbGF5b3V0KClcbiIsCiAgICAicGx0LnNob3coKSIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogIm1hcmtkb3duIiwKICAgIm1ldGFkYXRhIjoge30sCiAgICJzb3VyY2UiOiBbCiAgICAiIyMgV29yayBzaGVldCA2LjEwIMK3IE1lYW4gcG9zaXRpb25cbiIsCiAgICAiXG4iLAogICAgIkNvbXBhcmUgdGhlIGRlbnNpdHkgd2l0aCB0aGUgd2VpZ2h0ZWQgY3VydmUuIEl0cyB3ZWlnaHRlZCBhcmVhIHdpdGggcmVzcGVjdCB0byAkdT14L0wkIGdpdmVzICRcXGxhbmdsZSB4XFxyYW5nbGUvTCQuIERvZXMgYSBjaGFuZ2UgZnJvbSAkbj0xJCB0byAkbj0yJCBzaGlmdCB0aGUgbWVhbj8iCiAgIF0KICB9LAogIHsKICAgImNlbGxfdHlwZSI6ICJjb2RlIiwKICAgIm1ldGFkYXRhIjoge30sCiAgICJleGVjdXRpb25fY291bnQiOiBudWxsLAogICAib3V0cHV0cyI6IFtdLAogICAic291cmNlIjogWwogICAgImltcG9ydCBudW1weSBhcyBucFxuIiwKICAgICJpbXBvcnQgbWF0cGxvdGxpYi5weXBsb3QgYXMgcGx0XG4iLAogICAgIlxuIiwKICAgICJuID0gMSAgICAjIFRyeSAxLCAyLCAzIGFuZCA0XG4iLAogICAgInUgPSBucC5saW5zcGFjZSgwLCAxLCAxMDAxKVxuIiwKICAgICJkZW5zaXR5ID0gMipucC5zaW4obipucC5waSp1KSoqMlxuIiwKICAgICJ3ZWlnaHRlZCA9IHUqZGVuc2l0eVxuIiwKICAgICJmaWcsIChsZWZ0LCByaWdodCkgPSBwbHQuc3VicGxvdHMoMSwgMiwgZmlnc2l6ZT0oOSwgMy43KSwgc2hhcmV5PVRydWUpXG4iLAogICAgImZvciBheCwgeSwgdGl0bGUsIGNvbG9yIGluIFsobGVmdCwgZGVuc2l0eSwgcickTHxcXHBzaV9ufF4yJCcsICcjMTEzZTc0JyksXG4iLAogICAgIiAgICAgICAgICAgICAgICAgICAgICAgICAgICAocmlnaHQsIHdlaWdodGVkLCByJyR4fFxccHNpX258XjIkJywgJyNiZDRjMWInKV06XG4iLAogICAgIiAgICBheC5maWxsX2JldHdlZW4odSwgMCwgeSwgY29sb3I9Y29sb3IsIGFscGhhPS4xOClcbiIsCiAgICAiICAgIGF4LnBsb3QodSwgeSwgY29sb3I9Y29sb3IpXG4iLAogICAgIiAgICBheC5heHZsaW5lKC41LCBscz0nLS0nLCBsdz0xLCBjb2xvcj0nIzAwNzg3MicpXG4iLAogICAgIiAgICBheC5zZXQoeGxhYmVsPSdQb3NpdGlvbiB4L0wnLCB0aXRsZT10aXRsZSwgeGxpbT0oMCwgMSksIHlsaW09KDAsIDIuMikpXG4iLAogICAgImxlZnQuc2V0X3lsYWJlbCgnU2NhbGVkIHZhbHVlJylcbiIsCiAgICAiXG4iLAogICAgImZpZy50aWdodF9sYXlvdXQoKVxuIiwKICAgICJwbHQuc2hvdygpIgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAibWFya2Rvd24iLAogICAibWV0YWRhdGEiOiB7fSwKICAgInNvdXJjZSI6IFsKICAgICIjIyBXb3JrIHNoZWV0IDYuMTMgwrcgVmFyaWFuY2VcbiIsCiAgICAiXG4iLAogICAgIkNvbXBhcmUgZm91ciBub3JtYWwgZGlzdHJpYnV0aW9ucy4gRWRpdCBvbmUgbWVhbiwgdGhlbiBvbmUgdmFyaWFuY2UuIFdoYXQgY29udHJvbHMgdGhlIHdpZHRoIG9mIGEgZGlzdHJpYnV0aW9uPyIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogImNvZGUiLAogICAibWV0YWRhdGEiOiB7fSwKICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsCiAgICJvdXRwdXRzIjogW10sCiAgICJzb3VyY2UiOiBbCiAgICAiaW1wb3J0IG51bXB5IGFzIG5wXG4iLAogICAgImltcG9ydCBtYXRwbG90bGliLnB5cGxvdCBhcyBwbHRcbiIsCiAgICAiXG4iLAogICAgIiMgRWFjaCBwYWlyIGdpdmVzIChtZWFuLCB2YXJpYW5jZSkuXG4iLAogICAgImJsdWUgPSAoMCwgMC4yKVxuIiwKICAgICJyZWQgPSAoMCwgMSlcbiIsCiAgICAieWVsbG93ID0gKDAsIDUpXG4iLAogICAgImdyZWVuID0gKC0yLCAwLjUpXG4iLAogICAgInggPSBucC5saW5zcGFjZSgtNiwgNiwgMTgwMSlcbiIsCiAgICAiZmlnLCBheCA9IHBsdC5zdWJwbG90cyhmaWdzaXplPSg4LCA0LjUpKVxuIiwKICAgICJmb3IgKG11LCB2YXIpLCBuYW1lLCBjb2xvciwgc3R5bGUgaW4gW1xuIiwKICAgICIgICAgICAgIChibHVlLCAnQmx1ZScsICcjMTk1OWFkJywgJy0nKSwgKHJlZCwgJ1JlZCcsICcjYzEzNzM1JywgJy0tJyksXG4iLAogICAgIiAgICAgICAgKHllbGxvdywgJ1llbGxvdycsICcjYjQ4MDAwJywgJzonKSwgKGdyZWVuLCAnR3JlZW4nLCAnIzA4N2U0YScsICctLicpXTpcbiIsCiAgICAiICAgIHAgPSBucC5leHAoLSh4LW11KSoqMi8oMip2YXIpKS9ucC5zcXJ0KDIqbnAucGkqdmFyKVxuIiwKICAgICIgICAgYXgucGxvdCh4LCBwLCBjb2xvcj1jb2xvciwgbHM9c3R5bGUsIGxhYmVsPW5hbWUsIGx3PTIuNSlcbiIsCiAgICAiYXguc2V0KHhsaW09KC02LCA2KSwgeWxpbT0oMCwgTm9uZSksIHhsYWJlbD0nTWVhc3VyZW1lbnQgb3V0Y29tZScsIHlsYWJlbD0nUHJvYmFiaWxpdHkgZGVuc2l0eScpXG4iLAogICAgImF4LmxlZ2VuZCgpXG4iLAogICAgIlxuIiwKICAgICJmaWcudGlnaHRfbGF5b3V0KClcbiIsCiAgICAicGx0LnNob3coKSIKICAgXQogIH0KIF0sCiAibWV0YWRhdGEiOiB7CiAgImtlcm5lbHNwZWMiOiB7CiAgICJkaXNwbGF5X25hbWUiOiAiUHl0aG9uIDMiLAogICAibGFuZ3VhZ2UiOiAicHl0aG9uIiwKICAgIm5hbWUiOiAicHl0aG9uMyIKICB9LAogICJsYW5ndWFnZV9pbmZvIjogewogICAibmFtZSI6ICJweXRob24iCiAgfQogfSwKICJuYmZvcm1hdCI6IDQsCiAibmJmb3JtYXRfbWlub3IiOiA0Cn0K" title="Download a Jupyter notebook with all six plotting examples">Download Python notebook <span aria-hidden="true">↓</span></a></div></header>
 <div class="wrap">
 <nav aria-label="Exercises" id="nav"></nav>
-<div class="top"><div><h1 id="title"></h1><p id="prompt"></p></div><div id="tag"></div></div>
-<main>
-<figure><div id="legend" class="legend"></div><svg xmlns="http://www.w3.org/2000/svg" id="plot" role="img" aria-labelledby="title prompt"></svg><figcaption id="caption"></figcaption></figure>
+<div class="top">
+ <div><div id="tag"><span id="session"></span>Work sheet <span id="related" role="group" aria-label="Worksheet numbers for this plot"></span></div>
+ <h1 id="title"></h1></div>
+ <div class="mode" role="group" aria-label="Display">
+  <button type="button" data-mode="question" aria-pressed="false" aria-controls="worksheet experiment">Question</button>
+  <button type="button" data-mode="both" aria-pressed="true" aria-controls="worksheet experiment">Both</button>
+  <button type="button" data-mode="plot" aria-pressed="false" aria-controls="worksheet experiment">Plot</button>
+ </div>
+</div>
+<section id="worksheet" aria-label="Worksheet question"></section>
+<main id="experiment">
+<figure><div id="legend" class="legend"></div><svg xmlns="http://www.w3.org/2000/svg" id="plot" role="img" aria-labelledby="title" aria-describedby="caption"></svg><figcaption id="caption"></figcaption></figure>
 <aside><div class="section"><h2>Explore the plot</h2><button id="reset" type="button">Reset</button></div>
 <div id="choices"></div><div id="numbers" class="reading" aria-live="polite"></div>
 <p id="note" class="note"></p><div id="extras"></div></aside>
 </main>
+<template id="question-5.11">
+<div class="given"><h2>Given</h2><p>A particle of mass <math display="inline"><mi>m</mi></math> is confined between infinite walls at <math display="inline"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> and <math display="inline"><mrow><mi>x</mi><mo>=</mo><mi>L</mi></mrow></math>. The potential is zero inside. Use the ground-state energy <math display="inline"><msub><mi>E</mi><mn>1</mn></msub></math> as your unit.</p>
+<div class="eqs"><div class="equation"><math display="block"><mrow><msub><mi>E</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>n</mi><mn>2</mn></msup><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><mn>8</mn><mi>m</mi><msup><mi>L</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mi>…</mi></mrow></math></div>
+</div></div>
+<div class="task"><h2>Your task</h2><ol type="a"><li>Sketch the four lowest energy levels to scale. Label each with <math display="inline"><mi>n</mi></math> and <math display="inline"><mrow><msub><mi>E</mi><mi>n</mi></msub><mi>/</mi><msub><mi>E</mi><mn>1</mn></msub></mrow></math>.</li><li>How does the spacing between adjacent levels change as <math display="inline"><mi>n</mi></math> increases?</li></ol><p class="bridge"><strong>On the plot</strong> Use the slider to check the gaps above and below each level.</p></div>
+</template>
+<template id="question-5.13">
+<div class="given"><h2>Given</h2><p>In a one-dimensional infinite box, the normalized wave function below applies for <math display="inline"><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>L</mi></mrow></math>. It vanishes at the walls and outside the box.</p>
+<div class="eqs"><div class="equation"><math display="block"><mrow><msub><mi>ψ</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mfrac><mn>2</mn><mi>L</mi></mfrac></msqrt><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>n</mi><mi>π</mi><mi>x</mi></mrow><mi>L</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></div>
+<div class="equation"><math display="block"><mrow><msub><mi>P</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>ψ</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow></math></div>
+</div></div>
+<div class="task"><h2>Your task</h2><ol type="a"><li>For <math display="inline"><mrow><mi>n</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn></mrow></math>, sketch the wave function and its probability density side by side.</li><li>Mark the zeros and maxima of the density. Count the nodes strictly between the walls for each state.</li></ol><p class="bridge"><strong>On the plot</strong> Move the probe along <math display="inline"><mrow><mi>x</mi><mi>/</mi><mi>L</mi></mrow></math> to compare <math display="inline"><mrow><msqrt><mi>L</mi></msqrt><mspace width="0.167em"></mspace><msub><mi>ψ</mi><mi>n</mi></msub></mrow></math> and <math display="inline"><mrow><mi>L</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>ψ</mi><mi>n</mi></msub><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow></math> at the same position.</p></div>
+</template>
+<template id="question-5.14">
+<div class="given"><h2>Given</h2><p>A particle occupies a stationary state of an infinite box between <math display="inline"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> and <math display="inline"><mrow><mi>x</mi><mo>=</mo><mi>L</mi></mrow></math>. A node is a point where the wave function vanishes.</p>
+<div class="eqs"><div class="equation"><math display="block"><mrow><msub><mi>ψ</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mfrac><mn>2</mn><mi>L</mi></mfrac></msqrt><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>n</mi><mi>π</mi><mi>x</mi></mrow><mi>L</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></div>
+<div class="equation"><math display="block"><mrow><msub><mi>P</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>ψ</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup></mrow></math></div>
+</div></div>
+<div class="task"><h2>Your task</h2><ol type="a"><li>Which of the first four states have a node at <math display="inline"><mrow><mi>L</mi><mi>/</mi><mn>2</mn></mrow></math>?</li><li>For <math display="inline"><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow></math> a particle can be detected on either side. Does that mean it follows a path through the center? Explain.</li></ol><p class="bridge"><strong>On the plot</strong> Set the probe to <math display="inline"><mrow><mi>x</mi><mi>/</mi><mi>L</mi><mo>=</mo><mn>0.5</mn></mrow></math> and compare the four states.</p></div>
+</template>
+<template id="question-8.02">
+<div class="given"><h2>Given</h2><p>Consider an infinite box with walls at <math display="inline"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> and <math display="inline"><mrow><mi>x</mi><mo>=</mo><mi>L</mi></mrow></math>. The potential is zero inside. For absorption, a photon supplies the energy difference between the two levels.</p>
+<div class="eqs"><div class="equation"><math display="block"><mrow><msub><mi>ψ</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>∝</mo><mo>sin</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>n</mi><mi>π</mi><mi>x</mi></mrow><mi>L</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>E</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><msup><mi>n</mi><mn>2</mn></msup><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><mn>8</mn><mi>m</mi><msup><mi>L</mi><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
+<div class="equation"><math display="block"><mrow><msub><mi>E</mi><mstyle mathvariant="normal"><mi>p</mi><mi>h</mi><mi>o</mi><mi>t</mi><mi>o</mi><mi>n</mi></mstyle></msub><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mi>λ</mi></mfrac></mrow></math></div>
+</div></div>
+<div class="task"><h2>Your task</h2><p>Mark each statement true or false. Correct each false statement or give a counterexample.</p><ol type="a"><li>The ground state has <math display="inline"><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>.</li><li>Stationary-state wave functions are continuous at the walls.</li><li>Every stationary state has maximum density at the center.</li><li>The <math display="inline"><mrow><mi>n</mi><mo>→</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math> absorption wavelength decreases as <math display="inline"><mi>n</mi></math> increases.</li></ol><p class="bridge"><strong>On the plot</strong> Compare the walls and center in the wave and density views. Use the energies for the absorption statement.</p></div>
+</template>
+<template id="question-6.01">
+<div class="given"><h2>Given</h2><p>For a particle in an infinite box, the states below are defined on <math display="inline"><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>L</mi></mrow></math> for positive integers <math display="inline"><mi>n</mi></math>. Each wave function is zero outside the box.</p>
+<div class="eqs"><div class="equation"><math display="block"><mrow><msub><mi>ψ</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mfrac><mn>2</mn><mi>L</mi></mfrac></msqrt><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>n</mi><mi>π</mi><mi>x</mi></mrow><mi>L</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></div>
+<div class="equation"><math display="block"><mrow><msub><mi>I</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup><msubsup><mi>ψ</mi><mi>n</mi><mo>*</mo></msubsup><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msub><mi>ψ</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></math></div>
+</div></div>
+<div class="task"><h2>Your task</h2><ol type="a"><li>True or false? “Since <math display="inline"><mrow><msub><mi>ψ</mi><mi>n</mi></msub><mo>=</mo><mn>0</mn></mrow></math> outside the box, the energy is zero there.” Explain your choice.</li><li>Evaluate the overlap <math display="inline"><msub><mi>I</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub></math> for <math display="inline"><mrow><mi>n</mi><mo>≠</mo><mi>j</mi></mrow></math> and for <math display="inline"><mrow><mi>n</mi><mo>=</mo><mi>j</mi></mrow></math>. Write the result using the Kronecker delta.</li></ol><p class="bridge"><strong>On the plot</strong> For part (b), compare the signed areas in Product view for two different states and then for two identical states.</p></div>
+</template>
+<template id="question-6.06">
+<div class="given"><h2>Given</h2><p>Optional. For a particle of mass <math display="inline"><mi>m</mi></math> in a finite square well, <math display="inline"><mrow><mi>V</mi><mo>=</mo><mn>0</mn></mrow></math> on <math display="inline"><mrow><mn>0</mn><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>L</mi></mrow></math> and <math display="inline"><mrow><mi>V</mi><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub></mrow></math> outside. Bound states satisfy <math display="inline"><mrow><mn>0</mn><mo>&lt;</mo><mi>E</mi><mo>&lt;</mo><msub><mi>V</mi><mn>0</mn></msub></mrow></math>. Write <math display="inline"><mrow><mi>z</mi><mo>=</mo><mi>b</mi><msqrt><mi>ε</mi></msqrt></mrow></math> in the equation below.</p>
+<div class="eqs"><div class="equation"><math display="block"><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>=</mo><mfrac><msup><mi>h</mi><mn>2</mn></msup><mrow><mi>m</mi><msup><mi>L</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>ε</mi><mo>=</mo><mfrac><mi>E</mi><msub><mi>V</mi><mn>0</mn></msub></mfrac><mo>,</mo><mspace width="1.0em"></mspace><mi>b</mi><mo>=</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><mspace width="0.167em"></mspace><mi>π</mi></mrow></math></div>
+<div class="equation"><math display="block"><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>ε</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>ε</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>sin</mo><mi>z</mi><mo>−</mo><mn>2</mn><msqrt><mrow><mi>ε</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo stretchy="false" form="postfix">)</mo></mrow></msqrt><mo>cos</mo><mi>z</mi></mrow></math></div>
+</div></div>
+<div class="task"><h2>Your task</h2><ol type="a"><li>Count the roots of <math display="inline"><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>ε</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow></math> strictly between 0 and 1. How many bound states are there?</li><li>Estimate <math display="inline"><mrow><mi>E</mi><mi>/</mi><msub><mi>V</mi><mn>0</mn></msub></mrow></math> for each bound state.</li></ol><p class="bridge"><strong>On the plot</strong> Start with Crossings, then follow the same state in Levels and Waves.</p></div>
+</template>
+<template id="question-6.10">
+<div class="given"><h2>Given</h2><p>A particle occupies state <math display="inline"><mi>n</mi></math> in an infinite box with walls at <math display="inline"><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math> and <math display="inline"><mrow><mi>x</mi><mo>=</mo><mi>L</mi></mrow></math>. Here <math display="inline"><mi>n</mi></math> is a positive integer.</p>
+<div class="eqs"><div class="equation"><math display="block"><mrow><msub><mi>ψ</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msqrt><mfrac><mn>2</mn><mi>L</mi></mfrac></msqrt><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>n</mi><mi>π</mi><mi>x</mi></mrow><mi>L</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow></mrow></math></div>
+<div class="equation"><math display="block"><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo stretchy="false" form="postfix">⟩</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>L</mi></msubsup><mi>x</mi><mo stretchy="false" form="prefix">|</mo><msub><mi>ψ</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="prefix">|</mo><mn>2</mn></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow></math></div>
+</div></div>
+<div class="task"><h2>Your task</h2><ol type="a"><li>Use the symmetry of the probability density to predict the mean position.</li><li>Evaluate the integral. Does the result depend on <math display="inline"><mi>n</mi></math>?</li></ol><p class="bridge"><strong>On the plot</strong> The horizontal axis is <math display="inline"><mrow><mi>x</mi><mi>/</mi><mi>L</mi></mrow></math>, so the area in Weighted view represents <math display="inline"><mrow><mo stretchy="false" form="prefix">⟨</mo><mi>x</mi><mo stretchy="false" form="postfix">⟩</mo><mi>/</mi><mi>L</mi></mrow></math>.</p></div>
+</template>
+<template id="question-6.13">
+<div class="given"><h2>Given</h2><p>The four curves are normalized Gaussian probability densities. Each has its own mean <math display="inline"><mi>μ</mi></math> and variance <math display="inline"><msup><mi>σ</mi><mn>2</mn></msup></math>. Use the original curves for your answer.</p>
+<div class="eqs"><div class="equation"><math display="block"><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow></msqrt></mfrac><mo>exp</mo><mrow><mo stretchy="true" form="prefix">[</mo><mo>−</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow></mrow></math></div>
+</div></div>
+<div class="task"><h2>Your task</h2><p>Which distribution has the largest variance? Circle one and explain by comparing each curve’s spread around its own mean.</p><ol class="mc" type="A"><li>Blue</li><li>Red</li><li>Yellow</li><li>Green</li></ol><p class="bridge"><strong>On the plot</strong> After choosing, change the mean and variance separately. Reset restores the worksheet curves.</p></div>
+</template>
 <noscript>Open this file in a browser with JavaScript enabled to use the interactive plots.</noscript>
 </div>
 <script>
@@ -145,12 +272,44 @@ function buttons(id,lab,options){
  const bs=group.querySelectorAll('button');
  bs.forEach((b,i)=>b.onclick=()=>{state[id]=i;if(id==='idx')chooseGroup(i);bs.forEach((q,j)=>q.setAttribute('aria-pressed',j===i));draw()});
 }
+// The question number can differ from the plot number when a figure is reused.
+const worksheetMap={"5.11":{"week":5,"session":2,"ref":"5.11","plot":"5.11","related":["5.11"]},"5.13":{"week":5,"session":2,"ref":"5.13","plot":"5.13","related":["5.13","5.14","8.02"]},"5.14":{"week":5,"session":2,"ref":"5.14","title":"What happens at the center?","plot":"5.13","related":["5.13","5.14","8.02"]},"8.02":{"week":8,"session":1,"ref":"8.02","title":"Midterm review · Infinite box","plot":"5.13","related":["5.13","5.14","8.02"]},"6.01":{"week":6,"session":1,"ref":"6.01","plot":"6.01","related":["6.01"]},"6.06":{"week":6,"session":1,"ref":"6.06","plot":"6.06","related":["6.06"]},"6.10":{"week":6,"session":2,"ref":"6.10","plot":"6.10","related":["6.10"]},"6.13":{"week":6,"session":2,"ref":"6.13","plot":"6.13","related":["6.13"]}};
+const viewButtons=[...document.querySelectorAll('.mode button')];
+function setMode(mode) {
+ if(!['question','both','plot'].includes(mode))mode='both';
+ document.body.dataset.mode=mode;
+ el('worksheet').hidden=mode==='plot';
+ el('experiment').hidden=mode==='question';
+ viewButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
+ if(mode!=='question' && key)draw();
+}
+for(const button of viewButtons)button.onclick=()=>setMode(button.dataset.mode);
+function setQuestion(number,p) {
+ const spec=worksheetMap[number];
+ const label=spec.title||p[1];
+ document.title='Chem 334 · '+spec.ref+' · '+label;
+ el('title').textContent=label;
+ el('session').textContent='Week '+spec.week+' · Class '+spec.session;
+ el('worksheet').replaceChildren(el('question-'+number).content.cloneNode(true));
+ const targets=el('related');
+ targets.replaceChildren();
+ for(const ref of spec.related) {
+  const link=document.createElement(spec.related.length>1?'a':'span');
+  if(spec.related.length>1)link.href='#'+ref;
+  link.textContent=worksheetMap[ref].ref;
+  if(ref===number)link.setAttribute('aria-current','page');
+  targets.append(link);
+ }
+ el('all-plots').href='../#week-'+spec.week;
+}
+
 function selectPage(){
  const id=location.hash.slice(1);
- key=Object.hasOwn(pages,id)?id:'5.11';const p=pages[key];state={...p[3]};
- el('all-plots').href='../#week-'+(key==='1.05b'?'2':key.split('.')[0]);
- el('title').textContent=p[1];el('prompt').textContent=p[2];el('tag').textContent='Work sheet '+key;
- document.title='Chem 334 · '+key+' · '+p[1];
+ const current=Object.hasOwn(worksheetMap,id)?id:'5.11';
+ key=worksheetMap[current].plot;
+ const p=pages[key];
+ state={...p[3],...worksheetMap[current].defaults};
+ setQuestion(current,p);
  for(const a of el('nav').children){if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  el('choices').replaceChildren();el('extras').replaceChildren();
 
@@ -158,10 +317,10 @@ function selectPage(){
  switch(key){
  case '5.11':slider('n','Highlight level n',1,4,1);break;
  case '5.13':slider('n','Quantum number n',1,4,1);slider('u','Probe x/L',0,1,.005,'',3);buttons('view','Plot',['Wave','Density','Both']);break;
- case '6.01':slider('m','First state i',1,6,1);slider('n','Second state j',1,6,1);buttons('view','Plot',['States','Product']);break;
+ case '6.01':slider('m','First state n',1,6,1);slider('n','Second state j',1,6,1);buttons('view','Plot',['States','Product']);break;
  case '6.06':buttons('view','Plot',['Crossings','Levels','Waves']);slider('n','Highlight state n',1,roots.length,1);break;
  case '6.10':slider('n','Quantum number n',1,4,1);buttons('view','Plot',['Density','Weighted','Both']);break;
- case '6.13':buttons('idx','Change one curve at a time',groups.map(g=>g[0]));slider('mu','Mean μ',-2,2,.1,'',1);slider('v','Variance σ²',.2,5,.1,'',1);break;
+ case '6.13':buttons('idx','Change one curve at a time',groups.map((g,j)=>'ABCD'[j]+'. '+g[0]));slider('mu','Mean μ',-2,2,.1,'',1);slider('v','Variance σ²',.2,5,.1,'',1);break;
  }
  draw();
 }
@@ -188,7 +347,7 @@ function draw(){
   note='Coordinates use the box length L. The area under the density curve between two positions gives the probability of finding the particle there.';
  }else if(key==='6.01'){
   y0=view?-2.4:-1.6;y1=-y0;nty=view?6:4;
-  yLabel=view?'L ψᵢ ψⱼ':'Scaled wave function';
+  yLabel=view?'L ψₙ ψⱼ':'Scaled wave function';
   const p=x=>wave(m,x)*wave(n,x),[positive,negative]=areas(m,n);
   if(view){
    lines=[series('L ψ'+sub[m]+' ψ'+sub[n],p,navy),series('Positive',null,teal),series('Negative',null,rust)];
@@ -205,7 +364,7 @@ function draw(){
    y0=-1.2;y1=1.2;nty=6;ntx=5;xLabel='Energy fraction ε = E/V₀';yLabel='f(ε)';
    lines=[series('f(ε)',f,navy,'',1e-6,1-1e-6),series('State '+n,null,rust)];
    dots=roots.map((e,j)=>[e,0,j+1===n?rust:teal]);
-   caption='f(ε) = (2ε − 1) sin(b√ε) − 2√(ε − ε²) cos(b√ε)';
+   caption='Each crossing corresponds to a bound state. The dots mark the roots inside the selected interval.';
    note='The well has height V₀ = h²/(mL²). The endpoints ε = 0 and ε = 1 are excluded. Switch to Levels to locate each crossing on the energy scale.';
   }else if(view===1){
    x0=-.5;x1=1.5;y1=1.2;nty=6;
@@ -237,7 +396,7 @@ function draw(){
   note='Multiply the scaled density by x/L to weight each position by its distance from the left wall. Compare the areas for all four states.';
  }else{
   x0=-6;x1=6;ntx=6;y1=1;yLabel='Probability density';xLabel='Measurement outcome';
-  lines=groups.map(([name,a,b,c,d],j)=>series(name,x=>j===idx?normal(mu,v,x):normal(a,b,x),c,d));
+  lines=groups.map(([name,a,b,c,d],j)=>series('ABCD'[j]+'. '+name,x=>j===idx?normal(mu,v,x):normal(a,b,x),c,d));
   guides=[[mu,0,mu,normal(mu,v,mu),groups[idx][3]]];
   readout([['Selected curve',groups[idx][0]],['Standard deviation σ',fmt(Math.sqrt(v),3)]]);
   caption='Each curve has total area one over the full real line. Only the central range is shown.';
