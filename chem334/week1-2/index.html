@@ -60,19 +60,129 @@ figcaption{font-size:15px;text-align:center;color:var(--muted);padding:6px 0 0}
 @media(max-width:900px){header .brand span{display:none}}
 @media(max-width:540px){header .wrap{width:94%;gap:4px;flex-wrap:wrap;height:auto;min-height:58px;padding:10px 0}.brand{gap:8px;font-size:16px}.return{font-size:14px;padding-right:8px}#download{font-size:13px;gap:4px}}
 @media(max-width:380px){header .wrap{padding:12px 0;gap:9px}header .brand{justify-content:space-between;width:100%}}
+
+/* Worksheet context and display controls */
+[hidden]{display:none!important}
+.top{margin:21px 0 16px;gap:18px;align-items:center}
+.top>div:first-child{min-width:0}
+#tag{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;white-space:normal;padding:0;font-size:15px;letter-spacing:.01em}
+#session{font-weight:500;color:var(--muted)}
+#session:after{content:' /';margin-left:8px;color:#98aebf}
+#related{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+#related a{color:var(--teal);text-underline-offset:4px;font-variant-numeric:tabular-nums}
+#related [aria-current]{font-weight:700;color:var(--ink);text-decoration:none}
+#related a[aria-current]{border-bottom:2px solid var(--teal)}
+#title{font-size:clamp(27px,2.65vw,39px);letter-spacing:-.7px;margin:6px 0 0}
+.mode{flex-shrink:0;display:flex;border:1px solid #9ab4bd;border-radius:6px;align-items:stretch}
+.mode button{padding:8px 14px;font-size:14px;color:#30506a}
+.mode button:first-child{border-radius:5px 0 0 5px}
+.mode button:last-child{border-radius:0 5px 5px 0}
+.mode button+button{border-left:1px solid #9ab4bd}
+.mode button:hover{background:#e6f2f3}
+.mode [aria-pressed="true"],.mode [aria-pressed="true"]:hover{background:var(--teal);color:white}
+#worksheet{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:3%;margin:0 0 18px;align-items:start;font-size:clamp(16px,1.18vw,18px);line-height:1.48}
+#worksheet h2{font-size:15px;margin:0 0 6px;color:var(--teal)}
+#worksheet .given{min-width:0;background:#f1f7f7;border-left:3px solid var(--teal);padding:14px 20px 16px;border-radius:0 5px 5px 0}
+#worksheet .task{min-width:0;padding:12px 4px 0 0}
+#worksheet .eqs{display:flex;gap:13px 24px;align-items:center;justify-content:space-evenly;flex-wrap:wrap;margin-top:12px}
+#worksheet .equation{min-width:0;max-width:100%;padding:3px 0;color:var(--ink);overflow-x:auto;overflow-y:hidden}
+#worksheet math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","STIXGeneral",math;font-size:1.08em;color:var(--ink)}
+#worksheet math[display="block"]{font-size:1.18em;width:max-content;margin:0 auto;padding:2px 0 4px}
+#worksheet .eq-name{display:block;text-align:center;font-size:14px;font-weight:600;margin-bottom:5px;color:#31576a}
+#worksheet .key{color:#43596a;font-size:.87em;line-height:1.42;margin-top:9px}
+#worksheet ol{margin:0;padding:0 0 0 1.65em;text-align:left}
+#worksheet p+ol{margin-top:6px}
+#worksheet li{padding-left:.25em;line-height:1.43}
+#worksheet li+li{margin-top:5px}
+#worksheet li::marker{font-weight:650;color:var(--teal)}
+#worksheet .mc li+li{margin-top:2px}
+#worksheet .bridge{font-size:.93em;line-height:1.44;margin-top:11px;color:var(--muted)}
+#worksheet .bridge strong{color:var(--teal);font-weight:600;margin-right:6px}
+[data-mode="question"] #worksheet .bridge{display:none}
+[data-mode="question"] #worksheet{font-size:clamp(18px,1.48vw,22px);margin:30px 0}
+[data-mode="question"] #worksheet h2{font-size:18px}
+[data-mode="question"] #worksheet li+li{margin-top:10px}
+[data-mode="plot"] #plot{height:clamp(340px,58vh,660px)}
+main{padding-top:19px}
+@media(max-width:920px){
+ .top{align-items:flex-start;flex-direction:column;gap:12px;margin:17px 0}
+ #worksheet,[data-mode="question"] #worksheet{grid-template-columns:minmax(0,1fr);gap:13px;margin:0 0 16px}
+ #worksheet .task{padding:0 4px}
+ #worksheet .given{padding:12px 15px}
+ #worksheet .eqs{gap:10px 23px;margin-top:9px}
+ .mode button{padding:7px 15px}
+}
+@media(max-width:540px){
+ #tag{font-size:14px;gap:5px 7px}
+ #session:after{margin-left:4px}
+ #worksheet math[display="block"]{font-size:1.06em}
+ #worksheet .eqs{gap:6px 18px}
+ #worksheet .given{padding:12px}
+ #worksheet .equation{font-size:16px}
+ #worksheet .eq-name{font-size:13px}
+ [data-mode="plot"] #plot{height:clamp(268px,43vh,420px)}
+}
+@media print{.mode,#download,#nav,#all-plots{display:none}#worksheet{break-inside:avoid}}
 </style></head>
 <body>
 <header><div class="wrap"><div class="brand"><a class="return" href="../" id="all-plots">← All plots</a> CHEM 334 <span>Quantum Mechanics · Weeks 1–2</span></div>
 <a id="download" download="Chem334_Plots.ipynb" href="data:application/octet-stream;base64,ewogImNlbGxzIjogWwogIHsKICAgImNlbGxfdHlwZSI6ICJtYXJrZG93biIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAic291cmNlIjogWwogICAgIiMgQ2hlbSAzMzQgwrcgUGxvdHRpbmcgZXhlcmNpc2VzXG4iLAogICAgIlxuIiwKICAgICJTa2V0Y2ggeW91ciBwcmVkaWN0aW9uIG9uIHRoZSB3b3Jrc2hlZXQuIFNlbGVjdCBhbnkgY29kZSBjZWxsIGFuZCBwcmVzcyAqKlNoaWZ0K0VudGVyKiogdG8gcnVuIGl0LiBFYWNoIGNlbGwgaXMgaW5kZXBlbmRlbnQgYW5kIHVzZXMgb25seSBOdW1QeSBhbmQgTWF0cGxvdGxpYi4gQ2hhbmdlIGEgcGFyYW1ldGVyIG5lYXIgdGhlIHRvcCBhbmQgcnVuIHRoZSBjZWxsIGFnYWluIHRvIGNvbXBhcmUuIgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAibWFya2Rvd24iLAogICAibWV0YWRhdGEiOiB7fSwKICAgInNvdXJjZSI6IFsKICAgICIjIyBXb3JrIHNoZWV0IDEuMDIgwrcgQmxhY2tib2R5IHJhZGlhdGlvbiBieSB3YXZlbGVuZ3RoXG4iLAogICAgIlxuIiwKICAgICJDb21wYXJlIHRoZSBwb3NpdGlvbnMgYW5kIGhlaWdodHMgb2YgdGhlIHBlYWtzLiBCb3RoIGN1cnZlcyB1c2UgdGhlIHBlYWsgb2YgdGhlIDUwMDAgSyBzcGVjdHJ1bSBhcyBhIGNvbW1vbiByZWZlcmVuY2UuIgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAiY29kZSIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwKICAgIm91dHB1dHMiOiBbXSwKICAgInNvdXJjZSI6IFsKICAgICJpbXBvcnQgbnVtcHkgYXMgbnBcbiIsCiAgICAiaW1wb3J0IG1hdHBsb3RsaWIucHlwbG90IGFzIHBsdFxuIiwKICAgICJcbiIsCiAgICAidGVtcGVyYXR1cmVzID0gWzM1MDAsIDUwMDBdICAjIEtcbiIsCiAgICAid2F2ZWxlbmd0aF91bSA9IG5wLmxpbnNwYWNlKDAuMSwgMy4wLCAxNTAwKVxuIiwKICAgICJcbiIsCiAgICAiaCwgYywga0IgPSA2LjYyNjA3MDE1ZS0zNCwgMjk5NzkyNDU4LjAsIDEuMzgwNjQ5ZS0yM1xuIiwKICAgICJcbiIsCiAgICAiZGVmIHJhZGlhbmNlKHdhdmVsZW5ndGhfbSwgVCk6XG4iLAogICAgIiAgICB4ID0gaCAqIGMgLyAod2F2ZWxlbmd0aF9tICoga0IgKiBUKVxuIiwKICAgICIgICAgcmV0dXJuIDIgKiBoICogYyoqMiAvICh3YXZlbGVuZ3RoX20qKjUgKiBucC5leHBtMSh4KSlcbiIsCiAgICAiXG4iLAogICAgInJlZmVyZW5jZV9UID0gNTAwMCAgIyBLXG4iLAogICAgInBlYWtfbSA9IDIuODk3NzcxOTU1ZS0zIC8gcmVmZXJlbmNlX1QgICMgV2llbiBkaXNwbGFjZW1lbnQgbGF3XG4iLAogICAgInJlZmVyZW5jZV9wZWFrID0gcmFkaWFuY2UocGVha19tLCByZWZlcmVuY2VfVClcbiIsCiAgICAiXG4iLAogICAgImZpZywgYXggPSBwbHQuc3VicGxvdHMoZmlnc2l6ZT0oNywgNCkpXG4iLAogICAgImZvciBULCBzdHlsZSBpbiB6aXAodGVtcGVyYXR1cmVzLCBbXCItXCIsIFwiLS1cIl0pOlxuIiwKICAgICIgICAgQiA9IHJhZGlhbmNlKHdhdmVsZW5ndGhfdW0gKiAxZS02LCBUKVxuIiwKICAgICIgICAgYXgucGxvdCh3YXZlbGVuZ3RoX3VtLCBCIC8gcmVmZXJlbmNlX3BlYWssIHN0eWxlLCBsdz0yLCBsYWJlbD1mXCJ7VH0gS1wiKVxuIiwKICAgICJheC5zZXQoeGxhYmVsPVwiV2F2ZWxlbmd0aCAowrVtKVwiLCB5bGFiZWw9clwiJEJfXFxsYW1iZGEkIC8gcGVhayBhdCA1MDAwIEtcIixcbiIsCiAgICAiICAgICAgIHhsaW09KHdhdmVsZW5ndGhfdW1bMF0sIHdhdmVsZW5ndGhfdW1bLTFdKSwgeWxpbT0oMCwgTm9uZSkpXG4iLAogICAgImF4LmdyaWQoYWxwaGE9MC4yKVxuIiwKICAgICJheC5sZWdlbmQoKVxuIiwKICAgICJcbiIsCiAgICAiZmlnLnRpZ2h0X2xheW91dCgpXG4iLAogICAgInBsdC5zaG93KCkiCiAgIF0KICB9LAogIHsKICAgImNlbGxfdHlwZSI6ICJtYXJrZG93biIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAic291cmNlIjogWwogICAgIiMjIFdvcmsgc2hlZXQgMS4wMyDCtyBDbGFzc2ljYWwgZW5lcmd5IGRlbnNpdHlcbiIsCiAgICAiXG4iLAogICAgIlNrZXRjaCBib3RoIHRlbXBlcmF0dXJlcyBvbiB0aGUgc2FtZSBmcmVxdWVuY3kgYXhpcy4gV2hpY2ggcGFydHMgb2YgeW91ciBza2V0Y2ggY2hhbmdlIHdoZW4geW91IGFkanVzdCB0aGUgdGVtcGVyYXR1cmU/IgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAiY29kZSIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwKICAgIm91dHB1dHMiOiBbXSwKICAgInNvdXJjZSI6IFsKICAgICJpbXBvcnQgbnVtcHkgYXMgbnBcbiIsCiAgICAiaW1wb3J0IG1hdHBsb3RsaWIucHlwbG90IGFzIHBsdFxuIiwKICAgICJcbiIsCiAgICAidGVtcGVyYXR1cmVzID0gWzI5OCwgNDAwXSAgIyBLXG4iLAogICAgImZyZXF1ZW5jeV9USHogPSBucC5saW5zcGFjZSgwLCAxMCwgNjAwKVxuIiwKICAgICJcbiIsCiAgICAiYywga0IgPSAyOTk3OTI0NTguMCwgMS4zODA2NDllLTIzXG4iLAogICAgIm51ID0gZnJlcXVlbmN5X1RIeiAqIDFlMTIgICMgSHpcbiIsCiAgICAiXG4iLAogICAgImZpZywgYXggPSBwbHQuc3VicGxvdHMoZmlnc2l6ZT0oNywgNCkpXG4iLAogICAgImZvciBULCBzdHlsZSBpbiB6aXAodGVtcGVyYXR1cmVzLCBbXCItXCIsIFwiLS1cIl0pOlxuIiwKICAgICIgICAgcmhvID0gOCAqIG5wLnBpICoga0IgKiBUICogbnUqKjIgLyBjKiozXG4iLAogICAgIiAgICBheC5wbG90KGZyZXF1ZW5jeV9USHosIHJobyAvIDFlLTE5LCBzdHlsZSwgbHc9MiwgbGFiZWw9Zlwie1R9IEtcIilcbiIsCiAgICAiYXguc2V0KHhsYWJlbD1cIkZyZXF1ZW5jeSAoVEh6KVwiLCB4bGltPSgwLCBmcmVxdWVuY3lfVEh6Wy0xXSksIHlsaW09KDAsIE5vbmUpLFxuIiwKICAgICIgICAgICAgeWxhYmVsPXJcIiRcXHJob19cXG51JCAoJDEwXnstMTl9JCBKIG0kXnstM30kIEh6JF57LTF9JClcIilcbiIsCiAgICAiYXguZ3JpZChhbHBoYT0wLjIpXG4iLAogICAgImF4LmxlZ2VuZCgpXG4iLAogICAgIlxuIiwKICAgICJmaWcudGlnaHRfbGF5b3V0KClcbiIsCiAgICAicGx0LnNob3coKSIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogIm1hcmtkb3duIiwKICAgIm1ldGFkYXRhIjoge30sCiAgICJzb3VyY2UiOiBbCiAgICAiIyMgV29yayBzaGVldHMgMS4wNWEgYW5kIDEuMDViIMK3IFBsYW5jayBhbmQgUmF5bGVpZ2jigJNKZWFucyBzcGVjdHJhXG4iLAogICAgIlxuIiwKICAgICJDb21wYXJlIHRoZSB0d28gbW9kZWxzIGF0IHRoZSBzYW1lIHRlbXBlcmF0dXJlLiBDaGVjayB0aGUgYXhpcyBzY2FsZXMgYmVmb3JlIGNvbXBhcmluZyB0aGUgcGFuZWxzLiBVc2UgdGhlIHNlY29uZCBwYW5lbCB0byB0ZXN0IHlvdXIgVGF5bG9yIGFwcHJveGltYXRpb24uIgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAiY29kZSIsCiAgICJtZXRhZGF0YSI6IHt9LAogICAiZXhlY3V0aW9uX2NvdW50IjogbnVsbCwKICAgIm91dHB1dHMiOiBbXSwKICAgInNvdXJjZSI6IFsKICAgICJpbXBvcnQgbnVtcHkgYXMgbnBcbiIsCiAgICAiaW1wb3J0IG1hdHBsb3RsaWIucHlwbG90IGFzIHBsdFxuIiwKICAgICJcbiIsCiAgICAiVCA9IDI5OCAgIyBLXG4iLAogICAgIiMgRWFjaCB0dXBsZSBnaXZlcyB0aGUgdXBwZXIgZnJlcXVlbmN5IGluIFRIeiwgdGhlIHktYXhpcyBleHBvbmVudCBhbmQgdGhlIHkgbGltaXQuXG4iLAogICAgInBhbmVscyA9IFsoNDIsIC0xOSwgMyksICgxLCAtMjEsIDQpXVxuIiwKICAgICJcbiIsCiAgICAiaCwgYywga0IgPSA2LjYyNjA3MDE1ZS0zNCwgMjk5NzkyNDU4LjAsIDEuMzgwNjQ5ZS0yM1xuIiwKICAgICJmaWcsIGF4ZXMgPSBwbHQuc3VicGxvdHMoMSwgMiwgZmlnc2l6ZT0oMTAsIDQpKVxuIiwKICAgICJmb3IgYXgsIChtYXhfVEh6LCBleHBvbmVudCwgeV9tYXgpIGluIHppcChheGVzLCBwYW5lbHMpOlxuIiwKICAgICIgICAgZnJlcXVlbmN5X1RIeiA9IG5wLmxpbnNwYWNlKDAsIG1heF9USHosIDEyMDApXG4iLAogICAgIiAgICBudSA9IGZyZXF1ZW5jeV9USHogKiAxZTEyXG4iLAogICAgIiAgICBjbGFzc2ljYWwgPSA4ICogbnAucGkgKiBrQiAqIFQgKiBudSoqMiAvIGMqKjNcbiIsCiAgICAiXG4iLAogICAgIiAgICAjIFVzZSB0aGUgbGltaXRpbmcgdmFsdWUgYXQgemVybyBmcmVxdWVuY3kgdG8gYXZvaWQgZGl2aXNpb24gYnkgemVyby5cbiIsCiAgICAiICAgIHBsYW5jayA9IG5wLnplcm9zX2xpa2UobnUpXG4iLAogICAgIiAgICBmID0gbnVbMTpdXG4iLAogICAgIiAgICBwbGFuY2tbMTpdID0gOCAqIG5wLnBpICogaCAqIChmIC8gYykqKjMgLyBucC5leHBtMShoICogZiAvIChrQiAqIFQpKVxuIiwKICAgICJcbiIsCiAgICAiICAgIHNjYWxlID0gMTAuMCoqZXhwb25lbnRcbiIsCiAgICAiICAgIGF4LnBsb3QoZnJlcXVlbmN5X1RIeiwgcGxhbmNrIC8gc2NhbGUsIGx3PTIsIGxhYmVsPVwiUGxhbmNrXCIpXG4iLAogICAgIiAgICBheC5wbG90KGZyZXF1ZW5jeV9USHosIGNsYXNzaWNhbCAvIHNjYWxlLCBcIi0tXCIsIGx3PTIsIGxhYmVsPVwiUmF5bGVpZ2jigJNKZWFuc1wiKVxuIiwKICAgICIgICAgYXguc2V0KHhsaW09KDAsIG1heF9USHopLCB5bGltPSgwLCB5X21heCksIHhsYWJlbD1cIkZyZXF1ZW5jeSAoVEh6KVwiLFxuIiwKICAgICIgICAgICAgICAgIHlsYWJlbD1yZlwiJFxccmhvX1xcbnUkICgkMTBee3t7ZXhwb25lbnR9fX0kIEogbSRee3stM319JCBIeiRee3stMX19JClcIilcbiIsCiAgICAiICAgIGF4LmdyaWQoYWxwaGE9MC4yKVxuIiwKICAgICIgICAgYXgubGVnZW5kKGxvYz1cImJlc3RcIilcbiIsCiAgICAiXG4iLAogICAgImZpZy50aWdodF9sYXlvdXQoKVxuIiwKICAgICJwbHQuc2hvdygpIgogICBdCiAgfSwKICB7CiAgICJjZWxsX3R5cGUiOiAibWFya2Rvd24iLAogICAibWV0YWRhdGEiOiB7fSwKICAgInNvdXJjZSI6IFsKICAgICIjIyBXb3JrIHNoZWV0IDIuMDRiIMK3IFRheWxvciBwb2x5bm9taWFscyBmb3IgdGhlIG5hdHVyYWwgbG9nYXJpdGhtXG4iLAogICAgIlxuIiwKICAgICJTdGFydCBhdCAkeD0xJC4gQ29tcGFyZSB0aGUgZ3JhcGggb2YgJFxcbG4geCQgd2l0aCBlYWNoIHBvbHlub21pYWwgY2xvc2UgdG8gdGhlIGV4cGFuc2lvbiBwb2ludCBhbmQgZmFydGhlciBhd2F5LiIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogImNvZGUiLAogICAibWV0YWRhdGEiOiB7fSwKICAgImV4ZWN1dGlvbl9jb3VudCI6IG51bGwsCiAgICJvdXRwdXRzIjogW10sCiAgICJzb3VyY2UiOiBbCiAgICAiaW1wb3J0IG51bXB5IGFzIG5wXG4iLAogICAgImltcG9ydCBtYXRwbG90bGliLnB5cGxvdCBhcyBwbHRcbiIsCiAgICAiXG4iLAogICAgImNlbnRlciA9IDEuMCAgIyBDaG9vc2UgYSBwb3NpdGl2ZSBleHBhbnNpb24gcG9pbnQuXG4iLAogICAgImRlZ3JlZSA9IDMgICAgIyBTaG93IGFsbCBwb2x5bm9taWFscyBmcm9tIGRlZ3JlZSAwIHRocm91Z2ggdGhpcyBkZWdyZWUuXG4iLAogICAgInggPSBucC5saW5zcGFjZSgwLjAwMSwgNCwgMTUwMClcbiIsCiAgICAiXG4iLAogICAgInUgPSAoeCAtIGNlbnRlcikgLyBjZW50ZXJcbiIsCiAgICAicCA9IG5wLmZ1bGxfbGlrZSh4LCBucC5sb2coY2VudGVyKSlcbiIsCiAgICAiZmlnLCBheCA9IHBsdC5zdWJwbG90cyhmaWdzaXplPSg3LCA0LjUpKVxuIiwKICAgICJheC5wbG90KHgsIG5wLmxvZyh4KSwgY29sb3I9XCJibGFja1wiLCBsdz0yLjQsIGxhYmVsPXJcIiRcXGxuIHgkXCIpXG4iLAogICAgImF4LnBsb3QoeCwgcCwgXCItLVwiLCBsdz0xLjgsIGxhYmVsPXJcIiRwXzAkXCIpXG4iLAogICAgImZvciBuIGluIHJhbmdlKDEsIGRlZ3JlZSArIDEpOlxuIiwKICAgICIgICAgcCA9IHAgKyAoLTEpKioobiArIDEpICogdSoqbiAvIG5cbiIsCiAgICAiICAgIGF4LnBsb3QoeCwgcCwgbHc9MS44LCBsYWJlbD1yZlwiJHBfe259JFwiKVxuIiwKICAgICJheC5zZXQoeGxhYmVsPVwieFwiLCB5bGFiZWw9XCJGdW5jdGlvbiB2YWx1ZVwiLCB4bGltPSgwLCA0KSwgeWxpbT0oLTIsIDIuNSkpXG4iLAogICAgImF4LmdyaWQoYWxwaGE9MC4yKVxuIiwKICAgICJheC5sZWdlbmQobG9jPVwidXBwZXIgbGVmdFwiLCBuY29sPTIpXG4iLAogICAgIlxuIiwKICAgICJmaWcudGlnaHRfbGF5b3V0KClcbiIsCiAgICAicGx0LnNob3coKSIKICAgXQogIH0sCiAgewogICAiY2VsbF90eXBlIjogIm1hcmtkb3duIiwKICAgIm1ldGFkYXRhIjoge30sCiAgICJzb3VyY2UiOiBbCiAgICAiIyMgV29yayBzaGVldCAyLjA1IMK3IFRoZSBjb21wbGV4IHBsYW5lXG4iLAogICAgIlxuIiwKICAgICJNYXJrICR6PS0yKzNpJCBvbiBwYXBlci4gUHl0aG9uIHVzZXMgdGhlIGxldHRlciAqKmoqKiBmb3IgdGhlIGltYWdpbmFyeSB1bml0LiBDaGFuZ2Ugb25lIGNvbXBvbmVudCBhdCBhIHRpbWUgYW5kIGNvbXBhcmUgdGhlIHBvc2l0aW9ucy4iCiAgIF0KICB9LAogIHsKICAgImNlbGxfdHlwZSI6ICJjb2RlIiwKICAgIm1ldGFkYXRhIjoge30sCiAgICJleGVjdXRpb25fY291bnQiOiBudWxsLAogICAib3V0cHV0cyI6IFtdLAogICAic291cmNlIjogWwogICAgImltcG9ydCBudW1weSBhcyBucFxuIiwKICAgICJpbXBvcnQgbWF0cGxvdGxpYi5weXBsb3QgYXMgcGx0XG4iLAogICAgIlxuIiwKICAgICJ6ID0gLTIgKyAzalxuIiwKICAgICJsaW1pdCA9IG1heCg1LCBucC5jZWlsKGFicyh6LnJlYWwpKSArIDEsIG5wLmNlaWwoYWJzKHouaW1hZykpICsgMSlcbiIsCiAgICAiXG4iLAogICAgImZpZywgYXggPSBwbHQuc3VicGxvdHMoZmlnc2l6ZT0oNSwgNSkpXG4iLAogICAgImF4LmF4aGxpbmUoMCwgY29sb3I9XCIwLjMwXCIsIGx3PTEpXG4iLAogICAgImF4LmF4dmxpbmUoMCwgY29sb3I9XCIwLjMwXCIsIGx3PTEpXG4iLAogICAgImF4LnBsb3QoW3oucmVhbCwgei5yZWFsLCAwXSwgWzAsIHouaW1hZywgei5pbWFnXSwgXCItLVwiLCBjb2xvcj1cIjAuNDVcIilcbiIsCiAgICAiYXgucGxvdCh6LnJlYWwsIHouaW1hZywgXCJvXCIsIG1zPTksIGNvbG9yPVwiIzEyM2Y3M1wiKVxuIiwKICAgICJheC5hbm5vdGF0ZShcInpcIiwgeHk9KHoucmVhbCwgei5pbWFnKSwgeHl0ZXh0PSg4LCA1KSwgdGV4dGNvb3Jkcz1cIm9mZnNldCBwb2ludHNcIixcbiIsCiAgICAiICAgICAgICAgICAgZm9udHNpemU9MTQsIGZvbnRzdHlsZT1cIml0YWxpY1wiKVxuIiwKICAgICJheC5zZXQoeGxhYmVsPVwiUmVhbCBheGlzXCIsIHlsYWJlbD1cIkltYWdpbmFyeSBheGlzXCIsIGFzcGVjdD1cImVxdWFsXCIsXG4iLAogICAgIiAgICAgICB4bGltPSgtbGltaXQsIGxpbWl0KSwgeWxpbT0oLWxpbWl0LCBsaW1pdCkpXG4iLAogICAgImlmIGxpbWl0IDw9IDEwOlxuIiwKICAgICIgICAgdGlja3MgPSBucC5hcmFuZ2UoLWxpbWl0LCBsaW1pdCArIDEpXG4iLAogICAgIiAgICBheC5zZXRfeHRpY2tzKHRpY2tzKVxuIiwKICAgICIgICAgYXguc2V0X3l0aWNrcyh0aWNrcylcbiIsCiAgICAiYXguZ3JpZChhbHBoYT0wLjIpXG4iLAogICAgIlxuIiwKICAgICJmaWcudGlnaHRfbGF5b3V0KClcbiIsCiAgICAicGx0LnNob3coKSIKICAgXQogIH0KIF0sCiAibWV0YWRhdGEiOiB7CiAgImtlcm5lbHNwZWMiOiB7CiAgICJkaXNwbGF5X25hbWUiOiAiUHl0aG9uIDMiLAogICAibGFuZ3VhZ2UiOiAicHl0aG9uIiwKICAgIm5hbWUiOiAicHl0aG9uMyIKICB9LAogICJsYW5ndWFnZV9pbmZvIjogewogICAibmFtZSI6ICJweXRob24iCiAgfQogfSwKICJuYmZvcm1hdCI6IDQsCiAibmJmb3JtYXRfbWlub3IiOiA0Cn0K" title="Download a Jupyter notebook with the plotting examples for weeks 1 and 2">Download Python notebook <span aria-hidden="true">↓</span></a></div></header>
 <div class="wrap">
 <nav aria-label="Exercises" id="nav"></nav>
-<div class="top"><div><h1 id="title"></h1><p id="prompt"></p></div><div id="tag"></div></div>
-<main>
-<figure><div id="legend" class="legend"></div><svg xmlns="http://www.w3.org/2000/svg" id="plot" role="img" aria-labelledby="title prompt"></svg><figcaption id="caption"></figcaption></figure>
+<div class="top">
+ <div><div id="tag"><span id="session"></span>Work sheet <span id="related" role="group" aria-label="Worksheet numbers for this plot"></span></div>
+ <h1 id="title"></h1></div>
+ <div class="mode" role="group" aria-label="Display">
+  <button type="button" data-mode="question" aria-pressed="false" aria-controls="worksheet experiment">Question</button>
+  <button type="button" data-mode="both" aria-pressed="true" aria-controls="worksheet experiment">Both</button>
+  <button type="button" data-mode="plot" aria-pressed="false" aria-controls="worksheet experiment">Plot</button>
+ </div>
+</div>
+<section id="worksheet" aria-label="Worksheet question"></section>
+<main id="experiment">
+<figure><div id="legend" class="legend"></div><svg xmlns="http://www.w3.org/2000/svg" id="plot" role="img" aria-labelledby="title" aria-describedby="caption"></svg><figcaption id="caption"></figcaption></figure>
 <aside><div class="section"><h2>Explore the plot</h2><button id="reset" type="button">Reset</button></div>
 <div id="choices"></div><div id="numbers" class="reading" aria-live="polite"></div>
 <p id="note" class="note"></p><div id="extras"></div></aside>
 </main>
+<template id="question-1.02">
+<div class="given"><h2>Given</h2><p>An ideal blackbody emits radiation at temperature <math display="inline"><mi>T</mi></math>. Plot its spectral radiance per unit wavelength <math display="inline"><msub><mi>B</mi><mi>λ</mi></msub></math> against wavelength <math display="inline"><mi>λ</mi></math> using Planck’s law.</p>
+<div class="eqs"><div class="equation"><math display="block"><mrow><msub><mi>B</mi><mi>λ</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mi>h</mi><msup><mi>c</mi><mn>2</mn></msup></mrow><msup><mi>λ</mi><mn>5</mn></msup></mfrac><mfrac><mn>1</mn><mrow><msup><mi>e</mi><mrow><mi>h</mi><mi>c</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><msub><mi>k</mi><mstyle mathvariant="normal"><mi>B</mi></mstyle></msub><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>−</mo><mn>1</mn></mrow></mfrac></mrow></math></div>
+</div><p class="key"><math display="inline"><mi>h</mi></math> is Planck’s constant, <math display="inline"><mi>c</mi></math> the speed of light and <math display="inline"><msub><mi>k</mi><mstyle mathvariant="normal"><mi>B</mi></mstyle></msub></math> Boltzmann’s constant. Use meters for <math display="inline"><mi>λ</mi></math> and kelvin for <math display="inline"><mi>T</mi></math>.</p></div>
+<div class="task"><h2>Your task</h2><ol type="a"><li>As the blackbody heats up from <math display="inline"><msub><mi>T</mi><mn>1</mn></msub></math> to <math display="inline"><msub><mi>T</mi><mn>2</mn></msub></math>, how does the wavelength of the peak change?</li><li>How does the intensity at the peak change?</li></ol><p class="bridge"><strong>On the plot</strong> Compare 3500 K and 5000 K. Both curves use the peak radiance at 5000 K as the unit of intensity.</p></div>
+</template>
+<template id="question-1.03">
+<div class="given"><h2>Given</h2><p>The Rayleigh–Jeans law predicts the energy per unit volume per unit frequency for a blackbody. Here <math display="inline"><mi>ν</mi></math> is frequency, <math display="inline"><mi>T</mi></math> is absolute temperature and <math display="inline"><mrow><msub><mi>T</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>T</mi><mn>2</mn></msub></mrow></math>.</p>
+<div class="eqs"><div class="equation"><math display="block"><mrow><msub><mi>ρ</mi><mstyle mathvariant="normal"><mi>c</mi><mi>l</mi></mstyle></msub><mo stretchy="false" form="prefix">(</mo><mi>ν</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mn>8</mn><mi>π</mi><msub><mi>k</mi><mstyle mathvariant="normal"><mi>B</mi></mstyle></msub><mi>T</mi><msup><mi>ν</mi><mn>2</mn></msup></mrow><msup><mi>c</mi><mn>3</mn></msup></mfrac></mrow></math></div>
+</div><p class="key"><math display="inline"><msub><mi>k</mi><mstyle mathvariant="normal"><mi>B</mi></mstyle></msub></math> is Boltzmann’s constant and <math display="inline"><mi>c</mi></math> is the speed of light. Use hertz for <math display="inline"><mi>ν</mi></math> and kelvin for <math display="inline"><mi>T</mi></math>.</p></div>
+<div class="task"><h2>Your task</h2><ol type="a"><li>Sketch the classical energy density versus frequency for both temperatures on the same axes. Label both curves.</li><li>How do the classical curves differ from a measured blackbody spectrum?</li></ol><p class="bridge"><strong>On the plot</strong> Compare the curves at <math display="inline"><mrow><mn>5</mn><mspace width="0.167em"></mspace><mstyle mathvariant="normal"><mi>T</mi><mi>H</mi><mi>z</mi></mstyle></mrow></math>, then consider what the model predicts at much higher frequencies.</p></div>
+</template>
+<template id="question-1.05a">
+<div class="given"><h2>Given</h2><p>At <math display="inline"><mrow><mi>T</mi><mo>=</mo><mn>298</mn><mspace width="0.167em"></mspace><mstyle mathvariant="normal"><mi>K</mi></mstyle></mrow></math>, compare two predictions for the energy density per unit frequency of blackbody radiation. Both use the same frequency <math display="inline"><mi>ν</mi></math> in hertz.</p>
+<div class="eqs"><div class="equation"><span class="eq-name">Planck</span><math display="block"><mrow><msub><mi>ρ</mi><mstyle mathvariant="normal"><mi>P</mi></mstyle></msub><mo stretchy="false" form="prefix">(</mo><mi>ν</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mn>8</mn><mi>π</mi><mi>h</mi><msup><mi>ν</mi><mn>3</mn></msup></mrow><mrow><msup><mi>c</mi><mn>3</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>e</mi><mrow><mi>h</mi><mi>ν</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>k</mi><mstyle mathvariant="normal"><mi>B</mi></mstyle></msub><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow></math></div>
+<div class="equation"><span class="eq-name">Rayleigh–Jeans</span><math display="block"><mrow><msub><mi>ρ</mi><mstyle mathvariant="normal"><mi>c</mi><mi>l</mi></mstyle></msub><mo stretchy="false" form="prefix">(</mo><mi>ν</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mn>8</mn><mi>π</mi><msub><mi>k</mi><mstyle mathvariant="normal"><mi>B</mi></mstyle></msub><mi>T</mi><msup><mi>ν</mi><mn>2</mn></msup></mrow><msup><mi>c</mi><mn>3</mn></msup></mfrac></mrow></math></div>
+</div><p class="key"><math display="inline"><mi>h</mi></math> is Planck’s constant, <math display="inline"><mi>c</mi></math> the speed of light and <math display="inline"><msub><mi>k</mi><mstyle mathvariant="normal"><mi>B</mi></mstyle></msub></math> Boltzmann’s constant. <math display="inline"><mrow><mn>1</mn><mspace width="0.167em"></mspace><mstyle mathvariant="normal"><mi>T</mi><mi>H</mi><mi>z</mi></mstyle><mo>=</mo><msup><mn>10</mn><mn>12</mn></msup><mspace width="0.167em"></mspace><mstyle mathvariant="normal"><mi>H</mi><mi>z</mi></mstyle></mrow></math>.</p></div>
+<div class="task"><h2>Your task</h2><ol type="a"><li>Where do the two curves agree most closely?</li><li>Which dimensionless quantity in Planck’s law is small in that region? Why would a Taylor expansion be useful there?</li></ol><p class="bridge"><strong>On the plot</strong> Compare the <math display="inline"><mn>0</mn></math>–<math display="inline"><mrow><mn>42</mn><mspace width="0.167em"></mspace><mstyle mathvariant="normal"><mi>T</mi><mi>H</mi><mi>z</mi></mstyle></mrow></math> and <math display="inline"><mn>0</mn></math>–<math display="inline"><mrow><mn>1</mn><mspace width="0.167em"></mspace><mstyle mathvariant="normal"><mi>T</mi><mi>H</mi><mi>z</mi></mstyle></mrow></math> views at 298 K. Check the vertical scale in each view.</p></div>
+</template>
+<template id="question-2.04b">
+<div class="given"><h2>Given</h2><p>Approximate <math display="inline"><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo>ln</mo><mi>x</mi></mrow></math> for <math display="inline"><mrow><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow></math> by Taylor polynomials of degree <math display="inline"><mi>n</mi></math> centered at <math display="inline"><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math>.</p>
+<div class="eqs"><div class="equation"><math display="block"><mrow><msub><mi>p</mi><mi>n</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><mi>n</mi></munderover><mfrac><mrow><msup><mi>f</mi><mrow><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mi>j</mi><mi>!</mi></mrow></mfrac><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mi>j</mi></msup></mrow></math></div>
+</div></div>
+<div class="task"><h2>Your task</h2><ol type="a"><li>Find <math display="inline"><msub><mi>p</mi><mn>0</mn></msub></math>, <math display="inline"><msub><mi>p</mi><mn>1</mn></msub></math>, <math display="inline"><msub><mi>p</mi><mn>2</mn></msub></math> and <math display="inline"><msub><mi>p</mi><mn>3</mn></msub></math>. Show how you obtain the coefficients.</li><li>Compare the four polynomials with <math display="inline"><mrow><mo>ln</mo><mi>x</mi></mrow></math> near <math display="inline"><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math>.</li></ol><p class="bridge"><strong>On the plot</strong> Change the highest degree shown. Move <math display="inline"><mi>x</mi></math> toward 1 from both sides and compare the errors.</p></div>
+</template>
+<template id="question-1.05b">
+<div class="given"><h2>Given</h2><p>In 1.05a you compared Planck’s spectrum with the classical prediction. Now hold <math display="inline"><mrow><mi>T</mi><mo>&gt;</mo><mn>0</mn></mrow></math> fixed and consider the energy density per unit frequency as <math display="inline"><mi>ν</mi></math> approaches zero.</p>
+<div class="eqs"><div class="equation"><span class="eq-name">Planck</span><math display="block"><mrow><msub><mi>ρ</mi><mstyle mathvariant="normal"><mi>P</mi></mstyle></msub><mo stretchy="false" form="prefix">(</mo><mi>ν</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mn>8</mn><mi>π</mi><mi>h</mi><msup><mi>ν</mi><mn>3</mn></msup></mrow><mrow><msup><mi>c</mi><mn>3</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>e</mi><mrow><mi>h</mi><mi>ν</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>k</mi><mstyle mathvariant="normal"><mi>B</mi></mstyle></msub><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac></mrow></math></div>
+<div class="equation"><span class="eq-name">Rayleigh–Jeans</span><math display="block"><mrow><msub><mi>ρ</mi><mstyle mathvariant="normal"><mi>c</mi><mi>l</mi></mstyle></msub><mo stretchy="false" form="prefix">(</mo><mi>ν</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mn>8</mn><mi>π</mi><msub><mi>k</mi><mstyle mathvariant="normal"><mi>B</mi></mstyle></msub><mi>T</mi><msup><mi>ν</mi><mn>2</mn></msup></mrow><msup><mi>c</mi><mn>3</mn></msup></mfrac></mrow></math></div>
+</div><p class="key"><math display="inline"><mi>h</mi></math> is Planck’s constant, <math display="inline"><mi>c</mi></math> the speed of light and <math display="inline"><msub><mi>k</mi><mstyle mathvariant="normal"><mi>B</mi></mstyle></msub></math> Boltzmann’s constant. <math display="inline"><mrow><mn>1</mn><mspace width="0.167em"></mspace><mstyle mathvariant="normal"><mi>T</mi><mi>H</mi><mi>z</mi></mstyle><mo>=</mo><msup><mn>10</mn><mn>12</mn></msup><mspace width="0.167em"></mspace><mstyle mathvariant="normal"><mi>H</mi><mi>z</mi></mstyle></mrow></math>.</p></div>
+<div class="task"><h2>Your task</h2><ol type="a"><li>Expand the exponential in Planck’s law about <math display="inline"><mrow><mi>ν</mi><mo>=</mo><mn>0</mn></mrow></math>. Find the first nonzero term of <math display="inline"><mrow><msub><mi>ρ</mi><mstyle mathvariant="normal"><mi>P</mi></mstyle></msub><mo stretchy="false" form="prefix">(</mo><mi>ν</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow></math>.</li><li>Compare your result with the Rayleigh–Jeans law. Under what condition is the approximation valid?</li></ol><p class="bridge"><strong>On the plot</strong> Use the ratio <math display="inline"><mrow><msub><mi>ρ</mi><mstyle mathvariant="normal"><mi>P</mi></mstyle></msub><mi>/</mi><msub><mi>ρ</mi><mstyle mathvariant="normal"><mi>c</mi><mi>l</mi></mstyle></msub></mrow></math> at several frequencies to test your approximation.</p></div>
+</template>
+<template id="question-2.05">
+<div class="given"><h2>Given</h2><p>In the complex plane the horizontal axis gives the real part and the vertical axis gives the imaginary part. Take <math display="inline"><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></math> real and <math display="inline"><mrow><msup><mi>i</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>.</p>
+<div class="eqs"><div class="equation"><math display="block"><mrow><mi>z</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>i</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>z</mi><mo>=</mo><mo>−</mo><mn>2</mn><mo>+</mo><mn>3</mn><mi>i</mi></mrow></math></div>
+</div></div>
+<div class="task"><h2>Your task</h2><ol type="a"><li>State <math display="inline"><mrow><mo>Re</mo><mi>z</mi></mrow></math> and <math display="inline"><mrow><mo>Im</mo><mi>z</mi></mrow></math>.</li><li>Plot <math display="inline"><mi>z</mi></math> on the complex plane and label its coordinates.</li></ol><p class="bridge"><strong>On the plot</strong> Change one component at a time. How does the point move?</p></div>
+</template>
 <noscript>Open this file in a browser with JavaScript enabled to use the interactive plots.</noscript>
 </div>
 <script>
@@ -113,12 +223,44 @@ function buttons(id,lab,options){
  const bs=group.querySelectorAll('button');
  bs.forEach((b,i)=>b.onclick=()=>{state[id]=i;bs.forEach((q,j)=>q.setAttribute('aria-pressed',j===i));draw()});
 }
+// The question number can differ from the plot number when a figure is reused.
+const worksheetMap={"1.02":{"week":1,"session":1,"ref":"1.02","plot":"1.02","related":["1.02"]},"1.03":{"week":1,"session":1,"ref":"1.03","plot":"1.03","related":["1.03"]},"1.05a":{"week":1,"session":1,"ref":"1.05a","plot":"1.05a","related":["1.05a"]},"2.04b":{"week":2,"session":1,"ref":"2.04b","plot":"2.04b","related":["2.04b"]},"1.05b":{"week":2,"session":1,"ref":"1.05b","plot":"1.05b","related":["1.05b"]},"2.05":{"week":2,"session":2,"ref":"2.05","plot":"2.05","related":["2.05"]}};
+const viewButtons=[...document.querySelectorAll('.mode button')];
+function setMode(mode) {
+ if(!['question','both','plot'].includes(mode))mode='both';
+ document.body.dataset.mode=mode;
+ el('worksheet').hidden=mode==='plot';
+ el('experiment').hidden=mode==='question';
+ viewButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
+ if(mode!=='question' && key)draw();
+}
+for(const button of viewButtons)button.onclick=()=>setMode(button.dataset.mode);
+function setQuestion(number,p) {
+ const spec=worksheetMap[number];
+ const label=spec.title||p[1];
+ document.title='Chem 334 · '+spec.ref+' · '+label;
+ el('title').textContent=label;
+ el('session').textContent='Week '+spec.week+' · Class '+spec.session;
+ el('worksheet').replaceChildren(el('question-'+number).content.cloneNode(true));
+ const targets=el('related');
+ targets.replaceChildren();
+ for(const ref of spec.related) {
+  const link=document.createElement(spec.related.length>1?'a':'span');
+  if(spec.related.length>1)link.href='#'+ref;
+  link.textContent=worksheetMap[ref].ref;
+  if(ref===number)link.setAttribute('aria-current','page');
+  targets.append(link);
+ }
+ el('all-plots').href='../#week-'+spec.week;
+}
+
 function selectPage(){
  const id=location.hash.slice(1);
- key=Object.hasOwn(pages,id)?id:'1.02';const p=pages[key];state={...p[3]};
- el('all-plots').href='../#week-'+(key==='1.05b'?'2':key.split('.')[0]);
- el('title').textContent=p[1];el('prompt').textContent=p[2];el('tag').textContent='Work sheet '+key;
- document.title='Chem 334 · '+key+' · '+p[1];
+ const current=Object.hasOwn(worksheetMap,id)?id:'1.02';
+ key=worksheetMap[current].plot;
+ const p=pages[key];
+ state={...p[3],...worksheetMap[current].defaults};
+ setQuestion(current,p);
  for(const a of el('nav').children){if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  el('choices').replaceChildren();el('extras').replaceChildren();
  switch(key){
